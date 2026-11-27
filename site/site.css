@@ -94,7 +94,10 @@ svg { display: block; }
 
 .eyebrow { font-family: var(--font-data); font-size: var(--fs-xxs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: var(--spacing-s); }
 h1, h2, h3, h4 { margin: 0; font-weight: var(--fw-semibold); line-height: 1.2; }
-h1 { font-family: var(--font-brand); font-size: 32px; letter-spacing: -.01em; }
+h1 { font-family: var(--font-brand-display); font-size: 32px; font-weight: var(--fw-regular); font-synthesis: none; letter-spacing: -.01em; }
+.chronos-card { margin-bottom: var(--spacing-l); font-family: var(--font-brand); }
+.chronos-weights { display: flex; flex-wrap: wrap; gap: var(--spacing-s) var(--spacing-xl); font-size: var(--fs-m); margin-bottom: var(--spacing-m); }
+.chronos-weights .cd { font-family: "Jacobs Chronos Condensed", var(--font-brand); }
 h2 { font-size: var(--fs-l); margin-bottom: var(--spacing-m); }
 h3 { font-size: var(--fs-m); margin: var(--spacing-xxl) 0 var(--spacing-s); }
 h4 { font-size: var(--fs-s); font-weight: var(--fw-medium); margin: var(--spacing-l) 0 var(--spacing-s); }
@@ -756,3 +759,11 @@ dialog.dialog::backdrop { background: var(--surface-scrim); }
 [hidden] { display: none !important; }
 .sh-right .tabpanel--iq { margin: 0 calc(-1 * var(--spacing-s)) calc(-1 * var(--spacing-s)); overflow: hidden; display: flex; flex-direction: column; }
 .sh-right .tabpanel--iq .iq__perm { font-size: var(--fs-xxs); }
+
+/* product marks (Jacobs product symbols — used as supplied) */
+.pmark { display: block; flex: none; }
+.pmarks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--spacing-xl); }
+.pmarks__item { margin: 0; display: flex; flex-direction: column; gap: var(--spacing-s); }
+.pmarks__sizes { display: flex; align-items: flex-end; gap: var(--spacing-m); }
+.pmarks__item figcaption { display: flex; flex-direction: column; gap: var(--spacing-xs); font-weight: var(--fw-medium); }
+.pmarks__item figcaption .badge { align-self: flex-start; }

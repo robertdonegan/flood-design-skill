@@ -1,0 +1,53 @@
+/* ============================================================
+   Jacobs Chronos — brand typeface (Dalton Maag for Jacobs, v1.500)
+
+   LICENCE: proprietary. © 2019–2020 Jacobs, all rights reserved;
+   Dalton Maag EULA. Do NOT commit the font files to a public repo
+   or serve them from a public CDN. Put the WOFF2/WOFF files in
+   ./fonts/ next to this file (git-ignored) or on an internal host.
+
+   USE: splash, sign-in, start pages, marketing only — never in the
+   working UI (that is IBM Plex Sans / Mono). See SKILL.md §2.3.
+
+   Loading order per face: an installed copy (local(), e.g. a Jacobs
+   managed machine) → ./fonts/ → falls back to the next family in
+   --font-brand (IBM Plex Sans) when neither is present.
+
+   Families:
+     "Jacobs Chronos"            300 Light · 400 Regular · 700 Bold · 800 Heavy (+ italics)
+     "Jacobs Chronos Condensed"  400 Cd Regular · 700 Cd Bold (+ italics)
+     "Jacobs Chronos Display"    400 Display — large headlines only
+
+   OpenType: text styles default to TABULAR figures (pnum for
+   proportional); Display defaults to proportional (tnum for tabular).
+   ss01 alternate closed 4 · ss02 square bullets · zero slashed zero.
+   ============================================================ */
+
+@font-face { font-family: "Jacobs Chronos"; font-style: normal; font-weight: 300; font-display: swap;
+  src: local("Jacobs Chronos Light"), local("JacobsChronos-Light"), url("fonts/JacobsChronos_W_Lt.woff2") format("woff2"), url("fonts/JacobsChronos_W_Lt.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: italic; font-weight: 300; font-display: swap;
+  src: local("Jacobs Chronos Light Italic"), local("JacobsChronos-LightItalic"), url("fonts/JacobsChronos_W_LtIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_LtIt.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("Jacobs Chronos Regular"), local("JacobsChronos-Regular"), url("fonts/JacobsChronos_W_Rg.woff2") format("woff2"), url("fonts/JacobsChronos_W_Rg.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("Jacobs Chronos Italic"), local("JacobsChronos-Italic"), url("fonts/JacobsChronos_W_It.woff2") format("woff2"), url("fonts/JacobsChronos_W_It.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("Jacobs Chronos Bold"), local("JacobsChronos-Bold"), url("fonts/JacobsChronos_W_Bd.woff2") format("woff2"), url("fonts/JacobsChronos_W_Bd.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: italic; font-weight: 700; font-display: swap;
+  src: local("Jacobs Chronos Bold Italic"), local("JacobsChronos-BoldItalic"), url("fonts/JacobsChronos_W_BdIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_BdIt.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: normal; font-weight: 800; font-display: swap;
+  src: local("Jacobs Chronos Heavy"), local("JacobsChronos-Heavy"), url("fonts/JacobsChronos_W_He.woff2") format("woff2"), url("fonts/JacobsChronos_W_He.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos"; font-style: italic; font-weight: 800; font-display: swap;
+  src: local("Jacobs Chronos Heavy Italic"), local("JacobsChronos-HeavyItalic"), url("fonts/JacobsChronos_W_HeIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_HeIt.woff") format("woff"); }
+
+@font-face { font-family: "Jacobs Chronos Condensed"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("Jacobs Chronos Cd Regular"), local("JacobsChronos-CdRegular"), url("fonts/JacobsChronos_W_CdRg.woff2") format("woff2"), url("fonts/JacobsChronos_W_CdRg.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos Condensed"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("Jacobs Chronos Cd Italic"), local("JacobsChronos-CdItalic"), url("fonts/JacobsChronos_W_CdIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_CdIt.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos Condensed"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("Jacobs Chronos Cd Bold"), local("JacobsChronos-CdBold"), url("fonts/JacobsChronos_W_CdBd.woff2") format("woff2"), url("fonts/JacobsChronos_W_CdBd.woff") format("woff"); }
+@font-face { font-family: "Jacobs Chronos Condensed"; font-style: italic; font-weight: 700; font-display: swap;
+  src: local("Jacobs Chronos Cd Bold Italic"), local("JacobsChronos-CdBoldItalic"), url("fonts/JacobsChronos_W_CdBdIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_CdBdIt.woff") format("woff"); }
+
+@font-face { font-family: "Jacobs Chronos Display"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("Jacobs Chronos Display"), local("JacobsChronos-Display"), url("fonts/JacobsChronos_W_Display.woff2") format("woff2"), url("fonts/JacobsChronos_W_Display.woff") format("woff"); }

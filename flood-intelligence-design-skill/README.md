@@ -14,6 +14,9 @@ flood-intelligence-design/
   references/iconography.md     Flood Products icon set rules
   references/platform-mapping.md React prototype, HTML/CSS, Figma, production
   assets/tokens.css             complete token file (dark default, light theme)
+  assets/logos/                 product symbols (Forecaster = Flood Cloud, interim)
+  assets/chronos.css            @font-face for Jacobs Chronos (brand surfaces only)
+  assets/fonts/                 Jacobs Chronos WOFF2/WOFF — git-ignored, proprietary, supply locally
 ```
 
 Maintained by Robert Donegan. MIT licence.

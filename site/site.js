@@ -999,6 +999,20 @@
   /* ------------------------------------------------------------------
      Load tokens.css source for alias display, then paint live values
      ------------------------------------------------------------------ */
+  /* Jacobs Chronos availability (proprietary; files are git-ignored, so public builds use the fallback). */
+  (function () {
+    var el = $('#chronosStatus'); if (!el || !document.fonts) return;
+    var faces = []; document.fonts.forEach(function (f) { if (/Jacobs Chronos/.test(f.family)) faces.push(f); });
+    var probe = faces.filter(function (f) { return /^"?Jacobs Chronos"?$/.test(f.family) && f.weight === '400' && f.style === 'normal'; })[0];
+    if (!probe) { el.textContent = 'chronos.css not loaded'; return; }
+    Promise.all(faces.map(function (f) { return f.load().catch(function () {}); })).then(function () {
+      var n = faces.filter(function (f) { return f.status === 'loaded'; }).length;
+      var ok = probe.status === 'loaded';
+      el.className = 'badge ' + (ok ? 'badge--success' : 'badge--warning');
+      el.textContent = ok ? 'Loaded · ' + n + ' / ' + faces.length + ' faces' : 'Not available · showing IBM Plex Sans fallback';
+    });
+  })();
+
   /* Shared helpers for the playground (site/playground.js). */
   window.FI = { hydrate: hydrate, ico: ico, toast: toast, copy: copy, norm: norm, esc: esc, decl: decl, theme: theme, onTheme: onTheme,
     rgba: rgba, over: over, lum: lum, apcaLc: apcaLc };

@@ -4,6 +4,23 @@ Every product uses the suite shell (`layout.md`), the shared tokens, components,
 
 > **Status.** Flood Modeller is grounded in the v8 prototype and v9 Figma concepts. Entries marked **DRAFT** are placeholders until product references are shared — confirm before relying on them.
 
+## Product marks
+
+Each product has a Jacobs product symbol: a 36×36 square in brand blue (`--brand-blue-p2` #0A7DFF) with a white motif. Files are in `assets/logos/`. Use them as supplied, via `<img>` or inline SVG. Do not recolour, redraw, crop, add effects or swap them for Flood Icons.
+
+| Product | File | Motif |
+| --- | --- | --- |
+| Flood Modeller | `flood-modeller.svg` | Wave band |
+| Flood Platform | `flood-platform.svg` | Linked nodes |
+| Flood Alert | `flood-alert.svg` | Rising surge |
+| Flood Forecaster | `flood-forecaster.svg` | Cloud swirl — **interim:** this is the *Flood Cloud* symbol, used until Forecaster has its own |
+| Flood IQ | `flood-iq.svg` | Eye / droplet |
+
+- **Where:** top-nav product mark (24px), app switcher and product menus (32px), splash / sign-in / start page (48px+), marketing.
+- **Not:** inside the working UI as an icon, a button, a status or a map symbol. Inside the app, Flood IQ's *agent* marker stays the small inline ◆ (`--agent-accent`) next to its messages, cursor and attributions. The product symbol identifies the product; the ◆ identifies the agent's actions.
+- Minimum 16px. The symbol is its own square; it needs no extra container. Keep 25% of its size as clear space.
+- The symbol is blue in both themes. Check its edges on `--surface-0` in dark and light.
+
 ---
 
 ## Flood Modeller
@@ -76,3 +93,4 @@ Product rules: severity tokens (`--severity-*`) drive the map and list; live dat
 **Assumed users:** forecasters, hydrologists.
 **Assumed job:** run and review forecasts, compare to observed, decide whether thresholds will be crossed.
 **Assumed form:** web or desktop. Map + gauge network on the canvas; hydrograph panel with observed / forecast / uncertainty band and a **now** line; forecast run selector (issue time) in the top nav.
+**Mark (interim):** `assets/logos/flood-forecaster.svg` is the Flood Cloud symbol. Replace the file when Forecaster's own symbol exists; every reference follows.

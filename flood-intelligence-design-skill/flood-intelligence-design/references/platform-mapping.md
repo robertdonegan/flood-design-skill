@@ -22,6 +22,7 @@ Matches `github.com/robertdonegan/1D-network`.
 - Styles: inline style objects or CSS modules that read **semantic tokens only**: `background: "var(--surface-1)"`. The v8 prototype still has a few hardcoded hex values (`#ff6100`, `#e1455b`, `rgba(...)` shadows) — replace them with `--edit-active`, `--action-danger`, `--shadow-float` when you touch those files.
 - Icons: `flood-icons-fi` (`<FloodIcon name="…" size={16} />`). No other icon library.
 - Self-host IBM Plex Sans **and IBM Plex Mono** woff2 with `local()` first (see v8 `tokens.css`; add Mono 400/500 — v8 ships Sans only). Set data in `var(--font-data)`.
+- Brand screens (splash, sign-in, start page): import `assets/chronos.css` and set headings in `var(--font-brand)`. Jacobs Chronos is proprietary: add the font folder to `.gitignore`, never ship it in a public repo or a public GitHub Pages deploy, and check the screen still works with the Plex Sans fallback.
 - Hover via CSS `:hover`, not `onMouseOver` style swaps, so focus and touch behave.
 - Map: keep the GIS canvas a single component; floating tools are siblings positioned over it, not children of the map library's DOM.
 - **Changelog rule** (from the v8 repo `AGENTS.md`): every UI change also adds an entry to the in-app changelog (`ChangelogModal.jsx`), newest first, plain prose, tagged `New` / `Improved` / `Fixed`.

@@ -27,7 +27,7 @@ All zones sit on `--surface-0`. Docked zones are separated by a 1px `--border-pr
 
 Left to right:
 
-1. **Product mark** (24px) and a collapse/expand control.
+1. **Product mark** (24px) — the product's symbol from `assets/logos/` (see `products.md`, Product marks) — and a collapse/expand control.
 2. **Context.** Either a breadcrumb — `Org [PILL] ⌄ › Project ⌄ › Current item [STATUS PILL]` (current item `--fs-s` Medium, others `--fs-xs` `--text-secondary`) — **or** document tabs, one per open item, with a close `×` and an unsaved dot. `+` opens a new tab.
 3. Flexible space.
 4. **Presence** (collab mode only) — stack of other users' avatars, each ringed in their `--collab-n` hue.

@@ -22,7 +22,7 @@ Each item is marked DRAFT in the skill. Answer, then remove the DRAFT marker.
 
 ## Iconography
 13. ~~Stroke and sizes.~~ **Decided: 16×16 is the default grid** for mono-line and colour icons. Mono 1.5px, round caps and joins; colour uses `--fi-*` tokens; other sizes (12/20/24/32) are exported from the Flood Icons tool. Follow-up in the icon repo, not this skill: its README and contributing guide still say 24×24.
-14. Is there one Flood IQ mark already?
+14. ~~Is there one Flood IQ mark already?~~ **Partly answered:** product symbols now exist for Modeller, Platform, Alert and Flood IQ (`assets/logos/`); Forecaster uses the Flood Cloud symbol for now. Still open: should the in-app agent marker (the inline ◆) be replaced by a small version of the Flood IQ symbol, or stay distinct? And does Forecaster get its own symbol?
 
 ## Repo
 15. ~~Repo and licence.~~ **Decided: owner Robert Donegan, MIT licence** (same as AquaDNA). `LICENSE` added.

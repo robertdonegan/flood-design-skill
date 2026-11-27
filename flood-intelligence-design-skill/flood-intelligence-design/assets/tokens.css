@@ -511,7 +511,8 @@
   /* type */
   --font-system: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-data:   "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
-  --font-brand:  "Chronos", "IBM Plex Sans", sans-serif;   /* marketing + splash only */
+  --font-brand:  "Jacobs Chronos", "IBM Plex Sans", sans-serif;            /* splash, sign-in, start page, marketing only — faces in assets/chronos.css */
+  --font-brand-display: "Jacobs Chronos Display", "Jacobs Chronos", "IBM Plex Sans", sans-serif;  /* hero headlines ≥ 32px only */
 
   --fs-xxs: 10px;   /* badges, axis ticks, chainage labels on the map */
   --fs-xs:  12px;   /* DEFAULT UI size: rows, tabs, buttons, fields */

@@ -62,7 +62,7 @@ A **layout mode** may rearrange panels to suit a workflow (for example Flood Mod
 
 ### 2.3 Type discipline
 
-- **2 families** — IBM Plex Sans for language, IBM Plex Mono for data. Chronos (Jacobs brand) only on splash, sign-in, start pages and marketing — never in working UI.
+- **2 families** — IBM Plex Sans for language, IBM Plex Mono for data. **Jacobs Chronos** (`--font-brand`, faces in `assets/chronos.css`) only on splash, sign-in, start pages and marketing — never in working UI, never for data. It is proprietary: never commit or publicly host the font files; layouts must also work with the IBM Plex Sans fallback. See `references/tokens.md` §2.
 - **4 sizes per screen** from 10, 12, 14, 16 (20 only on a start page). **12px is the default UI size.**
 - **3 weights** — Regular 400, Medium 500, SemiBold 600. Medium is the workhorse: labels, tabs, buttons, the current item. SemiBold for dialog titles and section headings. Never Bold.
 
@@ -216,3 +216,5 @@ One icon family across the suite: **Flood Icons** (`robertdonegan.github.io/Floo
 - **`references/iconography.md`** — the Flood Products icon set: grid, stroke, states, categories, naming.
 - **`references/platform-mapping.md`** — React prototype, plain HTML/CSS, Figma, production handoff.
 - **`assets/tokens.css`** — the complete token file.
+- **`assets/logos/`** — Jacobs product symbols (Modeller, Platform, Alert, Forecaster — interim Flood Cloud — and Flood IQ). Usage in `references/products.md`.
+- **`assets/chronos.css`** — `@font-face` for Jacobs Chronos (brand surfaces only). Font files go in `assets/fonts/` (git-ignored, proprietary).

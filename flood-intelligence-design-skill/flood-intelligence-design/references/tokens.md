@@ -37,13 +37,29 @@ Self-host for desktop builds (the v8 prototype ships woff2 with `local()` first)
 | --- | --- |
 | `--font-system` | IBM Plex Sans |
 | `--font-data` | IBM Plex Mono |
-| `--font-brand` | Chronos (Jacobs Chronos) — splash, sign-in, start page only |
+| `--font-brand` | Jacobs Chronos → IBM Plex Sans — splash, sign-in, start page, marketing only |
+| `--font-brand-display` | Jacobs Chronos Display → Jacobs Chronos → IBM Plex Sans — hero headlines ≥ 32px only |
+
+### Jacobs Chronos (brand typeface)
+
+Dalton Maag for Jacobs, v1.500. Link `assets/chronos.css` after `tokens.css`; it declares every face with `local()` first, then `assets/fonts/*.woff2|woff`.
+
+| Family | Weights | Use |
+| --- | --- | --- |
+| `Jacobs Chronos` | 300 Light · 400 Regular · 700 Bold · 800 Heavy, each with italic | Start-page and sign-in headings, marketing copy |
+| `Jacobs Chronos Condensed` | 400 · 700, each with italic | Tight marketing headlines, posters |
+| `Jacobs Chronos Display` | 400 | Hero headlines ≥ 32px only |
+
+- **Licence: proprietary** (© Jacobs, all rights reserved; Dalton Maag EULA). Never commit the font files to a public repository or serve them from a public CDN. The repo git-ignores `assets/fonts/`; get the files from Jacobs brand resources and keep them local or on an internal host. Without them, `--font-brand` falls back to IBM Plex Sans, so layouts must work in both.
+- Brand surfaces follow the Jacobs brand guidelines, so Bold and Heavy are allowed there. The working-UI weight rule (400/500/600, never Bold) does not change.
+- Numerals: text styles default to **tabular** figures (`font-variant-numeric: proportional-nums` for running text); Display defaults to proportional. OpenType `ss01` alternate closed 4, `ss02` square bullets, `zero` slashed zero.
+- Never use Chronos for data. Values, IDs and units stay in IBM Plex Mono even on a start page.
 
 ## 3. Type scale
 
 | Role | Size | Line height | Weight | Family | Figma style |
 | --- | --- | --- | --- | --- | --- |
-| Start-page heading | 20 | 1.2 | 600 | Sans (or Chronos) | — |
+| Start-page heading | 20 | 1.2 | 600 (Sans) / 700 (Chronos) | Sans or `--font-brand` | — |
 | Dialog title | 16 | 1.2 | 600 | Sans | — |
 | Panel title / breadcrumb current | 14 | 1 | 500 | Sans | `medium/system-14` |
 | UI default — rows, tabs, buttons | 12 | 1 | 400 / 500 | Sans | `regular/system-12`, `medium/system-12` |

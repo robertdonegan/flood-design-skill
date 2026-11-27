@@ -19,6 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Single source of truth: the skill's own token file. -->
 <link rel="stylesheet" href="flood-intelligence-design-skill/flood-intelligence-design/assets/tokens.css">
+<!-- Jacobs Chronos (proprietary). Font files are git-ignored: they load locally / from an installed copy, else Plex Sans fallback. -->
+<link rel="stylesheet" href="flood-intelligence-design-skill/flood-intelligence-design/assets/chronos.css">
 <link rel="stylesheet" href="site/site.css">
 <link rel="stylesheet" href="site/playground.css">
 </head>
@@ -238,7 +240,7 @@
 <section id="typography">
   <div class="eyebrow">03 · Foundations</div>
   <h2>Typography</h2>
-  <p class="prose"><strong>Two families</strong> — IBM Plex Sans for language, IBM Plex Mono for data. Chronos (Jacobs brand) only on splash, sign-in, start pages and marketing — never in working UI. <strong>Four sizes per screen</strong> from 10, 12, 14, 16 (20 on a start page only); <strong>12px is the default</strong>. <strong>Three weights</strong> — 400, 500, 600. Never Bold.</p>
+  <p class="prose"><strong>Two families</strong> — IBM Plex Sans for language, IBM Plex Mono for data. <strong>Jacobs Chronos</strong> (brand) only on splash, sign-in, start pages and marketing — never in working UI. <strong>Four sizes per screen</strong> from 10, 12, 14, 16 (20 on a start page only); <strong>12px is the default</strong>. <strong>Three weights</strong> — 400, 500, 600. Never Bold.</p>
 
   <div class="grid-2">
     <div class="family-card">
@@ -257,6 +259,24 @@
         <span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span>
       </div>
     </div>
+  </div>
+
+  <h3>Jacobs Chronos — brand typeface</h3>
+  <p class="prose">Splash, sign-in, start pages and marketing only — <strong>never in working UI, never for data</strong>. Proprietary (© Jacobs, Dalton Maag EULA): the font files are not in this public repo. They load from an installed copy or local files; otherwise the specimen below shows the <strong>IBM Plex Sans fallback</strong>, which every brand layout must also survive.</p>
+  <div class="family-card chronos-card">
+    <div class="row" style="justify-content:space-between">
+      <div class="cap">--font-brand · --font-brand-display · assets/chronos.css</div>
+      <span class="badge badge--neutral" id="chronosStatus">Checking…</span>
+    </div>
+    <div class="family-card__big" style="font-family:var(--font-brand-display);font-weight:400;font-synthesis:none">Jacobs Chronos Display</div>
+    <div class="chronos-weights">
+      <span style="font-weight:300">Light 300</span><span style="font-weight:300;font-style:italic">Light Italic</span>
+      <span style="font-weight:400">Regular 400</span><span style="font-style:italic">Italic</span>
+      <span style="font-weight:700">Bold 700</span><span style="font-weight:700;font-style:italic">Bold Italic</span>
+      <span style="font-weight:800">Heavy 800</span><span style="font-weight:800;font-style:italic">Heavy Italic</span>
+      <span class="cd" style="font-weight:400">Condensed 400</span><span class="cd" style="font-weight:700">Condensed Bold 700</span>
+    </div>
+    <div class="family-card__chars" style="font-family:var(--font-brand)">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz · 0123456789 <span style="font-feature-settings:'ss01'">4 (ss01)</span> <span style="font-feature-settings:'zero'">0 (zero)</span></div>
   </div>
 
   <h3>Type scale</h3>
@@ -559,7 +579,7 @@
       <div class="shell" id="shellDemo">
         <!-- top nav -->
         <div class="sh-top">
-          <span class="doc-mark__logo"><i class="ico" data-i="flood-ai-2"></i></span>
+          <img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="24" height="24" alt="Flood Modeller">
           <div class="crumbs">
             <span>Environment Agency</span><span class="badge badge--neutral">Enterprise</span><span class="crumbs__sep">›</span>
             <span>Severn Catchment</span><span class="crumbs__sep">›</span>
@@ -1196,20 +1216,33 @@
   <div class="eyebrow">34 · Products</div>
   <h2>Products</h2>
   <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
+  <h3>Product marks</h3>
+  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour, redraw or use as an in-app icon. Inside the app the Flood IQ <em>agent</em> marker stays the inline <span class="agent-mark">◆</span>.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Symbols at 48 · 32 · 24 · 16<span class="spacer"></span><span class="mono">assets/logos/*.svg</span></div>
+    <div class="specimen__body pmarks">
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Modeller<span class="cap">flood-modeller.svg</span></figcaption></figure>
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Platform<span class="cap">flood-platform.svg</span></figcaption></figure>
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Alert<span class="cap">flood-alert.svg</span></figcaption></figure>
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Forecaster<span class="cap">flood-forecaster.svg</span><span class="badge badge--draft">Interim: Flood Cloud symbol</span></figcaption></figure>
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood IQ<span class="cap">flood-iq.svg</span></figcaption></figure>
+    </div>
+  </div>
+  <h3>Product briefs</h3>
   <div class="product-grid">
-    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="cross-section"></i><h4>Flood Modeller</h4><span class="badge badge--approved">Grounded</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="24" height="24" alt="Flood Modeller symbol"><h4>Flood Modeller</h4><span class="badge badge--approved">Grounded</span></div>
       <p>Build, run, interrogate and sign off 1D, 2D and 1D-2D hydraulic models.</p>
       <dl><dt>Users</dt><dd>Flood modellers, hydraulic engineers, reviewers</dd><dt>Form</dt><dd>Desktop workbench v8 → v9; React + Vite prototype</dd><dt>Modes</dt><dd>1D · 1D Interactions · 2D Flex</dd></dl></div>
-    <div class="product"><div class="product__h"><span class="agent-mark" style="font-size:16px">◆</span><h4>Flood IQ</h4><span class="badge badge--approved">Grounded</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="24" height="24" alt="Flood IQ symbol"><h4>Flood IQ</h4><span class="badge badge--approved">Grounded</span></div>
       <p>Interpretation layer — ask it to do something, watch it work, accept or reject what it proposes.</p>
       <dl><dt>Users</dt><dd>Everyone in the suite</dd><dt>Form</dt><dd>Embedded (primary) + standalone chatbot (potential), canvas max 720px</dd></dl></div>
-    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="hierarchy-line"></i><h4>Flood Platform</h4><span class="badge badge--draft">Draft</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="24" height="24" alt="Flood Platform symbol"><h4>Flood Platform</h4><span class="badge badge--draft">Draft</span></div>
       <p>The hub — projects, models, runs, data and sharing across the suite.</p>
       <dl><dt>Users</dt><dd>Project teams, managers, clients</dd><dt>Form</dt><dd>Web app; project/data browser left; map or table canvas</dd></dl></div>
-    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="notification"></i><h4>Flood Alert</h4><span class="badge badge--draft">Draft</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="24" height="24" alt="Flood Alert symbol"><h4>Flood Alert</h4><span class="badge badge--draft">Draft</span></div>
       <p>Know where flooding is expected now, and issue or act on alerts.</p>
       <dl><dt>Users</dt><dd>Incident and duty officers, responders</dd><dt>Form</dt><dd>Web, wall display or tablet; map-first; legible at 1024; light-theme checked for bright control rooms</dd></dl></div>
-    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="vis-trend-dashed"></i><h4>Flood Forecaster</h4><span class="badge badge--draft">Draft</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="Flood Forecaster symbol (interim: Flood Cloud)"><h4>Flood Forecaster</h4><span class="badge badge--draft">Draft</span></div>
       <p>Run and review forecasts, compare to observed, decide whether thresholds will be crossed.</p>
       <dl><dt>Users</dt><dd>Forecasters, hydrologists</dd><dt>Form</dt><dd>Web or desktop; gauge network canvas; hydrograph with NOW line; issue-time selector in top nav</dd></dl></div>
   </div>
