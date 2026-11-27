@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en-GB" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood Intelligence — Design System</title>
+<meta name="description" content="Flood Intelligence design system: tokens, type, colour, shell, components, map, time series, Flood IQ and icons for Flood Modeller, Flood Platform, Flood Alert, Flood Forecaster and Flood IQ.">
+<script>
+  // Apply the stored theme before first paint (System · Light · Dark; default System).
+  // ?theme=light|dark|system overrides the stored choice (useful for review links).
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    var t = /^(light|dark|system)$/.test(q || '') ? q : localStorage.getItem('fi-theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Single source of truth: the skill's own token file. -->
+<link rel="stylesheet" href="flood-intelligence-design-skill/flood-intelligence-design/assets/tokens.css">
+<link rel="stylesheet" href="site/site.css">
+<link rel="stylesheet" href="site/playground.css">
+</head>
+<body>
+
+<a class="sr-only" href="#main">Skip to content</a>
+
+<!-- ============================ TOP NAV ============================ -->
+<header class="doc-top">
+  <a class="doc-mark" href="#overview" aria-label="Flood Intelligence design system home">
+    <span class="doc-mark__logo"><i class="ico" data-i="flood-ai-2"></i></span>
+  </a>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <span class="hide-s">Jacobs</span><span class="crumbs__sep hide-s">›</span>
+    <span class="hide-s">Flood Intelligence</span><span class="crumbs__sep hide-s">›</span>
+    <span class="crumbs__current">Design system</span>
+    <span class="badge badge--review">0.2.0-draft</span>
+  </nav>
+  <div class="doc-top__spacer"></div>
+  <a class="btn btn--ghost btn--sm" href="#playground">Playground</a>
+  <div class="doc-search">
+    <i class="ico" data-i="search"></i>
+    <input class="input" id="tocSearch" type="search" placeholder="Search the system" aria-label="Filter sections">
+  </div>
+  <div class="seg" role="group" aria-label="Theme" id="themeSwitch">
+    <button type="button" data-theme-set="system" aria-pressed="false">System</button>
+    <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<div class="doc-layout">
+
+<!-- ============================ LEFT PANEL / TOC ============================ -->
+<nav class="toc" id="toc" aria-label="Sections">
+  <div class="toc__group">
+    <div class="toc__title">Start</div>
+    <a href="#overview">Overview</a>
+    <a href="#principles">Principles</a>
+    <a href="#workflow">Workflow</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Foundations</div>
+    <a href="#typography">Typography</a>
+    <a href="#colour-semantic">Colour · semantic roles</a>
+    <a href="#colour-meaning">Colour · meaning</a>
+    <a href="#colour-moded">Colour · moded ramps</a>
+    <a href="#colour-primitive">Colour · primitives</a>
+    <a href="#dataviz">Data visualisation</a>
+    <a href="#spacing">Spacing &amp; sizes</a>
+    <a href="#radius">Radius</a>
+    <a href="#elevation">Elevation &amp; containers</a>
+    <a href="#motion">Motion</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Layout</div>
+    <a href="#shell">Suite shell</a>
+    <a href="#responsive">Sizes &amp; modes</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#tabs">Tabs</a>
+    <a href="#toggles">Switch · checkbox · radio</a>
+    <a href="#badges">Badges &amp; severity</a>
+    <a href="#menus">Menus &amp; tooltips</a>
+    <a href="#dialogs">Dialogs</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#tree">Tree</a>
+    <a href="#table">Table</a>
+    <a href="#properties">Properties</a>
+    <a href="#run-status">Run status</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Map &amp; data</div>
+    <a href="#map-units">Calculation points</a>
+    <a href="#cursors">Cursors &amp; collaboration</a>
+    <a href="#timeseries">Time series</a>
+    <a href="#long-section">Long section</a>
+    <a href="#absence">Typed absence</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Flood IQ</div>
+    <a href="#flood-iq">Agent panel</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Playground</div>
+    <a href="#playground">Live components</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Assets</div>
+    <a href="#icons">Iconography</a>
+    <a href="#products">Products</a>
+  </div>
+  <div class="toc__group">
+    <div class="toc__title">Review</div>
+    <a href="#anti-patterns">Anti-patterns</a>
+    <a href="#contrast">Contrast audit (APCA)</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#open-questions">Open questions</a>
+  </div>
+</nav>
+
+<main class="doc-main" id="main">
+
+<!-- ============================ OVERVIEW ============================ -->
+<section id="overview">
+  <div class="hero">
+    <div class="eyebrow">Flood Intelligence · Design system · v0.2.0-draft</div>
+    <h1>The water is the hero.</h1>
+    <p class="prose">One shell, one grammar, one set of tokens for the Flood Intelligence suite — <strong>Flood Modeller</strong>, <strong>Flood Platform</strong>, <strong>Flood Alert</strong>, <strong>Flood Forecaster</strong> and <strong>Flood IQ</strong>. The users build models of rivers and catchments, run them, watch the water rise in real time, and make decisions that people's homes depend on. The interface is a workbench and an instrument: the map and the water are the work, and everything else steps back.</p>
+    <div class="hero__meta">
+      <span class="badge badge--neutral">Dark-first · ships light + dark</span>
+      <span class="badge badge--neutral">IBM Plex Sans · IBM Plex Mono</span>
+      <span class="badge badge--neutral">Flood Icons · 16px grid</span>
+      <span class="badge badge--agent"><span class="agent-mark">◆</span> Flood IQ</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <i class="ico" data-i="information"></i>
+    <div>Every colour, size and radius on this page is read live from the skill's own <code>assets/tokens.css</code>. Switch <strong>Light / Dark</strong> in the top bar to review both themes. Click any swatch to copy its token name.</div>
+  </div>
+
+  <h3 id="lineage">Lineage</h3>
+  <p class="prose">A derivative, not a fork. Each layer inherits from the one above and may only narrow it. If a rule conflicts with the parent, the parent wins — flag it rather than diverge.</p>
+<div class="lineage">Jacobs brand guidelines            <span class="muted">brand colours, Chronos, logo, voice</span>
+ └─ Jacobs Experience Library      <span class="muted">UI primitives: neutral + chromatic ramps, type, spacing, radius, elevation</span>
+     ├─ AquaDNA                    <span class="muted">(sibling — regulated water utilities)</span>
+     └─ <b class="hl">Flood Intelligence</b>         <span class="muted">patterns shared by every Flood app</span>
+         ├─ <b>Flood Modeller</b>         <span class="muted">desktop workbench (v8 → v9)</span>
+         ├─ <b>Flood Platform</b>
+         ├─ <b>Flood Alert</b>
+         ├─ <b>Flood Forecaster</b>
+         └─ <b>Flood IQ</b>               <span class="muted">AI layer: embedded in every app, and standalone</span></div>
+
+  <h3>Token architecture</h3>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Layer</th><th>Example</th><th>Component may use it?</th></tr></thead>
+    <tbody>
+      <tr><td>1a · Primitive</td><td class="mono">--ui-blue-500: #55C7FF</td><td><span class="pf pf--fail">Never</span></td></tr>
+      <tr><td>1b · Non-colour primitive</td><td class="mono">--spacing-s: 8px · --radius-xs: 4px · --fs-xs: 12px</td><td><span class="pf pf--pass">Yes</span></td></tr>
+      <tr><td>1c · Moded ramp</td><td class="mono">--blue-800 → #3B6DE6 light / #55C7FF dark</td><td><span class="pf pf--large">Only if no semantic token fits</span></td></tr>
+      <tr><td>2 · Semantic</td><td class="mono">--action-primary: var(--blue-800)</td><td><span class="pf pf--pass">Yes — first choice</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================ PRINCIPLES ============================ -->
+<section id="principles">
+  <div class="eyebrow">01 · Philosophy</div>
+  <h2>Principles</h2>
+  <div class="principles">
+    <div class="principle"><div class="n">1</div><h4>The water is the hero</h4><p>The map, network, hydrograph and results carry the colour. Chrome is quiet, neutral and dark so the data reads. If chrome competes with the water, the chrome is wrong.</p></div>
+    <div class="principle"><div class="n">2</div><h4>The art of water movement</h4><p>Beauty comes from real hydraulic data drawn well — a depth grid, a flow line, a long section, a forecast fan. Never from decoration. No gradients, glows or illustrations in the chrome.</p></div>
+    <div class="principle"><div class="n">3</div><h4>One suite, one grammar</h4><p>A user who knows one Flood app can find their way in another. Same shell zones, map controls, footer, Flood IQ panel, icons and states. Products differ in content, not grammar.</p></div>
+    <div class="principle"><div class="n">4</div><h4>State is always explicit</h4><p>At a glance: what is active, selected, being edited, unsaved, running, live, forecast, alerting, reviewed.</p></div>
+    <div class="principle"><div class="n">5</div><h4>Unit, time, provenance</h4><p>Every number has a unit, a time and a provenance — observed, modelled, forecast or AI-derived. These four never look the same.</p></div>
+    <div class="principle"><div class="n">6</div><h4>Flood IQ proposes, the person disposes</h4><p>Every agent action is visible, attributed, previewable and reversible. The agent never silently changes a model, a forecast or an alert.</p></div>
+    <div class="principle"><div class="n">7</div><h4>Expert density, calm hierarchy</h4><p>Long sessions, big networks, live incidents. Density and fast keyboard paths — but the primary answer stays obvious.</p></div>
+    <div class="principle"><div class="n">8</div><h4>Tokens are the only colour</h4><p>No hex in a component. No <code>--ui-*</code> or <code>--brand-*</code> either. Use a semantic token; fall back to a moded ramp only where no semantic token fits.</p></div>
+  </div>
+
+  <h3>Three layers of importance</h3>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Layer</th><th>What</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Primary</td><td>The water on the canvas, or the one answer a panel exists to give (run status, forecast peak, active alert count).</td><td>Canvas: full colour. Panel: <code>--fs-s</code>, Medium, top of the panel.</td></tr>
+      <tr><td>Secondary</td><td>Structure and evidence: model tree, network table, gauge list, properties, chart.</td><td><code>--fs-xs</code>, Regular. Grouped tight.</td></tr>
+      <tr><td>Tertiary</td><td>Provenance and system data: paths, coordinates, timestamps, IDs, source, licence.</td><td><code>--fs-xxs</code>–<code>--fs-xs</code>, <code>--text-tertiary</code>. Edges and footer.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="prose prose--s"><strong>The blur test:</strong> blur the screenshot. The brightest, most saturated area must be the water. If a panel or a button is brighter, demote it.</p>
+</section>
+
+<!-- ============================ WORKFLOW ============================ -->
+<section id="workflow">
+  <div class="eyebrow">02 · Before you design</div>
+  <h2>Workflow</h2>
+  <p class="prose">Declare four things before any design work: the <strong>product</strong>, the <strong>target platform</strong>, the <strong>theme</strong> you design in first (dark-first, ship both), and the <strong>fonts</strong>. Never assume tokens or fonts are loaded.</p>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th style="width:40px">#</th><th>Step</th><th>Reference</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Declare product, platform and theme. Default: React prototype, dark-first, delivered in both themes.</td><td class="mono">products.md · platform-mapping.md</td></tr>
+      <tr><td class="mono">2</td><td>Declare fonts and tokens — link or emit <code>tokens.css</code>.</td><td class="mono">assets/tokens.css</td></tr>
+      <tr><td class="mono">3</td><td>Place it in the shell. Name the zone(s).</td><td class="mono">layout.md</td></tr>
+      <tr><td class="mono">4</td><td>Name the primary layer — "This view lets the ___ ___".</td><td class="mono">SKILL.md §2.2</td></tr>
+      <tr><td class="mono">5</td><td>Name the states — selected, editing, unsaved, running, live, error, empty, agent-proposed. Design each one.</td><td class="mono">SKILL.md §2</td></tr>
+      <tr><td class="mono">6</td><td>Compose with the craft rules.</td><td class="mono">SKILL.md §2.1–2.12</td></tr>
+      <tr><td class="mono">7</td><td>Get exact values.</td><td class="mono">tokens.md</td></tr>
+      <tr><td class="mono">8</td><td>Build the parts. Reuse a Flood Component Library component by its Figma name.</td><td class="mono">components.md</td></tr>
+      <tr><td class="mono">9</td><td>Check — the checklist, in both themes.</td><td class="mono"><a href="#checklist">Checklist ↓</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h4>Platform targets</h4>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Target</th><th>Use it for</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>React prototype</td><td>Interactive concepts and research — Vite, plain CSS variables, <code>flood-icons-fi</code>. Deploy to GitHub Pages.</td><td><span class="pf pf--pass">Yes</span></td></tr>
+      <tr><td>Plain HTML/CSS</td><td>Single-file pattern demos, developer handoff. CSS Grid shell: <code>48px 240px 1fr 240px</code> × <code>48px 1fr 32px</code>.</td><td class="muted">On request</td></tr>
+      <tr><td>Figma</td><td>Flood Component Library components + Experience Library variables; never detach to restyle. Frames 1440×1024, checks at 1024 and 1920.</td><td class="muted">When asked</td></tr>
+      <tr><td>Production</td><td>Map Layer 2 semantic names one-to-one into the platform's theme resources.</td><td><span class="badge badge--draft">Draft</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================ TYPOGRAPHY ============================ -->
+<section id="typography">
+  <div class="eyebrow">03 · Foundations</div>
+  <h2>Typography</h2>
+  <p class="prose"><strong>Two families</strong> — IBM Plex Sans for language, IBM Plex Mono for data. Chronos (Jacobs brand) only on splash, sign-in, start pages and marketing — never in working UI. <strong>Four sizes per screen</strong> from 10, 12, 14, 16 (20 on a start page only); <strong>12px is the default</strong>. <strong>Three weights</strong> — 400, 500, 600. Never Bold.</p>
+
+  <div class="grid-2">
+    <div class="family-card">
+      <div class="cap">--font-system · language</div>
+      <div class="family-card__big">IBM Plex Sans</div>
+      <div class="family-card__chars">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</div>
+      <div class="row" style="margin-top:12px; gap:24px">
+        <span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">SemiBold 600</span>
+      </div>
+    </div>
+    <div class="family-card">
+      <div class="cap">--font-data · values you compare, copy, sort or cite</div>
+      <div class="family-card__big mono">IBM Plex Mono</div>
+      <div class="family-card__chars mono">M016 · 12.403 mAOD · 48.72 m³/s · 1.25 m/s · 384086.63 242047.107 · 2026-11-27 11:42 GMT · +36h</div>
+      <div class="row mono" style="margin-top:12px; gap:24px">
+        <span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Type scale</h3>
+  <div id="typeScale"></div>
+
+  <h3>The Mono rule</h3>
+  <p class="prose">If a user can <strong>compare, copy, sort or cite</strong> the value, set it in Mono — unit labels (<span class="mono">M016</span>), gauge IDs, chainage, levels, flows, coordinates, timestamps, lead times. Names and prose stay in Sans.</p>
+  <div class="dd">
+    <div class="dd__card dd__card--do">
+      <div class="dd__stage">
+        <dl class="props" style="width:260px">
+          <dt>Unit</dt><dd>M016</dd>
+          <dt>Name</dt><dd style="font-family:var(--font-system)">Ironbridge gauge</dd>
+          <dt>Stage</dt><dd>12.403<span class="u">mAOD</span></dd>
+          <dt>Flow</dt><dd>48.72<span class="u">m³/s</span></dd>
+        </dl>
+      </div>
+      <div class="dd__lbl"><b>Do</b> IDs and values in Mono, right-aligned; names in Sans; unit always shown.</div>
+    </div>
+    <div class="dd__card dd__card--dont">
+      <div class="dd__stage">
+        <dl class="props" style="width:260px; font-family:var(--font-system)">
+          <dt>Unit</dt><dd style="font-family:var(--font-system); justify-content:flex-start">M016</dd>
+          <dt>Name</dt><dd style="font-family:var(--font-data); justify-content:flex-start">Ironbridge gauge</dd>
+          <dt>Stage</dt><dd style="font-family:var(--font-system); justify-content:flex-start; font-weight:700">12.4</dd>
+          <dt>Flow</dt><dd style="font-family:var(--font-system); justify-content:flex-start">48.7</dd>
+        </dl>
+      </div>
+      <div class="dd__lbl"><b>Don't</b> Sans for values, Mono for names, Bold weight, missing units, inconsistent decimals.</div>
+    </div>
+  </div>
+
+  <h3>What carries a decision</h3>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Decision</th><th>Size</th><th>Weight</th><th>Colour</th></tr></thead>
+    <tbody>
+      <tr><td>Panel title vs row</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Label vs value</td><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Active vs inactive tab</td><td>No</td><td>Yes</td><td>Yes + surface</td></tr>
+      <tr><td>Selected vs unselected row</td><td>No</td><td>No</td><td>Surface only</td></tr>
+      <tr><td>Normal vs alarm value</td><td>No</td><td>No</td><td>Yes + icon</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================ COLOUR — SEMANTIC ============================ -->
+<section id="colour-semantic">
+  <div class="eyebrow">04 · Foundations · Layer 2</div>
+  <h2>Colour · semantic roles</h2>
+  <p class="prose">The only colour layer a component may reference. Surface numbering is by <strong>elevation</strong> (1 = most raised), matching the Figma <code>surface/*</code> variables. Values below are computed live for the current theme; the arrow shows which primitive each role resolves to.</p>
+  <div id="semanticGroups"></div>
+</section>
+
+<!-- ============================ COLOUR — MEANING ============================ -->
+<section id="colour-meaning">
+  <div class="eyebrow">05 · Foundations</div>
+  <h2>Colour · meaning</h2>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th style="width:44px"></th><th>Family</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td><span class="dot" style="background:var(--text-secondary)"></span></td><td>Neutral ramp</td><td>Shell, text hierarchy, borders, inputs, disabled</td></tr>
+      <tr><td><span class="dot" style="background:var(--border-selected)"></span></td><td>Blue</td><td>Selection, focus, active tool, primary action, active simulation</td></tr>
+      <tr><td><span class="dot" style="background:var(--edit-active)"></span></td><td>Orange</td><td>Editing: selected unit on the map, live edit, drawing, unsaved — and the <span class="badge badge--review">Peer review</span> status</td></tr>
+      <tr><td><span class="dot" style="background:var(--state-error)"></span></td><td>Red</td><td>Error, failed run, instability, destructive action</td></tr>
+      <tr><td><span class="dot" style="background:var(--state-warning)"></span></td><td>Yellow</td><td>Warning, check required</td></tr>
+      <tr><td><span class="dot" style="background:var(--state-success)"></span></td><td>Green</td><td>Success, run complete, approved, valid, data live</td></tr>
+      <tr><td><span class="dot" style="background:var(--agent-accent)"></span></td><td>Purple <span class="badge badge--draft">Draft</span></td><td>Flood IQ: the agent, its cursor, anything AI-derived</td></tr>
+      <tr><td><span class="dot" style="background:var(--severity-severe)"></span></td><td>Warning levels</td><td>Flood alert / warning severity — <strong>flood risk to people only</strong></td></tr>
+      <tr><td><span class="dot" style="background:var(--collab-3)"></span></td><td>Collab hues</td><td>Other users in collab mode: cursor, name tag, their selection</td></tr>
+      <tr><td><span class="dot" style="background:var(--reach-1)"></span></td><td>Reach hues</td><td>Identity of reaches, gauges or catchments (categorical, max 6)</td></tr>
+      <tr><td><span class="dot" style="background:var(--results-depth-4)"></span></td><td>Data ramps</td><td>Results and forecasts: depth, velocity, hazard, difference. Never UI state.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Blue selects. Orange edits. Never swap them.</h3>
+  <div class="dd">
+    <div class="dd__card dd__card--do">
+      <div class="dd__stage" style="background:var(--surface-canvas)">
+        <svg width="260" height="70" viewBox="0 0 260 70" aria-label="Selected row in blue, edited unit in orange">
+          <path d="M10 50 C 70 20, 150 60, 250 25" class="map-reach" style="stroke:var(--reach-1)"/>
+          <g class="map-node"><rect x="40" y="27" width="20" height="20" rx="2"/></g>
+          <g class="map-node is-selected"><rect x="130" y="33" width="20" height="20" rx="2"/></g>
+          <text x="128" y="66" class="map-label map-label--sel">M016</text>
+          <text x="38" y="62" class="map-label">M014</text>
+        </svg>
+        <span class="badge badge--edit">Live edit</span>
+      </div>
+      <div class="dd__lbl"><b>Do</b> Orange ring + fill on the unit being edited; LIVE EDIT state while it lasts.</div>
+    </div>
+    <div class="dd__card dd__card--dont">
+      <div class="dd__stage">
+        <div style="width:100%">
+          <div style="display:flex;height:28px;align-items:center;padding:0 8px;background:var(--edit-fill);color:var(--text-primary);border-radius:2px"><span class="mono">M016</span>&nbsp;· selected row</div>
+          <div style="display:flex;height:28px;align-items:center;padding:0 8px;box-shadow:inset 0 0 0 2px var(--border-selected);border-radius:2px;margin-top:4px"><span class="mono">M017</span>&nbsp;· editing</div>
+        </div>
+      </div>
+      <div class="dd__lbl"><b>Don't</b> Orange for selection or a blue ring for editing.</div>
+    </div>
+  </div>
+
+  <h3>Severity is reserved for flood risk</h3>
+  <div class="dd">
+    <div class="dd__card dd__card--do">
+      <div class="dd__stage"><div class="note note--error" style="width:100%"><i class="ico" data-i="run-failed"></i><div class="note__body"><div class="note__title">Upload failed</div><div class="note__text"><span class="mono">ironbridge_2026.shp</span> — missing .prj. <a href="#feedback">Choose file</a></div></div></div></div>
+      <div class="dd__lbl"><b>Do</b> A failed upload is <code>--state-error</code>.</div>
+    </div>
+    <div class="dd__card dd__card--dont">
+      <div class="dd__stage"><div class="sev sev--severe" style="width:100%"><i class="ico" data-i="warning"></i><span class="sev__lvl">Upload failed</span></div></div>
+      <div class="dd__lbl"><b>Don't</b> Severe Flood Warning colours mean danger to life — never a software state.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COLOUR — MODED ============================ -->
+<section id="colour-moded">
+  <div class="eyebrow">06 · Foundations · Layer 1c</div>
+  <h2>Colour · moded ramps</h2>
+  <p class="prose">The Flood Component Library's interface collection has Light and Dark modes. <strong>Chromatic stops mirror in dark: dark stop N = light stop (1300 − N)</strong>, so <code>--blue-800</code> keeps the role "strong fill that carries text" in both themes. Neutrals don't mirror; they follow the light or dark neutral ramp. A component uses these only where no semantic token fits.</p>
+  <div id="modedRamps"></div>
+</section>
+
+<!-- ============================ COLOUR — PRIMITIVES ============================ -->
+<section id="colour-primitive">
+  <div class="eyebrow">07 · Foundations · Layer 1a</div>
+  <h2>Colour · primitives</h2>
+  <p class="prose">Shared with the Jacobs Experience Library and identical to AquaDNA. <strong>Never referenced by a component</strong> — shown here for lineage only. Low stop = light. Change them in the Experience Library and re-export, never here.</p>
+  <div class="callout callout--draft">
+    <i class="ico" data-i="warning"></i>
+    <div><strong>Dark-neutral extension (placeholder).</strong> v9 uses <span class="mono">#222222</span> for the shell. The shared ramp stops at <span class="mono">#272727</span>, so <span class="mono">n200 #222222</span>, <span class="mono">n300 #1C1C1C</span> and <span class="mono">n400 #161616</span> are added here until the official stops land.</div>
+  </div>
+  <div id="primitiveRamps"></div>
+  <h3>Brand primitives</h3>
+  <p class="prose prose--s">Logo, marketing and the brand action colours only. The brand blues are <strong>not</strong> on the <code>--ui-blue</code> ramp.</p>
+  <div id="brandRamps"></div>
+</section>
+
+<!-- ============================ DATA VIZ ============================ -->
+<section id="dataviz">
+  <div class="eyebrow">08 · Foundations</div>
+  <h2>Data visualisation</h2>
+  <p class="prose">Select a ramp by <strong>data type</strong>, never by preference. Never mix families in one chart; the midpoint of a diverging ramp stays on the baseline; colour is never the only signal. Axis values, tooltips and legends in Mono, always with the unit.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4>Depth <span class="cap">--results-depth-1…5 · seqBlue5 · m</span></h4>
+      <div class="ramp"><div class="ramp__strip" data-ramp="--results-depth-" data-n="5" data-labels="0.00–0.15|0.15–0.30|0.30–0.60|0.60–1.20|&gt; 1.20"></div></div>
+      <h4>Velocity <span class="cap">--results-velocity-1…5 · seqPurple5 · m/s</span></h4>
+      <div class="ramp"><div class="ramp__strip" data-ramp="--results-velocity-" data-n="5" data-labels="0.0–0.5|0.5–1.0|1.0–1.5|1.5–2.0|&gt; 2.0"></div></div>
+      <p class="prose prose--s">Pair velocity with flow arrows.</p>
+    </div>
+    <div>
+      <h4>Hazard rating <span class="badge badge--draft">Draft</span> <span class="cap">--results-hazard-*</span></h4>
+      <div class="ramp"><div class="ramp__strip" data-list="--results-hazard-low|--results-hazard-moderate|--results-hazard-significant|--results-hazard-extreme" data-labels="Low|Moderate|Significant|Extreme"></div></div>
+      <p class="prose prose--s">Match the banding standard exactly (FD2320-style bands to confirm).</p>
+      <h4>Difference B − A <span class="cap">--results-diff-1…9 · divBlueRed · m</span></h4>
+      <div class="ramp"><div class="ramp__strip diff-strip" data-ramp="--results-diff-" data-n="9" data-labels="−0.5|−0.3|−0.1|−0.05|0|+0.05|+0.1|+0.3|+0.5"></div></div>
+      <p class="prose prose--s">Blue = drier, red = wetter. Midpoint is <strong>transparent</strong> — the basemap shows through, never grey.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4>Reach / gauge / catchment identity <span class="cap">--reach-1…6</span></h4>
+      <div class="ramp"><div class="ramp__strip" data-ramp="--reach-" data-n="6"></div></div>
+      <p class="prose prose--s">Max 6. Beyond 6, repeat hues with a dash pattern.</p>
+    </div>
+    <div>
+      <h4>Flood severity <span class="badge badge--draft">Draft scheme</span> <span class="cap">--severity-*</span></h4>
+      <div class="ramp"><div class="ramp__strip" data-list="--severity-none|--severity-alert|--severity-warning|--severity-severe" data-labels="None|Alert|Warning|Severe"></div></div>
+      <p class="prose prose--s">Reserved. Never decorative, never a software state.</p>
+    </div>
+  </div>
+
+  <h4>Time-series provenance</h4>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Provenance</th><th>Line</th><th>Point</th><th>Label</th><th>Token</th></tr></thead>
+    <tbody id="provTable"></tbody>
+  </table>
+  </div>
+
+  <h3>Experience Library dataviz ramps</h3>
+  <p class="prose prose--s">The full catalogue every Flood token chains to. Pass/fail bands: ramp size = number of bands.</p>
+  <div id="datavizCatalogue"></div>
+</section>
+
+<!-- ============================ SPACING ============================ -->
+<section id="spacing">
+  <div class="eyebrow">09 · Foundations</div>
+  <h2>Spacing &amp; sizes</h2>
+  <p class="prose">Spacing carries meaning. Tight is one fact; medium is the same group; wide is a new group; vast is a new context.</p>
+  <div class="grid-2">
+    <div id="spaceScale"></div>
+    <div class="tbl-wrap" style="margin-top:0">
+      <table class="tbl tbl--doc">
+        <thead><tr><th>Spacing</th><th>Means</th><th>e.g.</th></tr></thead>
+        <tbody>
+          <tr><td>Tight 2–4</td><td>"one fact"</td><td>icon + label, value + unit, badge padding</td></tr>
+          <tr><td>Medium 8–12</td><td>"same group"</td><td>tree rows, form fields, rail tools</td></tr>
+          <tr><td>Wide 16–24</td><td>"new group"</td><td>panel sections, dialog blocks</td></tr>
+          <tr><td>Vast 32</td><td>"new context"</td><td>empty states, start pages</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Shell &amp; control sizes</h3>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Token</th><th class="num">Value</th><th>Use</th></tr></thead>
+    <tbody id="shellSizes"></tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================ RADIUS ============================ -->
+<section id="radius">
+  <div class="eyebrow">10 · Foundations</div>
+  <h2>Radius</h2>
+  <p class="prose"><strong>Radius grows with the size of the surface.</strong> 2, then 4–32 in 4px steps. Working chrome stays at 2–8. Large surfaces (sheets, start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing — <strong>never inside the working app</strong> (dashed below).</p>
+  <div class="radius-grid" id="radiusScale"></div>
+</section>
+
+<!-- ============================ ELEVATION ============================ -->
+<section id="elevation">
+  <div class="eyebrow">11 · Foundations</div>
+  <h2>Elevation &amp; containers</h2>
+  <p class="prose">Prefer the top of the list. <strong>Docked panels never get a shadow.</strong> Anything that floats over the map always does, because the map is a busy, unknown background.</p>
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th style="width:40px">#</th><th>Container</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Space alone</td><td>Default</td></tr>
+      <tr><td class="mono">2</td><td>1px <code>--border-primary</code> divider</td><td>Between docked panels and the canvas, between panel sections</td></tr>
+      <tr><td class="mono">3</td><td>Surface step</td><td><code>--surface-2</code> active tab, <code>--surface-3</code> input</td></tr>
+      <tr><td class="mono">4</td><td>Floating surface — <code>--surface-1</code>, <code>--radius-s</code>, <code>--shadow-float</code></td><td>Tool rails, context toolbars, map controls, legends, popovers</td></tr>
+      <tr><td class="mono">5</td><td>Scrim + overlay — <code>--shadow-overlay</code></td><td>Modal dialogs, full-screen Flood IQ</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="specimen">
+    <div class="specimen__bar">Floating vs docked<span class="spacer"></span><span class="mono">--shadow-float · --shadow-overlay</span></div>
+    <div class="specimen__body specimen__body--flush">
+      <div class="elev-demo" style="display:grid;grid-template-columns:180px 1fr">
+        <div style="background:var(--surface-0);border-right:1px solid var(--border-primary);padding:12px;color:var(--text-secondary)">
+          <div class="section-h"><span class="t">Docked panel</span></div>
+          <div class="cap" style="line-height:1.5">No shadow. 1px border to the canvas.</div>
+        </div>
+        <div style="position:relative">
+          <div class="float" style="left:12px;top:12px;padding:4px;display:flex;flex-direction:column;gap:4px;width:32px">
+            <button class="tool is-active" aria-label="Select"><i class="ico" data-i="cursor-select"></i></button>
+            <button class="tool" aria-label="Pan"><i class="ico" data-i="pan"></i></button>
+            <button class="tool" aria-label="Measure"><i class="ico" data-i="measure-tool"></i></button>
+          </div>
+          <div class="float" style="left:64px;top:12px;padding:8px 12px;color:var(--text-secondary)">--shadow-float</div>
+          <div class="dialog" style="position:absolute;right:24px;bottom:24px;width:220px;padding:16px">
+            <div style="font-weight:600;margin-bottom:6px">--shadow-overlay</div>
+            <div class="cap" style="line-height:1.5">Dialogs and full-screen Flood IQ only.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MOTION ============================ -->
+<section id="motion">
+  <div class="eyebrow">12 · Foundations</div>
+  <h2>Motion</h2>
+  <p class="prose">Ease-out, short and quiet. No spring, bounce or parallax. Respect <code>prefers-reduced-motion</code>: drop to opacity only. The results animator is data, not UI motion — it ignores this rule but must always have a pause control.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Durations on <code>--motion-ease</code><span class="spacer"></span><button class="btn btn--secondary btn--sm" id="motionPlay"><i class="ico" data-i="play"></i>Play</button></div>
+    <div class="specimen__body stack" id="motionDemo">
+      <div class="motion-demo"><span class="mono">--motion-fast · 120ms</span><div class="motion-track" data-d="var(--motion-fast)"><span class="motion-dot"></span></div></div>
+      <div class="motion-demo"><span class="mono">--motion-base · 200ms</span><div class="motion-track" data-d="var(--motion-base)"><span class="motion-dot"></span></div></div>
+      <div class="motion-demo"><span class="mono">--motion-slow · 320ms</span><div class="motion-track" data-d="var(--motion-slow)"><span class="motion-dot"></span></div></div>
+      <p class="cap" style="margin:4px 0 0">fast: hover, press, tooltip · base: popover, section expand · slow: panel open/close, layout-mode change</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SHELL ============================ -->
+<section id="shell">
+  <div class="eyebrow">13 · Layout</div>
+  <h2>Suite shell</h2>
+  <p class="prose">Every Flood app uses the same zones: <strong>top navigation, side rail, left panel, canvas with floating tools, right panel, footer</strong>. Products switch zones on or off and fill them differently; they never invent a new frame. All zones sit on <code>--surface-0</code>, separated by a 1px <code>--border-primary</code> line. This is a live Flood Modeller v9 example — click the units, tools, rail and tabs.</p>
+
+  <div class="specimen">
+    <div class="specimen__bar">
+      Flood Modeller · 1D mode
+      <span class="spacer"></span>
+      <button class="btn btn--ghost btn--sm" id="toggleLeft">Toggle left panel</button>
+      <button class="btn btn--ghost btn--sm" id="toggleRight">Toggle right panel</button>
+      <span class="mono">1440 × 720 · scaled to fit</span>
+    </div>
+    <div class="specimen__body specimen__body--flush">
+      <div class="shell" id="shellDemo">
+        <!-- top nav -->
+        <div class="sh-top">
+          <span class="doc-mark__logo"><i class="ico" data-i="flood-ai-2"></i></span>
+          <div class="crumbs">
+            <span>Environment Agency</span><span class="badge badge--neutral">Enterprise</span><span class="crumbs__sep">›</span>
+            <span>Severn Catchment</span><span class="crumbs__sep">›</span>
+            <span class="crumbs__current">Ironbridge 1-in-100</span><span class="badge badge--review">Peer review</span>
+          </div>
+          <div class="doc-top__spacer"></div>
+          <div class="sh-presence" aria-label="Collaborators">
+            <span class="avatar" style="--ring:var(--collab-1)">AK</span>
+            <span class="avatar" style="--ring:var(--collab-3)">JM</span>
+          </div>
+          <div class="input-wrap" style="width:200px"><i class="ico" data-i="search"></i><input placeholder="Search tools or locations" aria-label="Search tools or locations"></div>
+          <span class="avatar">RD</span>
+        </div>
+        <!-- rail -->
+        <nav class="sh-rail" aria-label="Modes">
+          <button class="rail-btn" title="Home  H" aria-label="Home"><i class="ico" data-i="home-outline"></i></button>
+          <div class="rail-sep"></div>
+          <button class="rail-btn is-active" title="FM 1D  1" aria-label="FM 1D"><i class="ico" data-i="cross-section"></i></button>
+          <button class="rail-btn" title="1D Urban (SWMM)  U" aria-label="1D Urban"><i class="ico" data-i="SWMM-urban-junction-mono"></i></button>
+          <button class="rail-btn" title="FM 2D  2" aria-label="FM 2D"><i class="ico" data-i="comp-area"></i></button>
+          <button class="rail-btn" title="TUFLOW  T" aria-label="TUFLOW"><i class="ico" data-i="tuflow-tools-mono"></i></button>
+          <button class="rail-btn" title="Hydrology+  Y" aria-label="Hydrology+"><i class="ico" data-i="river-stations-mono"></i></button>
+          <div class="rail-sep"></div>
+          <button class="rail-btn" title="Simulation  S" aria-label="Simulation"><i class="ico" data-i="simulate-line"></i></button>
+          <button class="rail-btn" title="Results  R" aria-label="Results"><i class="ico" data-i="2D-results-mono"></i></button>
+          <button class="rail-btn" title="Library" aria-label="Library"><i class="ico" data-i="library"></i></button>
+          <div class="rail-spacer"></div>
+          <button class="rail-btn" title="Help" aria-label="Help"><i class="ico" data-i="knowledge-base"></i></button>
+          <button class="rail-btn" title="Changelog" aria-label="Changelog"><i class="ico" data-i="history"></i></button>
+          <button class="rail-btn" title="Settings" aria-label="Settings"><i class="ico" data-i="settings-outline"></i></button>
+        </nav>
+        <!-- left panel -->
+        <aside class="sh-left" aria-label="Model">
+          <div class="sh-tabs" role="tablist"><button role="tab" aria-selected="true">Model</button><button role="tab" aria-selected="false">Layers</button><button role="tab" aria-selected="false">Files</button></div>
+          <div class="input-wrap"><i class="ico" data-i="search"></i><input placeholder="Search model" aria-label="Search model"><i class="ico" data-i="filter" style="margin-right:6px"></i></div>
+          <div>
+            <div class="section-h"><span class="t">Simulation</span><button class="act" aria-label="Add simulation"><i class="ico" data-i="add"></i></button></div>
+            <ul class="tree" id="simTree">
+              <li><div class="tree__row is-selected"><span class="chev is-leaf"></span><i class="ico" data-i="file"></i><span class="lbl mono">Q100_CC.ief</span><span class="end"><span class="badge badge--active">Active</span><label class="switch"><input type="checkbox" checked aria-label="Active simulation"><span></span></label></span></div></li>
+              <li><div class="tree__row"><span class="chev is-leaf"></span><i class="ico" data-i="file"></i><span class="lbl mono">Q100.ief</span><span class="end"><label class="switch"><input type="checkbox" aria-label="Active simulation"><span></span></label></span></div></li>
+              <li><div class="tree__row"><span class="chev is-leaf"></span><i class="ico" data-i="file"></i><span class="lbl mono">run_all.bat</span></div></li>
+            </ul>
+          </div>
+          <div>
+            <div class="section-h"><span class="t">Components</span><button class="act" aria-label="Sort"><i class="ico" data-i="col-order"></i></button></div>
+            <ul class="tree" data-tree>
+              <li><div class="tree__row" style="--lvl:0"><span class="chev is-open">›</span><i class="ico" data-i="network"></i><span class="lbl">FM 1D model</span><span class="end"><label class="check"><input type="checkbox" checked aria-label="Visible"></label></span></div>
+                <ul class="tree">
+                  <li><div class="tree__row" style="--lvl:1"><span class="chev is-leaf"></span><i class="ico" data-i="cross-section"></i><span class="lbl">River sections</span><span class="end cap">142</span></div></li>
+                  <li><div class="tree__row" style="--lvl:1"><span class="chev is-leaf"></span><i class="ico" data-i="weir"></i><span class="lbl">Structures</span><span class="end cap">18</span></div></li>
+                </ul>
+              </li>
+              <li><div class="tree__row" style="--lvl:0"><span class="chev">›</span><i class="ico" data-i="comp-area"></i><span class="lbl">FM 2D model</span><span class="end"><label class="check"><input type="checkbox" aria-label="Visible"></label></span></div></li>
+              <li><div class="tree__row" style="--lvl:0"><span class="chev">›</span><i class="ico" data-i="boundary"></i><span class="lbl">Boundaries / events</span><span class="end"><label class="check"><input type="checkbox" checked aria-label="Visible"></label></span></div></li>
+              <li><div class="tree__row" style="--lvl:0"><span class="chev">›</span><i class="ico" data-i="initial-conditions-2d"></i><span class="lbl">Initial conditions</span><span class="end"><label class="check"><input type="checkbox" checked aria-label="Visible"></label></span></div></li>
+              <li><div class="tree__row" style="--lvl:0"><span class="chev">›</span><i class="ico" data-i="shape-file"></i><span class="lbl">Shapefile groups</span><span class="end"><label class="check"><input type="checkbox" aria-label="Visible"></label></span></div></li>
+            </ul>
+          </div>
+        </aside>
+        <!-- canvas -->
+        <div class="sh-canvas" id="mapCanvas">
+          <svg class="map-svg" id="mapSvg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-label="Map of the Ironbridge reach with depth results"></svg>
+          <div class="float toolrail" role="toolbar" aria-label="Map tools" id="toolRail">
+            <button class="tool is-active" title="Select  V" aria-label="Select"><i class="ico" data-i="cursor-select"></i></button>
+            <button class="tool" title="Pan  H" aria-label="Pan"><i class="ico" data-i="pan"></i></button>
+            <button class="tool" title="Lasso  L" aria-label="Lasso"><i class="ico" data-i="freeform-select"></i></button>
+            <div class="rail-sep"></div>
+            <button class="tool" title="Add vertex  A" aria-label="Add vertex"><i class="ico" data-i="add-vertex"></i></button>
+            <button class="tool" title="Pen  P" aria-label="Pen"><i class="ico" data-i="pen-tool"></i></button>
+            <div class="rail-sep"></div>
+            <button class="tool" title="Measure  M" aria-label="Measure"><i class="ico" data-i="measure-tool"></i></button>
+            <button class="tool" title="Point query  Q" aria-label="Point query"><i class="ico" data-i="point-query"></i></button>
+          </div>
+          <div class="float ctxbar" id="ctxBar" hidden>
+            <span class="badge badge--edit">Live edit</span>
+            <span class="mono" style="padding:0 4px">M016</span>
+            <div class="sep"></div>
+            <button class="tool" aria-label="Move vertex"><i class="ico" data-i="move-vertex"></i></button>
+            <button class="tool" aria-label="Delete vertex"><i class="ico" data-i="delete-vertex"></i></button>
+            <div class="sep"></div>
+            <button class="tool" aria-label="Undo"><i class="ico" data-i="undo"></i></button>
+            <button class="tool" aria-label="Redo"><i class="ico" data-i="redo"></i></button>
+            <div class="sep"></div>
+            <button class="btn btn--primary btn--sm" id="ctxDone">Done</button>
+          </div>
+          <div class="float mapctl" aria-label="Map controls">
+            <button aria-label="North up"><i class="ico ico--20" data-i="north-star"></i></button>
+            <button aria-label="Zoom in"><i class="ico ico--20" data-i="crosshair-add"></i></button>
+            <button aria-label="Zoom out"><i class="ico ico--20" data-i="crosshair-minus"></i></button>
+            <button aria-label="Basemap"><i class="ico ico--20" data-i="layers"></i></button>
+          </div>
+          <div class="float legend" aria-label="Legend">
+            <div class="legend__t">Max depth <span class="mono">m</span></div>
+            <div id="mapLegend"></div>
+          </div>
+          <div class="float scalebar"><i></i>0 · 200 m<br>0 · 600 ft</div>
+        </div>
+        <!-- footer -->
+        <div class="sh-foot">
+          <span class="mono" id="coordReadout">X: 384086.63  Y: 242047.107</span>
+          <span class="mono">///flood.river.bridge</span>
+          <span class="hints">
+            <span><i class="ico ico--12" data-i="mouse-left"></i>Select</span>
+            <span><i class="ico ico--12" data-i="mouse-scroll"></i>Zoom</span>
+            <span><i class="ico ico--12" data-i="mouse-right"></i>Options</span>
+          </span>
+          <span>© OpenStreetMap contributors</span>
+        </div>
+        <!-- right panel -->
+        <aside class="sh-right" aria-label="Details">
+          <div class="sh-tabs" role="tablist" id="rightTabs">
+            <button role="tab" aria-selected="true" data-tab="network">Network</button>
+            <button role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
+            <button role="tab" aria-selected="false" data-tab="iq"><span class="agent-mark">◆</span>Flood IQ</button>
+          </div>
+          <div class="tabpanel" data-panel="network">
+            <div class="input-wrap" style="margin-bottom:8px"><i class="ico" data-i="search"></i><input placeholder="Search units" aria-label="Search units"></div>
+            <table class="dtable" id="shellTable"></table>
+          </div>
+          <div class="tabpanel" data-panel="inventory" hidden>
+            <dl class="props">
+              <dt>River sections</dt><dd>142</dd><dt>Bridges</dt><dd>9</dd><dt>Weirs</dt><dd>6</dd><dt>Spills</dt><dd>11</dd><dt>Junctions</dt><dd>14</dd><dt>Reservoirs</dt><dd>2</dd><dt>Reach length</dt><dd>18 420<span class="u">m</span></dd>
+            </dl>
+          </div>
+          <div class="tabpanel tabpanel--iq" data-panel="iq" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+  <table class="tbl tbl--doc">
+    <thead><tr><th>Zone</th><th class="num">Size</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td>Top navigation</td><td class="num">48</td><td>Product mark · breadcrumb <em>or</em> document tabs · flexible space · presence (collab) · global search · avatar (holds Theme: System · Light · Dark)</td></tr>
+      <tr><td>Side rail</td><td class="num">48</td><td>Icon-only mode switcher; 20–24px icons in 32px hit area; active = <code>--surface-brand</code>; bottom group help · changelog · settings</td></tr>
+      <tr><td>Left panel</td><td class="num">240 <span class="cap">180–520</span></td><td>Tabs · search · sections · tree. Drag handle resizes; double-click resets.</td></tr>
+      <tr><td>Canvas</td><td class="num">fluid</td><td>Map or main work surface. Floating: tool rail TL, context toolbar TC, map controls TR, legend + scale BL. No docked toolbar across the top.</td></tr>
+      <tr><td>Right panel</td><td class="num">240 <span class="cap">180–520</span></td><td>Same anatomy. Product tabs, <strong>Flood IQ always last</strong>. Data tables live here.</td></tr>
+      <tr><td>Footer</td><td class="num">32</td><td>Canvas only. Coordinates (Mono) · what3words · mouse hints · attribution. Animator expands upward in results mode.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="responsive">
+  <div class="eyebrow">14 · Layout</div>
+  <h2>Sizes &amp; layout modes</h2>
+  <div class="grid-2">
+    <div>
+      <div class="tbl-wrap" style="margin-top:0">
+      <table class="tbl tbl--doc">
+        <thead><tr><th>Viewport</th><th>Behaviour</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">≥ 1440</td><td>Both panels open by default.</td></tr>
+          <tr><td class="mono">1280</td><td>Right panel collapses to its tab strip; opens over the canvas.</td></tr>
+          <tr><td class="mono">1024</td><td>Tablet (Flood Alert). Left panel collapses to the rail; one panel at a time, as an overlay.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="prose prose--s">Test at <span class="mono">1024 · 1280 · 1440 · 1920</span>. This page's shell demo reacts to your window width the same way.</p>
+    </div>
+    <div>
+      <p class="prose prose--s">A <strong>layout mode</strong> is a named preset of which panels are open, their widths and which context toolbar shows. Switching animates over <code>--motion-slow</code>. The mode shows as the active rail icon. Modes never move the top nav, rail or footer.</p>
+      <div class="row">
+        <span class="badge badge--neutral">1D (default)</span>
+        <span class="badge badge--neutral">1D Interactions</span>
+        <span class="badge badge--neutral">2D Flex</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BUTTONS ============================ -->
+<section id="buttons">
+  <div class="eyebrow">15 · Components · <span class="mono">Button 340:66412</span></div>
+  <h2>Buttons</h2>
+  <p class="prose"><code>Flood{Primary,Secondary,Ghost,Danger}Button</code> + <code>12px</code> variants and <code>FloodUnstyledLink</code>. <strong>One primary per view.</strong> In a dialog footer: secondary left, primary right. Radius <code>--radius-xs</code>.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Variants × states</div>
+    <div class="specimen__body">
+      <div class="state-grid">
+        <span></span><span class="cap">Default</span><span class="cap">Hover</span><span class="cap">Focused</span><span class="cap">Pressed</span><span class="cap">Disabled</span>
+        <span class="label-s">Primary</span>
+        <button class="btn btn--primary">Run simulation</button><button class="btn btn--primary is-hover">Run simulation</button><button class="btn btn--primary is-focus">Run simulation</button><button class="btn btn--primary is-pressed">Run simulation</button><button class="btn btn--primary" disabled>Run simulation</button>
+        <span class="label-s">Secondary</span>
+        <button class="btn btn--secondary">Cancel</button><button class="btn btn--secondary is-hover">Cancel</button><button class="btn btn--secondary is-focus">Cancel</button><button class="btn btn--secondary is-pressed">Cancel</button><button class="btn btn--secondary" disabled>Cancel</button>
+        <span class="label-s">Ghost</span>
+        <button class="btn btn--ghost"><i class="ico" data-i="filter"></i>Filter</button><button class="btn btn--ghost is-hover"><i class="ico" data-i="filter"></i>Filter</button><button class="btn btn--ghost is-focus"><i class="ico" data-i="filter"></i>Filter</button><button class="btn btn--ghost is-pressed"><i class="ico" data-i="filter"></i>Filter</button><button class="btn btn--ghost" disabled><i class="ico" data-i="filter"></i>Filter</button>
+        <span class="label-s">Danger</span>
+        <button class="btn btn--danger">Discard results</button><button class="btn btn--danger is-hover">Discard results</button><button class="btn btn--danger is-focus">Discard results</button><button class="btn btn--danger is-pressed">Discard results</button><button class="btn btn--danger" disabled>Discard results</button>
+      </div>
+    </div>
+  </div>
+  <div class="specimen">
+    <div class="specimen__bar">Sizes, icon, split, group, link</div>
+    <div class="specimen__body stack" style="gap:16px">
+      <div class="row">
+        <button class="btn btn--primary btn--sm">Small 24</button>
+        <button class="btn btn--primary">Regular 32</button>
+        <button class="btn btn--primary btn--lg">Large 40</button>
+        <span class="cap">12px Medium · 8 / 12 / 16 side padding · 16px icon · 4px gap</span>
+      </div>
+      <div class="row">
+        <button class="btn btn--ghost btn--icon btn--sm" aria-label="More"><i class="ico" data-i="ellipsis-hor"></i></button>
+        <button class="btn btn--secondary btn--icon" aria-label="Download"><i class="ico" data-i="download"></i></button>
+        <button class="btn btn--secondary btn--icon btn--round" aria-label="Zoom to extent"><i class="ico" data-i="zoom-to-extent"></i></button>
+        <div class="btn-split"><button class="btn btn--primary"><i class="ico" data-i="play"></i>Run</button><button class="btn btn--primary" aria-label="Run options"><i class="ico ico--12" data-i="down-arrow"></i></button></div>
+        <div class="btn-group"><button class="btn btn--secondary btn--sm">1D</button><button class="btn btn--secondary btn--sm">2D</button><button class="btn btn--secondary btn--sm">1D-2D</button></div>
+        <button class="btn btn--link">Open log</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INPUTS ============================ -->
+<section id="inputs">
+  <div class="eyebrow">16 · Components · <span class="mono">Input Field 2059:11</span></div>
+  <h2>Inputs</h2>
+  <p class="prose">24px, <code>--surface-3</code>, no border at rest, 1px <code>--border-focus</code> on focus. Visible label — no placeholder-only fields (search is the exception). Units as a suffix inside the field. Measured values and IDs in Mono, right-aligned. Validate on blur; the error stays until fixed.</p>
+  <div class="specimen">
+    <div class="specimen__body">
+      <div class="grid-4">
+        <div class="field"><label for="i1">Unit label</label><div class="input-wrap"><input id="i1" class="mono" style="text-align:left" value="M016"></div></div>
+        <div class="field"><label for="i2">Design flow</label><div class="input-wrap"><input id="i2" class="mono" value="48.720"><span class="suffix">m³/s</span></div></div>
+        <div class="field"><label for="i3">Manning's n</label><div class="input-wrap is-error"><input id="i3" class="mono" value="0.4" aria-invalid="true" aria-describedby="i3e"></div><div class="field__error" id="i3e"><i class="ico ico--12" data-i="warning"></i>Expected 0.010–0.200</div></div>
+        <div class="field"><label for="i4">Timestep</label><div class="input-wrap is-disabled"><input id="i4" class="mono" value="2.0" disabled><span class="suffix">s</span></div></div>
+        <div class="field"><span class="field__label">Search</span><div class="input-wrap"><i class="ico" data-i="search"></i><input placeholder="Search 1D units…" aria-label="Search 1D units"></div></div>
+        <div class="field"><label for="i6">Event</label><select id="i6" class="input"><option>Q100 + 40% CC</option><option>Q100</option><option>Q30</option></select></div>
+        <div class="field"><label for="i7">Bank level</label><div class="input-wrap"><input id="i7" class="mono" value="12.400"><span class="suffix">mAOD</span></div></div>
+        <div class="field"><label for="i8">Chainage</label><div class="input-wrap"><input id="i8" class="mono" value="1 240.0"><span class="suffix">m</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TABS ============================ -->
+<section id="tabs">
+  <div class="eyebrow">17 · Components · <span class="mono">Tabs 429:62605</span></div>
+  <h2>Tabs</h2>
+  <div class="grid-2">
+    <div>
+      <h4>Panel tabs — segmented, 24px</h4>
+      <p class="prose prose--s">Active <code>--surface-2</code> + Medium.</p>
+      <div class="sh-tabs" role="tablist" style="width:260px" data-seg>
+        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><span class="agent-mark">◆</span>Flood IQ</button>
+      </div>
+    </div>
+    <div>
+      <h4>Document tabs — top nav</h4>
+      <p class="prose prose--s">Label + ×, active tab on <code>--surface-0</code> joined to the canvas, unsaved dot <code>--edit-unsaved</code>.</p>
+      <div class="tabs-doc" data-doctabs>
+        <button class="tab-doc is-active">Ironbridge.dat<span class="x"><i class="ico ico--12" data-i="cancel"></i></span></button>
+        <button class="tab-doc">Buildwas.dat<span class="dot" aria-label="Unsaved"></span></button>
+        <button class="tab-doc">Coalport_2D.xml<span class="x"><i class="ico ico--12" data-i="cancel"></i></span></button>
+        <button class="tab-doc" aria-label="New tab" style="padding:0 8px"><i class="ico" data-i="add"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TOGGLES ============================ -->
+<section id="toggles">
+  <div class="eyebrow">18 · Components · <span class="mono">Switch 4418:119907 · Checkbox 4418:128159 · Radio 4420:477</span></div>
+  <h2>Switch · checkbox · radio</h2>
+  <p class="prose">Switch (24×12) for on/off state that takes effect immediately — Active simulation, layer visibility in compact lists. Checkbox (12px, <code>--radius-xxs</code>) for selection and visibility in trees. <strong>Never a switch inside a form that has a Save button.</strong></p>
+  <div class="specimen">
+    <div class="specimen__body">
+      <div class="grid-3">
+        <div class="stack">
+          <span class="label-s">Switch</span>
+          <label class="row" style="gap:8px"><span class="switch"><input type="checkbox" checked><span></span></span>On</label>
+          <label class="row" style="gap:8px"><span class="switch"><input type="checkbox"><span></span></span>Off</label>
+          <label class="row muted" style="gap:8px"><span class="switch"><input type="checkbox" disabled><span></span></span>Disabled</label>
+        </div>
+        <div class="stack">
+          <span class="label-s">Checkbox</span>
+          <label class="check"><input type="checkbox" checked>River sections</label>
+          <label class="check"><input type="checkbox" id="indet">Structures (some)</label>
+          <label class="check"><input type="checkbox">Spills</label>
+          <label class="check muted"><input type="checkbox" disabled>Disabled</label>
+        </div>
+        <div class="stack">
+          <span class="label-s">Radio</span>
+          <label class="check"><input type="radio" name="r1" checked>Steady</label>
+          <label class="check"><input type="radio" name="r1">Unsteady</label>
+          <label class="check muted"><input type="radio" name="r1" disabled>Disabled</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BADGES ============================ -->
+<section id="badges">
+  <div class="eyebrow">19 · Components · <span class="mono">Badge 2076:8078</span></div>
+  <h2>Badges, status &amp; severity</h2>
+  <p class="prose">Pill, <code>--fs-xxs</code> Medium uppercase. Colour the value, icon or ring — not the whole row.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Governance · state · editing · agent</div>
+    <div class="specimen__body row">
+      <span class="badge badge--active">Active</span>
+      <span class="badge badge--review">Peer review</span>
+      <span class="badge badge--approved">Approved</span>
+      <span class="badge badge--draft">Draft</span>
+      <span class="badge badge--neutral">Enterprise</span>
+      <span class="badge badge--edit"><span class="pip"></span>Live edit</span>
+      <span class="badge badge--success"><span class="pip"></span>Complete</span>
+      <span class="badge badge--info"><span class="pip"></span>Running</span>
+      <span class="badge badge--warning"><span class="pip"></span>Check</span>
+      <span class="badge badge--error"><span class="pip"></span>Failed</span>
+      <span class="badge badge--agent"><span class="agent-mark">◆</span>By Flood IQ</span>
+    </div>
+  </div>
+  <div class="specimen">
+    <div class="specimen__bar">Flood severity — Flood Alert / Forecaster <span class="badge badge--draft">Draft scheme</span><span class="spacer"></span><span class="mono">--severity-*</span></div>
+    <div class="specimen__body">
+      <div class="stack" style="max-width:420px">
+        <div class="sev sev--severe"><i class="ico" data-i="warning"></i><span class="sev__lvl">Severe Flood Warning</span><span class="muted">Danger to life</span><span class="sev__n">1</span></div>
+        <div class="sev sev--warning"><i class="ico" data-i="warning"></i><span class="sev__lvl">Flood Warning</span><span class="muted">Flooding expected</span><span class="sev__n">4</span></div>
+        <div class="sev sev--alert"><i class="ico" data-i="notification"></i><span class="sev__lvl">Flood Alert</span><span class="muted">Flooding possible</span><span class="sev__n">12</span></div>
+        <div class="sev sev--none"><i class="ico" data-i="check"></i><span class="sev__lvl">No alerts in force</span><span class="sev__n">—</span></div>
+      </div>
+      <p class="cap" style="margin-top:12px">Open question: product "Flood Alert" vs severity level "Flood Alert" naming clash.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MENUS ============================ -->
+<section id="menus">
+  <div class="eyebrow">20 · Components · <span class="mono">Tooltip 4418:123757</span></div>
+  <h2>Menus, pickers &amp; tooltips</h2>
+  <p class="prose"><code>--surface-1</code>, <code>--radius-s</code>, <code>--shadow-float</code>, 4px padding, 28px rows, 16px icon + label + optional shortcut (Mono, tertiary). A picker adds search on top and a type caption under each name. Escape closes and returns focus.</p>
+  <div class="specimen">
+    <div class="specimen__body specimen__body--canvas row row--top" style="gap:32px">
+      <div class="menu" role="menu">
+        <div class="menu__item" role="menuitem"><i class="ico" data-i="edit"></i>Edit unit<span class="kbd">E</span></div>
+        <div class="menu__item is-hover" role="menuitem"><i class="ico" data-i="copy"></i>Duplicate<span class="kbd">⌘D</span></div>
+        <div class="menu__item" role="menuitem"><i class="ico" data-i="time-series-mono"></i>Show time series<span class="kbd">T</span></div>
+        <div class="menu__item" role="menuitem"><i class="ico" data-i="tuflow-long-section-mono"></i>Long section<span class="kbd">⇧L</span></div>
+        <div class="menu__sep"></div>
+        <div class="menu__item menu__item--danger" role="menuitem"><i class="ico" data-i="delete"></i>Delete unit<span class="kbd">⌫</span></div>
+      </div>
+      <div class="menu">
+        <div class="input-wrap menu__search"><i class="ico" data-i="search"></i><input placeholder="Search 1D units…" aria-label="Search 1D units"></div>
+        <div class="menu__item menu__item--two is-hover"><i class="ico" data-i="cross-section"></i><span class="t">River Section<small>River</small></span></div>
+        <div class="menu__item menu__item--two"><i class="ico" data-i="weir"></i><span class="t">Broad-crested Weir<small>Weirs</small></span></div>
+        <div class="menu__item menu__item--two"><i class="ico" data-i="bridge"></i><span class="t">Arch Bridge<small>Bridges</small></span></div>
+        <div class="menu__item menu__item--two"><i class="ico" data-i="conduit"></i><span class="t">Circular Conduit<small>Conduit</small></span></div>
+      </div>
+      <div class="stack" style="gap:16px">
+        <span class="tooltip">Measure <kbd>M</kbd></span>
+        <span class="tooltip">Run simulation <kbd>⌘R</kbd></span>
+        <span class="tooltip"><span class="mono">M016</span> · River Section</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DIALOGS ============================ -->
+<section id="dialogs">
+  <div class="eyebrow">21 · Components</div>
+  <h2>Dialogs</h2>
+  <p class="prose">One bounded task. 24px padding, 16px SemiBold title, footer right-aligned. A destructive confirm states the action in the title, the consequence in the body, and labels the danger button with the verb — never "OK". <strong>Never a modal inside a modal.</strong></p>
+  <div class="specimen">
+    <div class="specimen__bar">Destructive confirm (v8 ConfirmModal)<span class="spacer"></span><button class="btn btn--secondary btn--sm" id="openDialog">Open live dialog</button></div>
+    <div class="specimen__body specimen__body--flush">
+      <div class="scrim-stage">
+        <div class="dialog" role="dialog" aria-labelledby="dlgT">
+          <h4 id="dlgT">Revert Ironbridge to start?</h4>
+          <p>This discards 14 edits made since <span class="mono">09:12</span>, including 3 accepted Flood IQ changes. Results from <span class="mono">Q100_CC</span> will be marked out of date.</p>
+          <div class="dialog__diff">M016  Manning's n   0.040 → 0.035<br>M017  Bank level    12.55 → 12.40 mAOD<br><span class="muted">+ 12 more</span></div>
+          <div class="dialog__foot"><button class="btn btn--secondary">Cancel</button><button class="btn btn--danger">Revert to start</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="dialog" id="liveDialog" aria-labelledby="ldT">
+    <h4 id="ldT">Withdraw Flood Warning?</h4>
+    <p>Withdrawing <span class="mono">FW-061-Ironbridge</span> notifies <span class="mono">1 284</span> registered recipients that flooding is no longer expected. This cannot be recalled.</p>
+    <div class="dialog__foot"><button class="btn btn--secondary" value="cancel" formmethod="dialog" id="ldCancel">Cancel</button><button class="btn btn--danger" id="ldOk">Withdraw warning</button></div>
+  </dialog>
+</section>
+
+<!-- ============================ FEEDBACK ============================ -->
+<section id="feedback">
+  <div class="eyebrow">22 · Components · <span class="mono">Notification 3821:1448 · Progress 2209:7310</span></div>
+  <h2>Feedback</h2>
+  <p class="prose">Errors are inline, stay on screen, name the cause and the affected item, and offer one recovery action. <strong>Toasts only for "Saved" or "Copied"</strong> — never for an error, failed run, alert or model change. Loading: thin bar + <span class="mono">LOADING…</span>, no illustrated skeletons. Empty: one line and one action, no illustration.</p>
+  <div class="specimen">
+    <div class="specimen__body stack">
+      <div class="note note--info"><i class="ico" data-i="information"></i><div class="note__body"><div class="note__title">Results out of date</div><div class="note__text">3 units changed since the last run of <span class="mono">Q100_CC</span>. <a href="#run-status">Re-run</a></div></div></div>
+      <div class="note note--success"><i class="ico" data-i="check"></i><div class="note__body"><div class="note__title">Run complete</div><div class="note__text"><span class="mono">Q100_CC</span> finished in <span class="mono">00:14:32</span> with 0 errors, 2 warnings.</div></div></div>
+      <div class="note note--warning"><i class="ico" data-i="warning"></i><div class="note__body"><div class="note__title">Telemetry stale</div><div class="note__text">Gauge <span class="mono">2134</span> last reported <span class="mono">47 min</span> ago (threshold 30 min).</div></div></div>
+      <div class="note note--error"><i class="ico" data-i="run-failed"></i><div class="note__body"><div class="note__title">Run failed at <span class="mono">t = 06:42:10</span></div><div class="note__text">Solver diverged at unit <span class="mono">M022</span> (negative depth). <a href="#run-status">Open unit</a></div></div></div>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="specimen" style="margin-top:0"><div class="specimen__bar">Toast</div><div class="specimen__body"><button class="btn btn--secondary" id="toastBtn">Save model</button><div style="margin-top:12px"><span class="toast"><i class="ico" data-i="check"></i>Saved</span></div></div></div>
+    <div class="specimen" style="margin-top:0"><div class="specimen__bar">Loading</div><div class="specimen__body stack"><div class="progress progress--indet"><span></span></div><span class="mono muted">LOADING…</span></div></div>
+    <div class="specimen" style="margin-top:0"><div class="specimen__bar">Empty</div><div class="specimen__body stack"><span class="muted">No units match "weir" in reach Coalport.</span><button class="btn btn--ghost btn--sm" style="align-self:flex-start">Clear filter</button></div></div>
+  </div>
+  <div class="row">
+    <span class="live live--ok">Live · updated 11:42</span>
+    <span class="live live--stale">Stale · 47 min</span>
+    <span class="cap">Live data freshness (Alert, Forecaster, Platform)</span>
+  </div>
+</section>
+
+<!-- ============================ TREE ============================ -->
+<section id="tree">
+  <div class="eyebrow">23 · Components</div>
+  <h2>Tree</h2>
+  <p class="prose">28px rows, 16px indent. Row = chevron · type icon · label · right control. Hover <code>--surface-hover</code>; selected <code>--surface-selected</code>. The active simulation adds an <span class="badge badge--active">Active</span> badge and a switch. Click rows to select; click chevrons to expand.</p>
+  <div class="specimen">
+    <div class="specimen__body"><div class="panel" id="treeDemo"></div></div>
+  </div>
+</section>
+
+<!-- ============================ TABLE ============================ -->
+<section id="table">
+  <div class="eyebrow">24 · Components</div>
+  <h2>Table</h2>
+  <p class="prose">Header 28px, sticky. Rows 28px, a line between <strong>groups only</strong> — no zebra, no vertical rules. Numbers Mono, right-aligned, same decimals per column, unit in the header. Selected row adds a 1px <code>--border-selected</code> outline when also selected on the map. Absent values are typed.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Network — grouped by reach<span class="spacer"></span><span class="mono">Label · Unit · Sub unit · Stage · Flow</span></div>
+    <div class="specimen__body specimen__body--flush" style="max-height:420px;overflow:auto">
+      <table class="dtable" id="networkTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROPERTIES ============================ -->
+<section id="properties">
+  <div class="eyebrow">25 · Components</div>
+  <h2>Properties</h2>
+  <p class="prose">Label–value pairs in a <code>&lt;dl&gt;</code>: label <code>--text-secondary</code> left, value Mono right, 24px rows. Editable values become inputs on click. Group with section headers.</p>
+  <div class="specimen">
+    <div class="specimen__body">
+      <div class="panel" style="width:300px">
+        <div class="section-h"><span class="t">River Section · <span class="mono">M016</span></span><button class="act" aria-label="Edit"><i class="ico" data-i="edit"></i></button></div>
+        <dl class="props">
+          <dt>Chainage</dt><dd>1 240.0<span class="u">m</span></dd>
+          <dt>Bed level</dt><dd>8.215<span class="u">mAOD</span></dd>
+          <dt>Bank level</dt><dd>12.400<span class="u">mAOD</span></dd>
+          <dt>Manning's n</dt><dd>0.040</dd>
+          <dt>Panel markers</dt><dd>3</dd>
+        </dl>
+        <div class="section-h" style="margin-top:8px"><span class="t">Results · max</span></div>
+        <dl class="props">
+          <dt>Stage</dt><dd>12.861<span class="u">mAOD</span></dd>
+          <dt>Flow</dt><dd>148.30<span class="u">m³/s</span></dd>
+          <dt>Velocity</dt><dd>1.82<span class="u">m/s</span></dd>
+          <dt>Time of peak</dt><dd>+31:20<span class="u">h</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RUN STATUS ============================ -->
+<section id="run-status">
+  <div class="eyebrow">26 · Components</div>
+  <h2>Run status</h2>
+  <p class="prose">Queued · Running n% · Complete · Failed · Cancelled. Elapsed in Mono; warnings and errors counted at the top of the log. Failed runs stay visible with the first error and one recovery action.</p>
+  <div class="specimen">
+    <div class="specimen__body"><div style="max-width:520px">
+      <div class="run"><i class="ico" data-i="run-todo" style="color:var(--icon-secondary)"></i><span><span class="mono">Q30.ief</span> · Queued</span><span class="elapsed">—</span></div>
+      <div class="run"><i class="ico" data-i="run-in-progress" style="color:var(--state-info)"></i><span><span class="mono">Q100_CC.ief</span> · Running <span class="mono" id="runPct">62%</span></span><span class="elapsed" id="runElapsed">00:09:02</span><div class="progress"><span id="runBar" style="--p:62%"></span></div></div>
+      <div class="run"><i class="ico" data-i="check" style="color:var(--state-success)"></i><span><span class="mono">Q100.ief</span> · Complete</span><span class="elapsed">00:14:32</span><div class="progress progress--success"><span style="--p:100%"></span></div><div class="detail"><span class="mono">0</span> errors · <span class="mono">2</span> warnings</div></div>
+      <div class="run"><i class="ico" data-i="run-failed" style="color:var(--state-error)"></i><span><span class="mono">Q1000.ief</span> · Failed</span><span class="elapsed">00:06:42</span><div class="progress progress--error"><span style="--p:46%"></span></div><div class="detail">First error: negative depth at <span class="mono">M022</span>, <span class="mono">t = 06:42:10</span>. <button class="btn btn--link">Open unit</button></div></div>
+      <div class="run"><i class="ico" data-i="stop" style="color:var(--icon-secondary)"></i><span><span class="mono">Q200.ief</span> · Cancelled</span><span class="elapsed">00:01:10</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============================ MAP UNITS ============================ -->
+<section id="map-units">
+  <div class="eyebrow">27 · Map · <span class="mono">FloodCalculationPoint 4471:9154</span></div>
+  <h2>Calculation points</h2>
+  <p class="prose">Every unit type has <strong>Default · Hover · Selected</strong>. Default <code>--map-node-fill</code> + 1px <code>--map-node-stroke</code>; Hover <code>--map-hover</code> halo; Selected 2px <code>--edit-active</code> ring + <code>--edit-fill</code>. Junctions use a dashed ring. Full icons ≥ 1:10 000, mini variants below.</p>
+  <div class="specimen">
+    <div class="specimen__body specimen__body--canvas"><div class="cp-grid" id="cpGrid"></div></div>
+  </div>
+  <h4>Reaches, vertices and labels</h4>
+  <p class="prose prose--s">Reach line 2px in <code>--reach-n</code>. While drawing, the pending link is a dashed <code>--edit-pending</code> line. Vertex 8px square <code>--map-vertex</code>; selected vertex <code>--edit-active</code>. Labels Mono with a 2px <code>--map-label-halo</code> — never a filled box, except a selected label.</p>
+  <div class="specimen">
+    <div class="specimen__body specimen__body--canvas" style="padding:0"><svg viewBox="0 0 900 140" class="chart" id="reachDemo" aria-label="Reach, pending link and vertex examples"></svg></div>
+  </div>
+</section>
+
+<!-- ============================ CURSORS ============================ -->
+<section id="cursors">
+  <div class="eyebrow">28 · Map · <span class="mono">Cursor 4471:10116</span></div>
+  <h2>Cursors &amp; collaboration</h2>
+  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the ◆ mark — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
+  <div class="specimen">
+    <div class="specimen__body specimen__body--canvas row" style="gap:40px" id="cursorRow"></div>
+  </div>
+  <div class="callout callout--draft"><i class="ico" data-i="warning"></i><div>Collab hues exclude purple so Flood IQ stays distinct. The v9 concept shows a purple collaborator cursor — to settle with the Flood IQ colour question.</div></div>
+</section>
+
+<!-- ============================ TIME SERIES ============================ -->
+<section id="timeseries">
+  <div class="eyebrow">29 · Data</div>
+  <h2>Time series &amp; hydrograph</h2>
+  <p class="prose">Observed solid with filled points; modelled solid; forecast <strong>dashed after now</strong> with an uncertainty band; AI-derived dotted with hollow points. A vertical <strong>NOW</strong> line separates past from future. Thresholds are labelled dashed lines. A gap is never interpolated. Hover the chart.</p>
+  <div class="specimen">
+    <div class="specimen__body">
+      <div class="chart-head"><span class="t">Stage · Ironbridge</span><span class="mono muted">2134</span><span class="cap">26 Nov 00:00 → 28 Nov 12:00 GMT · mAOD</span></div>
+      <div class="chart-wrap"><svg class="chart" id="hydro" viewBox="0 0 960 340" aria-label="Hydrograph"></svg><div class="chart-tip" id="hydroTip"></div></div>
+      <div class="chart-legend" id="hydroLegend"></div>
+    </div>
+    <div class="animator">
+      <button class="btn btn--ghost btn--icon btn--sm" aria-label="Step back"><i class="ico" data-i="skip-back-frame"></i></button>
+      <button class="btn btn--ghost btn--icon btn--sm" id="animPlay" aria-label="Play"><i class="ico" data-i="play"></i></button>
+      <button class="btn btn--ghost btn--icon btn--sm" aria-label="Step forward"><i class="ico" data-i="skip-forward-frame"></i></button>
+      <span class="cap">1×</span>
+      <input type="range" id="animSlider" min="0" max="120" value="60" aria-label="Time">
+      <span class="t" id="animTime">27 Nov 06:00</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ LONG SECTION ============================ -->
+<section id="long-section">
+  <div class="eyebrow">30 · Data</div>
+  <h2>Long section</h2>
+  <p class="prose">Chainage on x (Mono, m), level on y (mAOD). Bed solid, banks dashed, water surface filled to bed in <code>--results-depth-3</code>. Units as ticks with IDs. Linked to the map: hovering a chainage highlights the unit.</p>
+  <div class="specimen">
+    <div class="specimen__body"><div class="chart-wrap"><svg class="chart" id="longsec" viewBox="0 0 960 280" aria-label="Long section"></svg><div class="chart-tip" id="lsTip"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================ ABSENCE ============================ -->
+<section id="absence">
+  <div class="eyebrow">31 · Data</div>
+  <h2>Typed absence</h2>
+  <p class="prose">An empty value has a type. Never a blank. "Why is this empty?" must be answerable in one hover. Never interpolate across a gap.</p>
+  <div class="grid-4">
+    <div class="abs-card" title="Dry: computed, value is zero. Valid."><div class="abs-card__map"><div class="cell dry"></div></div><div class="abs-card__body"><span class="t">Dry / zero</span><span class="d">Computed or observed; value is zero. Valid. No fill — the basemap shows through.</span><div class="abs-card__val"><span class="muted">Depth</span><span style="color:var(--text-tertiary)">0.000</span></div></div></div>
+    <div class="abs-card" title="Inactive: not simulated here."><div class="abs-card__map"><div class="cell inactive"></div></div><div class="abs-card__body"><span class="t">Inactive</span><span class="d">Not simulated / not monitored here. <code>--absence-inactive</code> hatch.</span><div class="abs-card__val"><span class="muted">Depth</span><span>–</span></div></div></div>
+    <div class="abs-card" title="Missing: telemetry outage since 10:55."><div class="abs-card__map"><div class="cell missing"></div></div><div class="abs-card__body"><span class="t">Missing</span><span class="d">Expected but not received. <code>--absence-missing</code> outline.</span><div class="abs-card__val"><span style="color:var(--state-warning);font-size:10px;font-weight:500">NO DATA</span><span class="muted" style="font-size:10px">last 12.31 @ 10:55</span></div></div></div>
+    <div class="abs-card" title="Unstable: solver diverged."><div class="abs-card__map"><div class="cell unstable"><i class="ico" data-i="warning"></i></div></div><div class="abs-card__body"><span class="t">Unstable / failed</span><span class="d">Solver diverged or failed QA. Outline + icon; never plotted as real.</span><div class="abs-card__val"><span class="muted">Depth</span><span style="color:var(--absence-unstable);text-decoration:line-through">-0.042</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============================ FLOOD IQ ============================ -->
+<section id="flood-iq">
+  <div class="eyebrow">32 · Flood IQ · <span class="badge badge--draft">Draft hue</span></div>
+  <h2>Flood IQ — agent panel</h2>
+  <p class="prose">Lives in the right panel as the <strong>last tab in every product</strong>, expandable to full screen; the standalone chatbot reuses every part in the canvas column. <strong>Flood IQ proposes, the person disposes:</strong> one colour, one mark, one cursor; every change previewed (dashed <code>--agent-border</code>), attributed and undoable; reasoning collapsed by default; credit cost shown before an expensive action; permissions always visible.</p>
+  <div class="row row--top" style="gap:32px">
+    <div id="iqHost"></div>
+    <div style="flex:1;min-width:280px">
+      <div class="tbl-wrap" style="margin-top:0">
+      <table class="tbl tbl--doc">
+        <thead><tr><th>Rule</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Identity</td><td>◆ mark + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
+          <tr><td>Proposed change</td><td>Dashed <code>--agent-border</code> card; before → after in Mono; scope count; Preview / Reject / Accept.</td></tr>
+          <tr><td>Preview</td><td>Draws dashed <code>--agent-border</code> geometry on the map.</td></tr>
+          <tr><td>Follow</td><td>Canvas pans to the agent cursor; any manual pan turns it off.</td></tr>
+          <tr><td>Cost</td><td>Credit estimate before an action above threshold, with Cancel.</td></tr>
+          <tr><td>History</td><td>Accepted changes show "by Flood IQ", with undo.</td></tr>
+          <tr><td>Permissions</td><td>Visible in the header: read, change, connected MCP tools and agents.</td></tr>
+          <tr><td>Settings</td><td>Open as a side sheet, not a modal.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h4>Hand-off</h4>
+      <p class="prose prose--s">"Open in Flood Modeller" opens the model with the thread in the embedded panel; "Continue in Flood IQ" opens the same thread standalone. Thread, permissions and history carry over.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PLAYGROUND ============================ -->
+<section id="playground">
+  <div class="eyebrow">Playground · test &amp; review</div>
+  <h2>Playground — live components, random data</h2>
+  <p class="prose">Test and review library components against <strong>seeded random data</strong>. Pick a component, change the controls or press <strong>Randomise</strong> (or <kbd class="mono">R</kbd>), and render it in the page theme, dark, light or <strong>both side by side</strong>, at panel or fluid widths. Underneath, read the <strong>HTML</strong>, a <strong>React</strong> snapshot, the exact <strong>CSS</strong> rules it uses, every <strong>token</strong> with its dark and light values and what it resolves to, and the generated <strong>data</strong>. Turn on <strong>Inspect</strong> and hover the stage to see each element's tokens; click to pin. <strong>Copy link</strong> reproduces the exact state for a review.</p>
+  <div class="pg" id="pg"></div>
+</section>
+
+<!-- ============================ ICONS ============================ -->
+<section id="icons">
+  <div class="eyebrow">33 · Assets · <a href="https://robertdonegan.github.io/Flood-Icons/" class="mono">robertdonegan.github.io/Flood-Icons</a></div>
+  <h2>Iconography</h2>
+  <p class="prose">One family across the suite: <strong>Flood Icons</strong> (npm <code>flood-icons-fi</code>). <strong>16×16 grid</strong>; mono-line 1.5px with round caps and joins, <code>currentColor</code>; full colour uses <code>--fi-*</code> token fills only. Export 12/20/24/32 from the tool, never by hand. Never mix in another library. Icon-only only in rails and toolbars, always with a tooltip.</p>
+
+  <div class="grid-2">
+    <div class="specimen" style="margin-top:0">
+      <div class="specimen__bar">Sizes</div>
+      <div class="specimen__body icon-sizes">
+        <div><i class="ico ico--12" data-i="weir"></i><span class="cap">12 · badges</span></div>
+        <div><i class="ico" data-i="weir"></i><span class="cap">16 · default</span></div>
+        <div><i class="ico ico--20" data-i="weir"></i><span class="cap">20 · map ctl</span></div>
+        <div><i class="ico ico--24" data-i="weir"></i><span class="cap">24 · start</span></div>
+        <div><i class="ico ico--32" data-i="weir"></i><span class="cap">32 · tiles</span></div>
+      </div>
+    </div>
+    <div class="specimen" style="margin-top:0">
+      <div class="specimen__bar">Colour style · <span class="mono">--fi-*</span></div>
+      <div class="specimen__body icon-sizes">
+        <div><i class="ico ico--32" data-i="pump"></i><span class="cap">pump</span></div>
+        <div><i class="ico ico--32" data-i="arch-bridge"></i><span class="cap">arch-bridge</span></div>
+        <div><i class="ico ico--32" data-i="gauge"></i><span class="cap">gauge</span></div>
+        <div><i class="ico ico--32" data-i="rainfall-polygon"></i><span class="cap">rainfall-polygon</span></div>
+        <div><i class="ico ico--32" data-i="run-sim"></i><span class="cap">run-sim</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Icon colour tokens</h4>
+  <div class="swatches" id="fiSwatches"></div>
+
+  <h3>Live library</h3>
+  <div class="icon-tools">
+    <div class="input-wrap"><i class="ico" data-i="search"></i><input id="iconSearch" placeholder="Search icons" aria-label="Search icons"></div>
+    <div class="seg" role="group" aria-label="Style" id="iconStyle">
+      <button type="button" data-style="all" aria-pressed="true">All</button>
+      <button type="button" data-style="mono" aria-pressed="false">Mono</button>
+      <button type="button" data-style="colour" aria-pressed="false">Colour</button>
+    </div>
+    <select class="input" id="iconCat" aria-label="Category" style="width:160px"><option value="">All categories</option></select>
+    <span class="cap" id="iconCount">Loading…</span>
+  </div>
+  <div class="icon-grid" id="iconGrid"></div>
+  <p class="cap" id="iconFallback" hidden>Couldn't reach the Flood Icons API. Icons on this page fall back to placeholders; open the tool directly.</p>
+</section>
+
+<!-- ============================ PRODUCTS ============================ -->
+<section id="products">
+  <div class="eyebrow">34 · Products</div>
+  <h2>Products</h2>
+  <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
+  <div class="product-grid">
+    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="cross-section"></i><h4>Flood Modeller</h4><span class="badge badge--approved">Grounded</span></div>
+      <p>Build, run, interrogate and sign off 1D, 2D and 1D-2D hydraulic models.</p>
+      <dl><dt>Users</dt><dd>Flood modellers, hydraulic engineers, reviewers</dd><dt>Form</dt><dd>Desktop workbench v8 → v9; React + Vite prototype</dd><dt>Modes</dt><dd>1D · 1D Interactions · 2D Flex</dd></dl></div>
+    <div class="product"><div class="product__h"><span class="agent-mark" style="font-size:16px">◆</span><h4>Flood IQ</h4><span class="badge badge--approved">Grounded</span></div>
+      <p>Interpretation layer — ask it to do something, watch it work, accept or reject what it proposes.</p>
+      <dl><dt>Users</dt><dd>Everyone in the suite</dd><dt>Form</dt><dd>Embedded (primary) + standalone chatbot (potential), canvas max 720px</dd></dl></div>
+    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="hierarchy-line"></i><h4>Flood Platform</h4><span class="badge badge--draft">Draft</span></div>
+      <p>The hub — projects, models, runs, data and sharing across the suite.</p>
+      <dl><dt>Users</dt><dd>Project teams, managers, clients</dd><dt>Form</dt><dd>Web app; project/data browser left; map or table canvas</dd></dl></div>
+    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="notification"></i><h4>Flood Alert</h4><span class="badge badge--draft">Draft</span></div>
+      <p>Know where flooding is expected now, and issue or act on alerts.</p>
+      <dl><dt>Users</dt><dd>Incident and duty officers, responders</dd><dt>Form</dt><dd>Web, wall display or tablet; map-first; legible at 1024; light-theme checked for bright control rooms</dd></dl></div>
+    <div class="product"><div class="product__h"><i class="ico ico--20" data-i="vis-trend-dashed"></i><h4>Flood Forecaster</h4><span class="badge badge--draft">Draft</span></div>
+      <p>Run and review forecasts, compare to observed, decide whether thresholds will be crossed.</p>
+      <dl><dt>Users</dt><dd>Forecasters, hydrologists</dd><dt>Form</dt><dd>Web or desktop; gauge network canvas; hydrograph with NOW line; issue-time selector in top nav</dd></dl></div>
+  </div>
+</section>
+
+<!-- ============================ ANTI-PATTERNS ============================ -->
+<section id="anti-patterns">
+  <div class="eyebrow">35 · Review</div>
+  <h2>Anti-patterns — never do</h2>
+  <ul class="anti">
+    <li><i class="ico" data-i="cancel"></i>No hex, rgb or named colour in a component. No <code>--ui-*</code> or <code>--brand-*</code> in a component.</li>
+    <li><i class="ico" data-i="cancel"></i>No shadow on a docked panel, table or input.</li>
+    <li><i class="ico" data-i="cancel"></i>No radius above 8px on working chrome. 12–20 only for large surfaces; 24–32 only outside the app.</li>
+    <li><i class="ico" data-i="cancel"></i>No pure black surface and no pure white body text on dark.</li>
+    <li><i class="ico" data-i="cancel"></i>No orange for selection, no blue for editing, no severity colour for a software state.</li>
+    <li><i class="ico" data-i="cancel"></i>No colour as the only signal.</li>
+    <li><i class="ico" data-i="cancel"></i>No AI change applied without a preview, an attribution and an undo.</li>
+    <li><i class="ico" data-i="cancel"></i>No interpolation across a gap. No dry cell drawn as grey. No forecast drawn solid.</li>
+    <li><i class="ico" data-i="cancel"></i>No gradient, glow, glassmorphism, illustration or emoji in the chrome.</li>
+    <li><i class="ico" data-i="cancel"></i>No toast for an error, a failed run, an alert or a model change.</li>
+    <li><i class="ico" data-i="cancel"></i>No modal inside a modal.</li>
+    <li><i class="ico" data-i="cancel"></i>No spring, bounce or parallax. Ease-out 120–200ms; 320ms for a layout-mode change.</li>
+    <li><i class="ico" data-i="cancel"></i>No product-specific shell, icon set or component when a shared one exists.</li>
+    <li><i class="ico" data-i="cancel"></i>No Bold weight. No second icon library. No Chronos in working UI.</li>
+  </ul>
+</section>
+
+<!-- ============================ CONTRAST ============================ -->
+<section id="contrast">
+  <div class="eyebrow">36 · Review</div>
+  <h2>Contrast audit — APCA first</h2>
+  <p class="prose"><strong>APCA leads.</strong> Every pair is scored in APCA lightness contrast (<span class="mono">Lc</span>, the WCAG 3 candidate method), which accounts for polarity, font size and weight, and dark mode better than a ratio. <strong>WCAG 2 is a subset check</strong>: a pair must also meet the WCAG 2.x AA ratio, which stays the conformance baseline. Values are computed live from the tokens for the <strong>current theme</strong>; switch the theme to audit the other.</p>
+  <div class="apca-tiers">
+    <div class="apca-tier"><b>Lc 90</b><span>Preferred for body text. Target for 12px Plex in dense rows.</span></div>
+    <div class="apca-tier"><b>Lc 75</b><span>Minimum for body / UI text at 12–14px (our default size).</span></div>
+    <div class="apca-tier"><b>Lc 60</b><span>Content text ≥ 16px, and fine-detail icons at 16px.</span></div>
+    <div class="apca-tier"><b>Lc 45</b><span>Large or heavy text, solid icons, focus and edit rings.</span></div>
+    <div class="apca-tier"><b>Lc 30</b><span>Spot-readable only: disabled, placeholder, incidental.</span></div>
+    <div class="apca-tier"><b>Lc 15</b><span>Non-semantic dividers. Below this is invisible.</span></div>
+  </div>
+  <p class="prose prose--s">Lc is signed: positive is dark-on-light, negative is light-on-dark; the target is on the absolute value. Tiers follow APCA "Bronze simple mode" (APCA-W3 0.0.98G-4g). Pass = meets the APCA target <em>and</em> the WCAG 2 ratio.</p>
+  <div class="tbl-wrap">
+    <table class="tbl tbl--doc" id="contrastTable"></table>
+  </div>
+</section>
+
+<!-- ============================ CHECKLIST ============================ -->
+<section id="checklist">
+  <div class="eyebrow">37 · Review</div>
+  <h2>Checklist</h2>
+  <p class="prose">Before you deliver. Ticks are saved in this browser so you can work through a review.</p>
+  <div class="progress-line"><div class="progress progress--success"><span id="checkBar"></span></div><span class="mono" id="checkCount">0 / 0</span><button class="btn btn--ghost btn--sm" id="checkReset">Reset</button></div>
+  <ul class="checklist" id="checklistList"></ul>
+</section>
+
+<!-- ============================ OPEN QUESTIONS ============================ -->
+<section id="open-questions">
+  <div class="eyebrow">38 · Review · OPEN-QUESTIONS.md</div>
+  <h2>Open questions</h2>
+  <p class="prose">Each item is marked Draft in the skill. Answer, then remove the Draft marker.</p>
+  <ol class="oq">
+    <li><span><strong>Extended dark greys.</strong> Keep placeholders <span class="mono">n200 #222222 · n300 #1C1C1C · n400 #161616</span> until official stops exist.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Moded ramps in code.</strong> Expose <code>--blue-800</code> etc. to components as a fallback layer, or semantic-only (like AquaDNA)?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>IBM Plex Mono for data.</strong> Adopted across v9 and every Flood app.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Radius scale.</strong> 2, then 4–32 in 4px steps. Confirm names match Figma <code>radius/*</code>.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Default theme.</strong> Every product ships light and dark; System by default; designed dark-first.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Flood IQ colour.</strong> Purple is a placeholder. Brand colour / mark? Is purple free (AquaDNA uses it for "modelled")?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Severity scheme.</strong> EA, SEPA, client-configurable or international? Naming clash: product "Flood Alert" vs level "Flood Alert".</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Hazard rating bands.</strong> FD2320-style Low / Moderate / Significant / Extreme? Fixed colours?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Collaborator cursors.</strong> <code>--collab-1…5</code> added; purple excluded. v9 purple cursor to settle with Q6.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Product briefs.</strong> Flood Platform, Flood Alert, Flood Forecaster — users, job, desktop vs web.</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Flood IQ standalone.</strong> Both embedded and standalone. Still open: whether standalone goes ahead, and scope.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Production stacks</strong> per product.</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Icon stroke and sizes.</strong> 16×16 default; mono 1.5px. Icon repo README still says 24×24.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Flood IQ mark.</strong> Is there one already?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Repo and licence.</strong> Robert Donegan, MIT.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Light tertiary text.</strong> Now <span class="mono">#666666</span>; <span class="mono">#999999</span> for icons and dividers only.</span><span class="badge badge--approved">Done</span></li>
+    <li><span><strong>Light primary button.</strong> Now <code>--blue-900</code> <span class="mono">#2D52D2</span> (6.5:1).</span><span class="badge badge--approved">Done</span></li>
+    <li><span><strong>White on <code>--surface-brand</code></strong> is 3.39:1 dark / 3.90:1 light — icons only, not text. Confirm.</span><span class="badge badge--review">Open</span></li>
+  </ol>
+</section>
+
+<footer class="doc-footer">
+  <span>Flood Intelligence design skill · 0.2.0-draft · MIT</span>
+  <span>Tokens: flood-intelligence-design/assets/tokens.css</span>
+</footer>
+
+</main>
+</div>
+
+<div class="toast-host" aria-live="polite"><span class="toast" id="toast"><i class="ico" data-i="check"></i><span id="toastText">Copied</span></span></div>
+
+<script src="site/site.js"></script>
+<script src="site/playground.js"></script>
+</body>
+</html>
