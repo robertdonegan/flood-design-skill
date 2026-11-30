@@ -156,7 +156,7 @@ Any change to a model, a simulation, a forecast configuration, an alert threshol
 
 Flood IQ appears in every app in the same place (the right panel, `Flood IQ` tab) and can expand to full screen. The rules do not change by product:
 
-- One colour (`--agent-accent`), one marker, one cursor style. Nothing else uses them. The marker is the agent mark (Flood Icons `flood-ai-2`, `--agent-mark-fg` on a `--agent-mark-bg` square) — 12–16px beside agent messages, attributions, cursor tags and AI-derived values. The Flood IQ *product symbol* (`assets/logos/flood-iq.svg`) is for product identity only (`references/products.md`).
+- One colour (`--agent-accent`), one marker, one cursor style. Nothing else uses them. The marker is the agent mark — the Flood IQ product symbol (`assets/logos/flood-iq.svg`), used as supplied — 12–16px beside agent messages, attributions, cursor tags and AI-derived values. The same symbol is Flood IQ's product mark (`references/products.md`).
 - The agent's cursor and highlights appear on the canvas so the person can **follow** it.
 - Every proposed change renders as a **preview** (dashed, `--agent-border`) with Accept / Reject. Accepted changes become ordinary state, with "by Flood IQ" in the history.
 - Reasoning on demand, collapsed by default. Credit cost shown **before** an expensive action.

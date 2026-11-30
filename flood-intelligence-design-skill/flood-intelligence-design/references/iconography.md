@@ -68,5 +68,5 @@ Defined in the tool's `icons/tokens.json` with a light and a dark value each, an
 - Icon + label by default. Icon-only only in rails and toolbars, always with a tooltip (name + shortcut).
 - One icon = one meaning across the suite. Do not reuse the "run" icon for "play animation".
 - Status icons pair with text: success ✓, warning ⚠ triangle, error ⊗, info ⓘ.
-- Flood IQ has one in-app agent marker — `flood-ai-2`, white on `--agent-mark-bg` (brand blue p2); no other feature uses a sparkle or star for AI. Product symbols (`assets/logos/`) are logos, not icons — never mix them into the Flood Icons set (`products.md`, Product marks).
+- Flood IQ has one in-app agent marker — its product symbol (`assets/logos/flood-iq.svg`), not a Flood Icon; no other feature uses a sparkle or star for AI. Product symbols (`assets/logos/`) are logos, not icons — never mix them into the Flood Icons set (`products.md`, Product marks).
 - Do not rotate, recolour per instance, or add drop shadows.

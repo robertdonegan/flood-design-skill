@@ -125,9 +125,9 @@ Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = mos
 | Editing | `--edit-active / -fill / -pending / -unsaved` | orange family | |
 | Governance | `--status-review / -approved / -draft` | | |
 | Severity | `--severity-none / -alert / -warning / -severe` + `-bg` | **flood risk only** — UK three-tier (§7.1) | |
-| Agent | `--agent-accent / -accent-bg / -border / -cursor` (purple, placeholder); `--agent-mark-bg / -mark-fg` (brand blue p2 / white, both themes) | | |
+| Agent | `--agent-accent / -accent-bg / -border / -cursor` (purple, placeholder); agent mark = Flood IQ symbol (`assets/logos/flood-iq.svg`), no token | | |
 | Collaboration | `--collab-1…5`, `--collab-label-text` | other users in collab mode | |
-| Map | `--map-link / -node-fill / -node-stroke / -label / -label-halo / -vertex / -hover`, `--reach-1…6` | | |
+| Map | `--map-link / -label / -label-halo / -vertex / -hover`, `--reach-1…6`; units `--map-unit-fill / -stroke / -fill-inverse / -selected-fill / -selected-stroke / -dot / -dot-selected / -tuflow` + `-border` 2px / `-border-hover` 3px / `-border-mini` 1.5px / `-radius` 1px | units: same in both themes (`components.md` §4.1) | |
 | Series | `--series-observed / -modelled / -forecast / -forecast-band / -now` | | |
 | Results | `--results-depth-1…5`, `-velocity-1…5`, `-hazard-*`, `-diff-1…9` | | |
 | Absence | `--absence-dry / -inactive / -missing / -unstable` | | |

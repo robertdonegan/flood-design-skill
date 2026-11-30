@@ -152,6 +152,17 @@
       if (s) { el.innerHTML = s; el.dataset.done = '1'; }
     });
   }
+  // Unit glyphs on the shell map: nested <svg> inside SVG unit groups (g.unit-glyph[data-glyph]).
+  function placeGlyphs() {
+    if (!ICONS) return;
+    $$('g.unit-glyph[data-glyph]').forEach(function (g) {
+      if (g.dataset.done) return;
+      var s = iconSvg(g.dataset.glyph, g.dataset.s); if (!s) return;
+      var el = new DOMParser().parseFromString(s, 'image/svg+xml').documentElement;
+      el.setAttribute('width', '16'); el.setAttribute('height', '16');
+      g.appendChild(document.importNode(el, true)); g.dataset.done = '1';
+    });
+  }
   function ico(id, cls, style) { return '<i class="ico ' + (cls || '') + '" data-i="' + id + '"' + (style ? ' data-s="' + style + '"' : '') + '></i>'; }
 
   fetch(ICONS_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
@@ -159,6 +170,7 @@
     ICON_LIST = data.icons || [];
     ICON_LIST.forEach(function (i) { ICONS[i.style + ':' + i.id] = i; });
     hydrate();
+    placeGlyphs();
     initIconGallery();
   }).catch(function () {
     $('#iconFallback').hidden = false; $('#iconCount').textContent = 'Offline';
@@ -297,7 +309,7 @@
       ['Observed', 'gauge, telemetry', 'Solid, neutral-high', 'Filled', 'Source + last reading time', '--series-observed', '', true],
       ['Modelled', 'simulation result', 'Solid, data colour', '—', 'Simulation name', '--series-modelled', '', false],
       ['Forecast', '', 'Dashed after "now", with band', '—', 'Issue time + lead time', '--series-forecast', '5 3', false],
-      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>', '--agent-accent', '1 3', 'hollow']
+      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">', '--agent-accent', '1 3', 'hollow']
     ];
     $('#provTable').innerHTML = rows.map(function (r) {
       var pt = r[7] === true ? '<circle cx="14" cy="5" r="2.5" style="fill:var(' + r[5] + ')"/>' : r[7] === 'hollow' ? '<circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(' + r[5] + ');stroke-width:1.25"/>' : '';
@@ -449,131 +461,230 @@
         $$('tr[data-g="' + tr.dataset.g + '"]:not(.grp)', tbl).forEach(function (x) { x.hidden = !c.classList.contains('is-open'); });
         return;
       }
-      selectUnit(tr.dataset.id);
+      // Component demo: local selection (click = only this, Shift/Ctrl = add/remove).
+      var add = e.shiftKey || e.ctrlKey || e.metaKey;
+      if (!add) $$('tbody tr', tbl).forEach(function (x) { x.classList.remove('is-selected', 'is-onmap'); });
+      tr.classList.toggle('is-selected', add ? !tr.classList.contains('is-selected') : true);
     });
   }
   buildTable($('#networkTable'), false);
-  buildTable($('#shellTable'), true);
 
   /* ------------------------------------------------------------------
      Map (shell canvas)
      ------------------------------------------------------------------ */
   function svgEl(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
-  var W = 800, H = 560;
-  function centre(x) { return 300 + 80 * Math.sin(x / 130) + 26 * Math.sin(x / 47 + 1); }
+  // Port of the 1D-network prototype map view (github.com/robertdonegan/1D-network):
+  // OsmBasemap.jsx — OSM z15 raster tiles anchored at Upton-upon-Severn (-2.2, 52.058), world units = z15 tile pixels;
+  // GisCanvas.jsx — screen = translate + scale * world; INIT_NODES / INIT_EDGES / INIT_POLYGONS → site/data/upton-1d-network.json.
   var mapNodes = {};
-  (function buildMap() {
-    var s = $('#mapSvg');
-    var defs = svgEl('defs', {});
-    var pat = svgEl('pattern', { id: 'hatch', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
-    pat.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 6, style: 'stroke:var(--absence-inactive);stroke-width:2' }));
-    defs.appendChild(pat); s.appendChild(defs);
-    s.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, class: 'map-land' }));
-    // contours
-    for (var k = 0; k < 7; k++) {
-      var d = '';
-      for (var x = -20; x <= W + 20; x += 20) { var y = 40 + k * 78 + 18 * Math.sin(x / 90 + k) + 10 * Math.cos(x / 37 + k * 2); d += (x === -20 ? 'M' : 'L') + x + ' ' + y.toFixed(1); }
-      s.appendChild(svgEl('path', { d: d, class: 'map-contour' }));
-    }
-    s.appendChild(svgEl('path', { d: 'M60 0 C 120 160, 90 330, 180 560', class: 'map-road' }));
-    s.appendChild(svgEl('path', { d: 'M0 470 C 240 430, 520 520, 800 470', class: 'map-road' }));
-    // depth cells (flood extent)
-    var g = svgEl('g', { class: 'map-cells' }), step = 14;
-    for (var cx = 0; cx < W; cx += step) {
-      var c = centre(cx + step / 2), reachW = 70 + 40 * Math.sin(cx / 95) + 20 * Math.cos(cx / 41);
-      for (var cy = 0; cy < H; cy += step) {
-        var dist = Math.abs(cy + step / 2 - c);
-        if (dist > reachW) continue;
-        if (cx > 600 && cy < c - 20) continue; // inactive region drawn separately
-        var f = 1 - dist / reachW, cls = f > 0.8 ? 5 : f > 0.6 ? 4 : f > 0.4 ? 3 : f > 0.2 ? 2 : 1;
-        g.appendChild(svgEl('rect', { x: cx, y: cy, width: step - 1, height: step - 1, class: 'map-depth-' + cls }));
-      }
-    }
-    s.appendChild(g);
-    // inactive area + missing + unstable
-    s.appendChild(svgEl('rect', { x: 602, y: 150, width: 196, height: centre(700) - 172, class: 'map-inactive' }));
-    s.appendChild(svgEl('rect', { x: 602, y: 150, width: 196, height: centre(700) - 172, style: 'fill:none;stroke:var(--border-secondary);stroke-width:1' }));
-    var tx = svgEl('text', { x: 612, y: 168, class: 'map-label' }); tx.textContent = 'Inactive area'; s.appendChild(tx);
-    s.appendChild(svgEl('rect', { x: 98, y: centre(112) + 34, width: 42, height: 28, class: 'map-missing' }));
-    var t2 = svgEl('text', { x: 98, y: centre(112) + 76, class: 'map-label' }); t2.textContent = 'NO DATA'; s.appendChild(t2);
-    // tributary (reach 2) + cut (reach 3)
-    var trib = 'M520 0 C 500 80, 470 140, ' + 470 + ' ' + centre(470).toFixed(1);
-    s.appendChild(svgEl('path', { d: trib, class: 'map-reach', style: 'stroke:var(--reach-2)' }));
-    var cut = 'M210 ' + centre(210).toFixed(1) + ' C 240 420, 330 470, 380 548';
-    s.appendChild(svgEl('path', { d: cut, class: 'map-reach', style: 'stroke:var(--reach-3)' }));
-    // main reach
-    var dd = ''; for (var x2 = 0; x2 <= W; x2 += 8) dd += (x2 ? 'L' : 'M') + x2 + ' ' + centre(x2).toFixed(1);
-    s.appendChild(svgEl('path', { d: dd, class: 'map-reach', style: 'stroke:var(--reach-1)' }));
-    s.appendChild(svgEl('path', { d: dd, class: 'map-flow' }));
-    // agent preview polygon around M014–M016
-    var prev = svgEl('path', { d: 'M140 ' + (centre(140) - 34) + ' L254 ' + (centre(254) - 34) + ' L372 ' + (centre(372) - 34) + ' L372 ' + (centre(372) + 34) + ' L254 ' + (centre(254) + 34) + ' L140 ' + (centre(140) + 34) + ' Z', class: 'map-agent-preview', id: 'agentPreview' });
-    s.appendChild(prev);
-    // nodes
-    var ids = REACHES[0].units.map(function (u) { return u[0]; });
-    ids.forEach(function (id, i) {
-      var x = 70 + i * 92, y = centre(x), gg = svgEl('g', { class: 'map-node', 'data-id': id, transform: 'translate(' + x + ' ' + y + ')', tabindex: 0, role: 'button', 'aria-label': 'Unit ' + id });
-      gg.appendChild(svgEl('circle', { r: 16, class: 'halo' }));
-      if (id === 'M024') {
-        gg.appendChild(svgEl('circle', { r: 9, style: 'fill:var(--map-node-fill);stroke:var(--map-node-stroke);stroke-dasharray:2 2' }));
-      } else {
-        gg.appendChild(svgEl('rect', { x: -10, y: -10, width: 20, height: 20, rx: 2 }));
-        gg.appendChild(svgEl('path', { class: 'glyph', d: id === 'M014' ? 'M-6 4 V0 A6 6 0 0 1 6 0 V4' : id === 'M018' ? 'M-6 3 H-2 L0 -3 L2 3 H6' : 'M-6 -4 L-3 4 H3 L6 -4' }));
-      }
-      var lab = svgEl('text', { x: -12, y: 26, class: 'map-label' }); lab.textContent = id; gg.appendChild(lab);
-      s.appendChild(gg); mapNodes[id] = gg;
-      if (id === 'M022') s.appendChild(svgEl('rect', { x: x - 14, y: y - 14, width: 28, height: 28, rx: 2, class: 'map-unstable', 'pointer-events': 'none' }));
-    });
-    // gauge
-    var gx = 560, gy = centre(560) - 40;
-    s.appendChild(svgEl('circle', { cx: gx, cy: gy, r: 6, style: 'fill:var(--map-node-fill);stroke:var(--map-node-stroke)' }));
-    var gt = svgEl('text', { x: gx + 10, y: gy + 4, class: 'map-label' }); gt.textContent = '2134 · 11.07'; s.appendChild(gt);
-    // collaborator JM's selection on M020 + cursors
-    var m20x = 70 + 5 * 92, m20y = centre(m20x);
-    s.appendChild(svgEl('rect', { x: m20x - 14, y: m20y - 14, width: 28, height: 28, rx: 2, class: 'map-collab-sel' }));
-    function cursor(x, y, fillVar, tag, tagText, agent) {
-      var cg = svgEl('g', { transform: 'translate(' + x + ' ' + y + ')' });
-      cg.appendChild(svgEl('path', { d: 'M0 0 L0 14 L4 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z', style: 'fill:var(' + fillVar + ');stroke:var(--surface-0);stroke-width:1' }));
-      var w = tagText.length * 6 + 14 + (agent ? 16 : 0);
-      cg.appendChild(svgEl('rect', { x: 10, y: 14, width: w, height: 16, rx: 8, style: 'fill:var(' + fillVar + ')' }));
-      if (agent) {
-        // Agent mark (flood-ai-2 on --agent-mark-bg) as HTML inside the SVG tag.
-        var fo = svgEl('foreignObject', { x: 13, y: 16, width: 12, height: 12 });
-        fo.innerHTML = '<span xmlns="http://www.w3.org/1999/xhtml" class="agent-mark agent-mark--12" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>';
-        cg.appendChild(fo);
-      }
-      var t = svgEl('text', { x: agent ? 29 : 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
-      return cg;
-    }
-    s.appendChild(cursor(m20x + 10, m20y - 46, '--collab-3', 'JM', 'JM'));
-    s.appendChild(cursor(300, 150, '--collab-1', 'AK', 'AK'));
-    var ag = cursor(380, centre(372) + 30, '--agent-cursor', 'IQ', 'Flood IQ', true); ag.setAttribute('id', 'agentCursor'); s.appendChild(ag);
+  var NET = null, VIEW = { scale: 0.45, tx: 300, ty: 300 }, previewHidden = false;
+  var MPU = 156543.03392 * Math.cos(52.058 * Math.PI / 180) / Math.pow(2, 15);   // metres per world unit
+  var ANCHOR = (function () {
+    var n = Math.pow(2, 15) * 256, r = 52.058 * Math.PI / 180;
+    return { x: (-2.2 + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n };
+  })();
+  var GLYPH1D = { crossSection: ['cross-section-node', 'colour'], flowTime: ['flow-time', 'colour'], normalDepth: ['normal-depth', 'colour'] };
+  var SUB1D = { crossSection: 'River', flowTime: 'Boundary', normalDepth: 'Boundary' };
+  function svgEl(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function canvasSize() { var c = $('#mapCanvas'); return { w: c.clientWidth || 600, h: c.clientHeight || 560 }; }
+  function scr(x, y) { return [VIEW.tx + x * VIEW.scale, VIEW.ty + y * VIEW.scale]; }
+  function byLabel(l) { return NET.nodes.filter(function (n) { return n.label === l; })[0]; }
 
-    s.addEventListener('click', function (e) { var n = e.target.closest('.map-node'); if (n) selectUnit(n.dataset.id); });
-    s.addEventListener('keydown', function (e) { var n = e.target.closest('.map-node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectUnit(n.dataset.id); } });
-    s.addEventListener('mouseover', function (e) { var n = e.target.closest('.map-node'); $$('.map-node.is-hover', s).forEach(function (x) { if (x !== n) x.classList.remove('is-hover'); }); if (n) n.classList.add('is-hover'); });
-    s.addEventListener('mousemove', function (e) {
-      var r = s.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      $('#coordReadout').textContent = 'X: ' + (369800 + px * 1600).toFixed(2) + '  Y: ' + (303900 - py * 1120).toFixed(3);
+  function fitView() {
+    if (!NET) return;
+    var xs = [], ys = [];
+    NET.nodes.forEach(function (n) { xs.push(n.x); ys.push(n.y); });
+    var c = canvasSize(), pad = 70;
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var sc = Math.max(0.15, Math.min(3, Math.min((c.w - pad * 2) / Math.max(1, x1 - x0), (c.h - pad * 2) / Math.max(1, y1 - y0))));
+    VIEW = { scale: sc, tx: c.w / 2 - (x0 + x1) / 2 * sc, ty: c.h / 2 - (y0 + y1) / 2 * sc };
+  }
+  function drawBase() {
+    var base = $('#mapBase'); if (!base || base.classList.contains('is-off')) return;
+    var c = canvasSize(), T = 256, z = 15, n = Math.pow(2, z);
+    var wx0 = -VIEW.tx / VIEW.scale, wy0 = -VIEW.ty / VIEW.scale, wx1 = (c.w - VIEW.tx) / VIEW.scale, wy1 = (c.h - VIEW.ty) / VIEW.scale;
+    var tx0 = Math.floor((ANCHOR.x + wx0) / T), tx1 = Math.floor((ANCHOR.x + wx1) / T), ty0 = Math.floor((ANCHOR.y + wy0) / T), ty1 = Math.floor((ANCHOR.y + wy1) / T);
+    var html = '';
+    for (var ty = ty0; ty <= ty1; ty++) {
+      if (ty < 0 || ty >= n) continue;
+      for (var tx = tx0; tx <= tx1; tx++) {
+        // snap both edges to whole pixels so neighbouring tiles meet without hairline seams
+        var p = scr(tx * T - ANCHOR.x, ty * T - ANCHOR.y), q = scr((tx + 1) * T - ANCHOR.x, (ty + 1) * T - ANCHOR.y);
+        var l = Math.floor(p[0]), t = Math.floor(p[1]), w = Math.ceil(q[0]) - l, hgt = Math.ceil(q[1]) - t;
+        html += '<img alt="" draggable="false" src="https://tile.openstreetmap.org/' + z + '/' + (((tx % n) + n) % n) + '/' + ty + '.png" style="left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + hgt + 'px">';
+      }
+    }
+    base.innerHTML = html;
+  }
+  function cursorG(x, y, fillVar, tagText, agent) {
+    var cg = svgEl('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')', 'pointer-events': 'none' });
+    cg.appendChild(svgEl('path', { d: 'M0 0 L0 14 L4 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z', style: 'fill:var(' + fillVar + ');stroke:var(--surface-0);stroke-width:1' }));
+    var w = tagText.length * 6 + 14 + (agent ? 16 : 0);
+    cg.appendChild(svgEl('rect', { x: 10, y: 14, width: w, height: 16, rx: 8, style: 'fill:var(' + fillVar + ')' }));
+    if (agent) {
+      var fo = svgEl('foreignObject', { x: 13, y: 16, width: 12, height: 12 });
+      fo.innerHTML = '<img xmlns="http://www.w3.org/1999/xhtml" class="agent-mark agent-mark--12" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="12" height="12"/>';
+      cg.appendChild(fo);
+    }
+    var t = svgEl('text', { x: agent ? 29 : 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
+    return cg;
+  }
+  function drawNet() {
+    var s = $('#mapSvg'); if (!s) return;
+    var old = $('#agentPreview', s); if (old) previewHidden = old.style.display === 'none';
+    s.innerHTML = ''; mapNodes = {};
+    if (!NET) { var m = svgEl('text', { x: 24, y: 40, class: 'map-msg' }); m.textContent = 'Loading network…'; s.appendChild(m); return; }
+    // shapefile polygons (demo layer)
+    NET.polygons.forEach(function (p) {
+      s.appendChild(svgEl('path', { class: 'map-poly', d: p.points.map(function (pt, k) { var q = scr(pt[0], pt[1]); return (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + 'Z' }));
     });
-    // legend
-    $('#mapLegend').innerHTML = [['5', '> 1.20'], ['4', '0.60–1.20'], ['3', '0.30–0.60'], ['2', '0.15–0.30'], ['1', '0.00–0.15']].map(function (l) {
-      return '<div class="legend__row"><span class="legend__chip" style="background:var(--results-depth-' + l[0] + ')"></span>' + l[1] + '</div>';
-    }).join('') + '<div class="legend__row"><span class="legend__chip" style="background:repeating-linear-gradient(45deg,var(--absence-inactive) 0 2px,transparent 2px 5px)"></span>Inactive</div>';
+    // network edges (one reach)
+    var ix = {}; NET.nodes.forEach(function (n) { ix[n.id] = n; });
+    NET.edges.forEach(function (e) {
+      var a = ix[e[0]], b = ix[e[1]]; if (!a || !b) return;
+      var p = scr(a.x, a.y), q = scr(b.x, b.y);
+      s.appendChild(svgEl('line', { class: 'map-edge', x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1) }));
+    });
+    // Flood IQ proposal preview around M015–M017 (matches the panel's proposed change)
+    var pv = ['M015', 'M016', 'M017'].map(byLabel).filter(Boolean).map(function (n) { return scr(n.x, n.y); });
+    if (pv.length) {
+      var px = pv.map(function (p) { return p[0]; }), py = pv.map(function (p) { return p[1]; });
+      var r = svgEl('rect', { id: 'agentPreview', class: 'map-agent-preview', x: Math.min.apply(null, px) - 22, y: Math.min.apply(null, py) - 22, width: Math.max.apply(null, px) - Math.min.apply(null, px) + 44, height: Math.max.apply(null, py) - Math.min.apply(null, py) + 44, rx: 2 });
+      if (previewHidden) r.style.display = 'none';
+      s.appendChild(r);
+    }
+    // collaborator JM has M029 selected (1px outline in their hue)
+    var jm = byLabel('M029');
+    if (jm) { var jp = scr(jm.x, jm.y); s.appendChild(svgEl('rect', { class: 'map-collab-sel', x: jp[0] - 14, y: jp[1] - 14, width: 28, height: 28, rx: 2 })); }
+    // units — library tile + Flood Icons glyph, light-token scope, 28px hit halo
+    NET.nodes.forEach(function (n) {
+      var p = scr(n.x, n.y), gl = GLYPH1D[n.icon] || ['cross-section-node', 'colour'];
+      var gg = svgEl('g', { class: 'map-node', 'data-id': n.label, 'data-theme': 'light', transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': n.unit + ' ' + n.label });
+      var ttl = svgEl('title', {}); ttl.textContent = n.label + ' · ' + n.unit; gg.appendChild(ttl);
+      gg.appendChild(svgEl('circle', { r: 14, class: 'halo' }));
+      gg.appendChild(svgEl('rect', { x: -12, y: -12, width: 24, height: 24, rx: 1, class: 'ring' }));  // 2px grey ring outside
+      gg.appendChild(svgEl('rect', { x: -10, y: -10, width: 20, height: 20, rx: 1, class: 'tile' }));  // white tile = 2px gap around the 16px glyph
+      gg.appendChild(svgEl('g', { class: 'unit-glyph', transform: 'translate(-8 -8)', 'data-glyph': gl[0], 'data-s': gl[1] }));
+      var lab = svgEl('text', { x: 16, y: 4, class: 'map-label' }); lab.textContent = n.label; gg.appendChild(lab);
+      s.appendChild(gg); mapNodes[n.label] = gg;
+    });
+    // cursors: collaborators + Flood IQ agent (screen-anchored to their units)
+    if (jm) { var jp2 = scr(jm.x, jm.y); s.appendChild(cursorG(jp2[0] + 10, jp2[1] - 40, '--collab-3', 'JM')); }
+    var ak = byLabel('M033'); if (ak) { var ap = scr(ak.x, ak.y); s.appendChild(cursorG(ap[0] + 26, ap[1] - 10, '--collab-1', 'AK')); }
+    if (pv.length) { var agp = pv[pv.length - 1]; var ag = cursorG(agp[0] + 26, agp[1] + 18, '--agent-cursor', 'Flood IQ', true); ag.setAttribute('id', 'agentCursor'); s.appendChild(ag); }
+    placeGlyphs();
+    applySel();
+  }
+  function drawScale() {
+    var el = $('#mapScale'); if (!el) return;
+    var mpp = MPU / VIEW.scale, target = 80 * mpp, nice = [10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+    var m = nice.filter(function (v) { return v <= target; }).pop() || 10;
+    var ft = Math.round(m * 3.28084 / 10) * 10;
+    el.innerHTML = '<i style="width:' + (m / mpp).toFixed(0) + 'px"></i>0 · ' + (m >= 1000 ? m / 1000 + ' km' : m + ' m') + '<br>0 · ' + ft + ' ft';
+  }
+  function redraw() { drawBase(); drawNet(); drawScale(); }
+  function zoomAt(f, cx, cy) {
+    var ns = Math.max(0.15, Math.min(4, VIEW.scale * f)); f = ns / VIEW.scale;
+    VIEW = { scale: ns, tx: cx - (cx - VIEW.tx) * f, ty: cy - (cy - VIEW.ty) * f };
+    redraw();
+  }
+
+  function buildShellTable() {
+    var tbl = $('#shellTable'); if (!tbl || !NET) return;
+    var order = NET.nodes.slice();
+    tbl.innerHTML = '<thead><tr><th>Label</th><th>Unit</th><th>Sub unit</th></tr></thead><tbody>' +
+      '<tr class="grp" data-g="0"><td colspan="3"><span class="in">' + chevHTML(true) + '<span class="dot" style="background:var(--reach-1)"></span>Severn — Upton<span class="cnt">' + order.length + '</span></span></td></tr>' +
+      order.map(function (n) { return '<tr data-g="0" data-id="' + n.label + '"><td class="mono">' + n.label + '</td><td><span class="typ"><span class="dot" style="background:var(--reach-1)"></span>' + n.unit + '</span></td><td>' + (SUB1D[n.icon] || 'River') + '</td></tr>'; }).join('') + '</tbody>';
+    hydrate(tbl);
+    tbl.addEventListener('click', function (e) {
+      var tr = e.target.closest('tr'); if (!tr || tr.parentElement.tagName !== 'TBODY') return;
+      if (tr.classList.contains('grp')) {
+        var c = $('.chev', tr); c.classList.toggle('is-open');
+        $$('tr[data-g="0"]:not(.grp)', tbl).forEach(function (x) { x.hidden = !c.classList.contains('is-open'); });
+        return;
+      }
+      selectUnit(tr.dataset.id, e);
+    });
+  }
+
+  (function initShellMap() {
+    var s = $('#mapSvg'), canvas = $('#mapCanvas'); if (!s || !canvas) return;
+    // Desktop GIS selection: click = only this; Shift/Ctrl/Cmd = add/remove; Alt = remove; empty map or Esc = clear.
+    var drag = null, moved = false;
+    s.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || e.target.closest('.map-node')) return;
+      drag = { x: e.clientX, y: e.clientY, tx: VIEW.tx, ty: VIEW.ty }; moved = false;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      moved = true; canvas.classList.add('is-panning');
+      VIEW = { scale: VIEW.scale, tx: drag.tx + dx, ty: drag.ty + dy }; redraw();
+    });
+    window.addEventListener('mouseup', function () { drag = null; canvas.classList.remove('is-panning'); });
+    s.addEventListener('click', function (e) {
+      if (moved) { moved = false; return; }
+      var n = e.target.closest('.map-node');
+      if (n) selectUnit(n.dataset.id, e); else selectUnit(null);
+    });
+    s.addEventListener('keydown', function (e) {
+      var n = e.target.closest('.map-node');
+      if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectUnit(n.dataset.id, e); }
+      if (e.key === 'Escape') selectUnit(null);
+    });
+    s.addEventListener('mouseover', function (e) { var n = e.target.closest('.map-node'); $$('.map-node.is-hover', s).forEach(function (x) { if (x !== n) x.classList.remove('is-hover'); }); if (n) n.classList.add('is-hover'); });
+    s.addEventListener('mouseleave', function () { $$('.map-node.is-hover', s).forEach(function (x) { x.classList.remove('is-hover'); }); });
+    s.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var r = s.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    s.addEventListener('mousemove', function (e) {
+      var r = s.getBoundingClientRect(), wx = (e.clientX - r.left - VIEW.tx) / VIEW.scale, wy = (e.clientY - r.top - VIEW.ty) / VIEW.scale;
+      // approximate British National Grid around the Upton anchor (demo readout)
+      $('#coordReadout').textContent = 'X: ' + (385050 + wx * MPU).toFixed(2) + '  Y: ' + (240620 - wy * MPU).toFixed(3);
+    });
+    $('#mapZoomIn').addEventListener('click', function () { var c = canvasSize(); zoomAt(1.25, c.w / 2, c.h / 2); });
+    $('#mapZoomOut').addEventListener('click', function () { var c = canvasSize(); zoomAt(1 / 1.25, c.w / 2, c.h / 2); });
+    $('#mapFit').addEventListener('click', function () { fitView(); redraw(); });
+    $('#mapBasemap').addEventListener('click', function (e) {
+      var off = $('#mapBase').classList.toggle('is-off'); e.currentTarget.setAttribute('aria-pressed', String(!off)); redraw();
+    });
+    var lastW = 0;
+    if (window.ResizeObserver) new ResizeObserver(function () { var c = canvasSize(); if (Math.abs(c.w - lastW) > 2) { lastW = c.w; fitView(); redraw(); } }).observe(canvas);
+    $('#mapLegend').innerHTML =
+      '<div class="legend__row"><span class="legend__chip" style="height:2px;background:var(--reach-1)"></span>Reach · Severn — Upton</div>' +
+      '<div class="legend__row"><span class="legend__chip" style="box-shadow:inset 0 0 0 1px var(--map-vertex);background:color-mix(in srgb, var(--map-vertex) 10%, transparent)"></span>Shapefile (demo)</div>' +
+      '<div class="legend__row"><span class="legend__chip" style="width:10px;height:10px;background:var(--map-unit-fill);box-shadow:inset 0 0 0 2px var(--map-unit-stroke)"></span>1D unit</div>' +
+      '<div class="legend__row"><span class="legend__chip" style="background:none;box-shadow:inset 0 0 0 1px var(--agent-border)"></span>Flood IQ preview</div>';
+    drawNet();
+    fetch('site/data/upton-1d-network.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      NET = d; buildShellTable(); fitView(); redraw(); selectUnit('M016');
+    }).catch(function () {
+      var m = $('#mapSvg .map-msg'); if (m) m.textContent = 'Network data needs a web server (npm run dev).';
+    });
   })();
 
-  function selectUnit(id) {
-    $$('#mapSvg .map-node').forEach(function (n) { n.classList.toggle('is-selected', n.dataset.id === id); });
-    $$('#mapSvg .map-label').forEach(function (l) { l.classList.remove('map-label--sel'); });
-    if (mapNodes[id]) $('.map-label', mapNodes[id]).classList.add('map-label--sel');
-    $$('.dtable tr[data-id]').forEach(function (tr) {
-      var on = tr.dataset.id === id;
-      tr.classList.toggle('is-selected', on); tr.classList.toggle('is-onmap', on && !!mapNodes[id]);
+  var selUnits = new Set();
+  function selectUnit(id, e) {
+    if (id == null) selUnits.clear();
+    else if (e && e.altKey) selUnits.delete(id);
+    else if (e && (e.shiftKey || e.ctrlKey || e.metaKey)) { if (selUnits.has(id)) selUnits.delete(id); else selUnits.add(id); }
+    else { selUnits.clear(); selUnits.add(id); }
+    applySel();
+  }
+  function applySel() {
+    $$('#mapSvg .map-node').forEach(function (n) { var on = selUnits.has(n.dataset.id); n.classList.toggle('is-selected', on); n.setAttribute('aria-pressed', String(on)); });
+    $$('#shellTable tr[data-id]').forEach(function (tr) {
+      var on = selUnits.has(tr.dataset.id);
+      tr.classList.toggle('is-selected', on); tr.classList.toggle('is-onmap', on && !!mapNodes[tr.dataset.id]);
     });
-    var bar = $('#ctxBar'); bar.hidden = !mapNodes[id];
-    if (mapNodes[id]) $('.mono', bar).textContent = id;
+    var onMap = Array.from(selUnits).filter(function (u) { return mapNodes[u]; });
+    var bar = $('#ctxBar'); bar.hidden = !onMap.length;
+    if (onMap.length) $('.mono', bar).textContent = onMap.length === 1 ? onMap[0] : onMap.length + ' units';
   }
   $('#ctxDone').addEventListener('click', function () { selectUnit(null); });
-  selectUnit('M016');
 
   // shell: tools, rail, tabs, panel toggles
   $$('#toolRail .tool').forEach(function (t) { t.addEventListener('click', function () { $$('#toolRail .tool').forEach(function (x) { x.classList.toggle('is-active', x === t); }); }); });
@@ -592,31 +703,88 @@
      Calculation points + reach demo + cursors
      ------------------------------------------------------------------ */
   (function () {
+    // FloodCalculationPoint (Flood Component Library 4471:9154): tile + 16px Flood Icons colour unit glyph.
+    var G = function (id, cls) { return '<i class="ico ' + (cls || '') + '" data-i="' + id + '" data-s="colour"></i>'; };
     var V = [
-      ['Node', '20×20 · river section / 1D', function () { return '<rect x="10" y="10" width="20" height="20" rx="2" class="b"/><path class="glyph" d="M14 16 L17 24 H23 L26 16"/>'; }],
-      ['Spill', '20×14', function () { return '<rect x="10" y="13" width="20" height="14" rx="2" class="b"/><path class="glyph" d="M14 23 H18 L20 17 L22 23 H26"/>'; }],
-      ['Urban 1D', '20×20 · SWMM node', function () { return '<rect x="10" y="10" width="20" height="20" rx="2" class="b"/><circle class="glyph" cx="20" cy="20" r="4"/>'; }],
-      ['Link', '12×12 · junction point', function () { return '<rect x="14" y="14" width="12" height="12" rx="2" class="b"/>'; }],
-      ['Junction', 'dashed ring', function () { return '<circle cx="20" cy="20" r="8" class="b" style="stroke-dasharray:2 2"/>'; }],
-      ['Rhombus', '17×17 · interpolate / replicate', function () { return '<rect x="11.5" y="11.5" width="17" height="17" rx="2" class="b" transform="rotate(45 20 20)"/>'; }],
-      ['FM mini', '8×8 · low zoom', function () { return '<rect x="16" y="16" width="8" height="8" rx="1" class="b"/>'; }],
-      ['TUFLOW mini', '8×8 · low zoom', function () { return '<circle cx="20" cy="20" r="4" class="b"/>'; }],
-      ['Gauge', '12×12 circle', function () { return '<circle cx="20" cy="20" r="6" class="b"/>'; }],
-      ['Gauge number', '24×15 pill', function () { return '<rect x="8" y="12.5" width="24" height="15" rx="7.5" class="b"/><text x="20" y="23" text-anchor="middle" class="gn">2134</text>'; }],
-      ['Reservoir', '26×25 · FloodReservoirUnit', function () { return '<path d="M7 9 H33 L29 33 H11 Z" class="b"/><path class="glyph" d="M12 18 Q16 15 20 18 T28 18"/>'; }]
+      ['Node · river section', 'cp--node', G('cross-section-node'), '16px glyph · 2px white · 2px grey ring = 24px', 'cross-section-node'],
+      ['Node · boundary', 'cp--node', G('flow-head'), '24px overall · any 1D unit glyph', 'flow-head'],
+      ['Node · structure', 'cp--node', G('arch-bridge'), '24px overall · bridges, weirs, gates…', 'arch-bridge'],
+      ['Spill', 'cp--spill', G('spill', 'cp-g-spill'), '24×18 overall · 16×10 spill glyph', 'spill'],
+      ['Urban 1D', 'cp--node cp--inverse', G('SWMM-urban-junction'), '24px overall · dark tile · SWMM node', 'SWMM-urban-junction'],
+      ['Link', 'cp--link cp--inverse', G('link', 'ico--12'), '16px overall · dark tile · 12px glyph', 'link'],
+      ['Rhombus', 'cp--rhombus', '<span class="cp-up">' + G('interpolate-node') + '</span>', '12×12 rotated 45° (16px with ring) · 18px glyph upright · interpolate / replicate', 'interpolate-node'],
+      ['FM mini', 'cp--fmmini', '<span class="cp-dot cp-dot--sq"></span>', '8×8 · 1.5px border · low zoom', null],
+      ['TUFLOW mini', 'cp--tfmini', '<span class="cp-dot cp-dot--tf"></span>', '8×8 circle · 1.5px dashed · no hover / selected', null, true],
+      ['Gauge', 'cp--gauge', '<span class="cp-dot"></span>', '12×12 circle · 8px dot', null],
+      ['Gauge number', 'cp--gnum', '<span class="cp-pill">12</span>', '24×15 · 8px radius · 12px SemiBold', null]
     ];
     var host = $('#cpGrid');
-    var html = '<div class="h">Variant</div><div class="h c">Default</div><div class="h c">Hover</div><div class="h c">Selected</div><div class="h">Spec</div>';
+    var html = '<div class="h">Variant</div><div class="h c">Default</div><div class="h c">Hover</div><div class="h c">Selected</div><div class="h c">Snap</div><div class="h">Spec · glyph</div>';
     V.forEach(function (v) {
       html += '<div>' + v[0] + '</div>';
-      ['', 'hover', 'sel'].forEach(function (st) {
-        html += '<div class="c"><svg width="40" height="40" viewBox="0 0 40 40" class="cp cp--' + (st || 'def') + '">' + (st === 'hover' ? '<circle cx="20" cy="20" r="18" style="fill:var(--map-hover)"/>' : '') + v[2]() + '</svg></div>';
+      ['', 'is-hover', 'is-selected', 'is-snap'].forEach(function (stc) {
+        var none = v[5] && stc;
+        html += '<div class="c">' + (none ? '<span class="cap">—</span>' : '<button type="button" data-theme="light" class="cp ' + v[1] + ' ' + stc + '" aria-label="' + v[0] + (stc ? ' ' + stc.slice(3) : '') + '">' + v[2] + '</button>') + '</div>';
       });
-      html += '<div class="d">' + v[1] + '</div>';
+      html += '<div class="d">' + v[3] + (v[4] ? ' · <span class="mono">' + v[4] + '</span>' : '') + '</div>';
     });
     host.innerHTML = html;
-    var st = h('style', null, '.cp .b{fill:var(--map-node-fill);stroke:var(--map-node-stroke);stroke-width:1}.cp .glyph{fill:none;stroke:var(--map-node-stroke);stroke-width:1.25}.cp .gn{font-family:var(--font-data);font-size:8px;fill:var(--map-node-stroke)}.cp--sel .b{fill:var(--edit-fill);stroke:var(--edit-active);stroke-width:2}.cp--sel .glyph{stroke:var(--edit-active)}.cp--sel .gn{fill:var(--text-primary)}');
-    document.head.appendChild(st);
+    hydrate(host);
+
+    // In-situ interactive specimen — mirrors the Figma prototype (4471:9264):
+    // hover = Hover variant (instant, reverts on leave); click toggles Selected; several units can be selected at once.
+    var tile = function (kind, glyph, name, x, y, label) {
+      var inner = kind === 'gauge' ? '<span class="cp-dot"></span>' : kind === 'gnum' ? '<span class="cp-pill">' + glyph + '</span>' : kind === 'fmmini' ? '<span class="cp-dot cp-dot--sq"></span>'
+        : kind === 'rhombus' ? '<span class="cp-up">' + G(glyph) + '</span>' : kind === 'spill' ? G(glyph, 'cp-g-spill') : kind === 'link' ? G(glyph, 'ico--12') : G(glyph);
+      var cls = { node: 'cp--node', spill: 'cp--spill', rhombus: 'cp--rhombus', gauge: 'cp--gauge', gnum: 'cp--gnum', fmmini: 'cp--fmmini', urban: 'cp--node cp--inverse', link: 'cp--link cp--inverse' }[kind];
+      return '<button type="button" data-theme="light" class="cp ' + cls + '" aria-pressed="false" aria-label="' + name + '" title="' + name + '" style="left:' + x + 'px;top:' + y + 'px">' + inner + '</button>' +
+        (label ? '<span class="lbl" style="left:' + x + 'px;top:' + (y + 14) + 'px">' + label + '</span>' : '');
+    };
+    var main = [[60, 205, 'node', 'flow-head', 'Upstream boundary FH01', 'FH01'], [150, 172, 'node', 'cross-section-node', 'River section M010', 'M010'], [240, 156, 'rhombus', 'interpolate-node', 'Interpolate I01', 'I01'],
+      [330, 178, 'node', 'arch-bridge', 'Arch bridge B01', 'B01'], [420, 222, 'node', 'cross-section-node', 'River section M014', 'M014'], [510, 214, 'node', 'cross-section-node', 'River section M016', 'M016'],
+      [600, 172, 'node', 'cross-section-node', 'River section M018', 'M018'], [700, 148, 'rhombus', 'replicate-node', 'Replicate R01', 'R01'], [800, 150, 'node', 'outfall', 'Downstream boundary OF01', 'OF01']];
+    var extra = [[430, 292, 'spill', 'spill', 'Spill S01', 'S01'], [520, 112, 'gauge', '', 'Gauge 2134', '2134'], [300, 88, 'gnum', '12', 'Gauge 12 reading', null],
+      [200, 290, 'urban', 'SWMM-urban-junction', 'Urban node U01', 'U01'], [250, 300, 'link', 'link', 'Link L01', null],
+      [100, 80, 'fmmini', '', 'FM unit at low zoom', null], [780, 270, 'fmmini', '', 'FM unit at low zoom', null], [640, 300, 'fmmini', '', 'FM unit at low zoom', null]];
+    var pl = function (pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(''); };
+    var svgMap = '<svg viewBox="0 0 880 340" aria-hidden="true"><path class="river" d="M-20 230 C 120 160, 260 140, 330 180 S 520 240, 600 175 S 780 130, 900 150"/>' +
+      '<path class="net" d="' + pl(main.slice(0, 2)) + '"/><path class="net" d="' + pl(main.slice(3, 7)) + '"/>' +
+      '<path class="net net--interp" d="' + pl(main.slice(1, 4)) + '"/><path class="net net--interp" d="' + pl(main.slice(6, 9)) + '"/>' +
+      '<path class="net" d="M420 222 L430 292"/><path class="net" d="M200 290 L250 300"/></svg>';
+    var situ = $('#cpSitu');
+    if (situ) {
+      situ.innerHTML = svgMap + main.concat(extra).map(function (u) { return tile(u[2], u[3], u[4], u[0], u[1], u[5]); }).join('');
+      hydrate(situ);
+      var selCount = function () { var n = situ.querySelectorAll('.cp.is-selected').length; $('#cpSelCount').textContent = n + ' selected'; };
+      // Desktop GIS selection (1D-network prototype): click = select only this; Shift/Ctrl/Cmd = add/remove; Alt = deselect;
+      // click empty canvas or Escape = clear. Keyboard Enter/Space behaves like Shift-click (toggle) so it never wipes a selection.
+      var setSel = function (b, on) { b.classList.toggle('is-selected', on); b.setAttribute('aria-pressed', String(on)); };
+      var clearSel = function () { Array.prototype.forEach.call(situ.querySelectorAll('.cp.is-selected'), function (b) { setSel(b, false); }); selCount(); };
+      situ.addEventListener('click', function (e) {
+        var b = e.target.closest('.cp');
+        if (!b) { clearSel(); return; }
+        var keyboard = e.detail === 0;
+        if (e.altKey) setSel(b, false);
+        else if (e.shiftKey || e.ctrlKey || e.metaKey || keyboard) setSel(b, !b.classList.contains('is-selected'));
+        else { clearSel(); setSel(b, true); }
+        selCount();
+      });
+      situ.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearSel(); });
+      $('#cpClear').addEventListener('click', clearSel);
+    }
+    // Results variants: FloodCalcPointFlow / FloodInterpolateFlow / FloodSpillFlow + FM-Flow-Direction-Line
+    var fr = $('#cpFlow');
+    if (fr) {
+      var fline = '<svg viewBox="0 0 120 20" aria-hidden="true"><line class="flowline" x1="4" y1="10" x2="116" y2="10"/></svg>';
+      fr.innerHTML = '<span class="cp cp--node cp--flow" data-theme="light" role="img" aria-label="FloodCalcPointFlow"><span class="cp-flow"></span></span>' + fline +
+        '<span class="cp cp--rhombus cp--flow" data-theme="light" role="img" aria-label="FloodInterpolateFlow"><span class="cp-up"><span class="cp-flow"></span></span></span>' + fline +
+        '<span class="cp cp--spill cp--flow" data-theme="light" role="img" aria-label="FloodSpillFlow"><span class="cp-flow"></span></span>' +
+        '<span class="cap" style="margin-left:16px">Flow glyph approximated; production uses the library Flow1–4 artwork.</span>';
+      $('#cpFlowToggle').addEventListener('click', function (e) {
+        var paused = fr.classList.toggle('is-paused');
+        e.currentTarget.textContent = paused ? 'Play' : 'Pause'; e.currentTarget.setAttribute('aria-pressed', String(paused));
+      });
+    }
 
     // reach demo
     var s = $('#reachDemo');
@@ -632,9 +800,9 @@
       [[600, 30], [720, 24], [640, 112]].map(function (p) { return '<rect x="' + (p[0] - 4) + '" y="' + (p[1] - 4) + '" width="8" height="8" style="fill:var(--map-vertex);stroke:#fff;stroke-width:1"/>'; }).join('') +
       '<rect x="756" y="86" width="8" height="8" style="fill:var(--edit-active);stroke:#fff;stroke-width:1"/>' +
       '<text x="600" y="134" class="map-label">Vertices · selected = --edit-active</text>' +
-      '<text x="800" y="50" class="map-label">M016</text>' +
-      '<rect x="796" y="72" width="38" height="16" rx="2" style="fill:var(--edit-active)"/><text x="800" y="84" style="font-family:var(--font-data);font-size:10px;fill:var(--text-invert)">M017</text>' +
-      '<text x="800" y="108" class="map-label" style="font-family:var(--font-system)">halo · selected</text>';
+      '<text x="800" y="60" class="map-label">M016</text>' +
+      '<text x="800" y="84" class="map-label">M017</text>' +
+      '<text x="800" y="108" class="map-label" style="font-family:var(--font-system)">Mono + halo · never highlighted</text>';
 
     // cursors row
     var arrow = function (fill) { return '<svg viewBox="0 0 16 16"><path d="M1 1 L1 15 L5 11.5 L8 16 L10 15 L7.5 10.5 L12 10.5 Z" style="fill:var(' + fill + ');stroke:var(--surface-0);stroke-width:1"/></svg>'; };
@@ -642,7 +810,7 @@
     $('#cursorRow').innerHTML =
       '<div class="stack" style="align-items:center"><span class="cur">' + arrow('--icon-primary') + '</span><span class="cap">Local — never coloured</span></div>' +
       people.map(function (p) { return '<div class="stack" style="align-items:center"><span class="cur">' + arrow(p[0]) + '<span class="cur__tag" style="background:var(' + p[0] + ')">' + p[1] + '</span></span><span class="cap">' + p[0] + '</span></div>'; }).join('') +
-      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
+      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
       '<div class="stack" style="align-items:center"><span class="sh-presence" style="display:flex"><span class="avatar" style="--ring:var(--collab-1)">AK</span><span class="avatar" style="--ring:var(--collab-3)">JM</span><span class="avatar" style="--ring:var(--collab-4)">PS</span></span><span class="cap">Presence in top nav</span></div>';
   })();
 
@@ -702,7 +870,7 @@
       if (t <= NOW) lines.push((t > GAP[0] && t < GAP[1]) ? 'Observed  NO DATA · last 11.07 @ ' + fmtT(GAP[0]) : 'Observed  ' + obs(t).toFixed(3) + ' mAOD · gauge 2134');
       lines.push('Modelled  ' + mod(t).toFixed(3) + ' mAOD · Q100_CC');
       if (t >= NOW) lines.push('Forecast  ' + base(t).toFixed(3) + ' ±' + bw(t).toFixed(2) + ' · +' + (t - NOW).toFixed(1) + 'h');
-      if (t >= NOW && t <= 54) lines.push('<span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
+      if (t >= NOW && t <= 54) lines.push('<img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
       tip.innerHTML = lines.join('<br>'); hydrate(tip); tip.style.opacity = 1;
       var wr = s.parentElement.getBoundingClientRect();
       var left = px - wr.left + 12; if (left > wr.width - 260) left = px - wr.left - 250;
@@ -719,7 +887,7 @@
     var lg = [['Observed · gauge 2134 · 11:42', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-observed);stroke-width:1.5"/><circle cx="14" cy="5" r="2.5" style="fill:var(--series-observed)"/>'],
       ['Modelled · Q100_CC', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-modelled);stroke-width:1.5"/>'],
       ['Forecast · issued 11:00 · +24h', '<rect x="0" y="1" width="28" height="8" style="fill:var(--series-forecast-band)"/><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-forecast);stroke-width:1.5;stroke-dasharray:5 3"/>'],
-      ['<span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
+      ['<img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
       ['Missing — never interpolated', '<rect x="0" y="0" width="28" height="10" style="fill:var(--absence-inactive)"/>']];
     $('#hydroLegend').innerHTML = lg.map(function (l) { return '<span><svg viewBox="0 0 28 10" style="overflow:visible">' + l[1] + '</svg>' + l[0] + '</span>'; }).join('');
 
@@ -781,7 +949,7 @@
   function buildIQ(compact) {
     var w = h('div', { class: 'iq' + (compact ? '' : ' iq--card') });
     w.innerHTML =
-      '<div class="iq__head"><span class="t"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</span>' +
+      '<div class="iq__head"><span class="t"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</span>' +
         '<button class="btn btn--ghost btn--sm">Roughness review ' + ico('down-arrow', 'ico--12') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="More">' + ico('ellipsis-hor') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="Full screen">' + ico('open-full') + '</button></div>' +
@@ -789,13 +957,13 @@
         '<div class="r">Credits <span class="mono">1,240</span> left · MCP <span class="mono">2</span> connected</div></div>' +
       '<div class="iq__msgs">' +
         '<div class="msg msg--me">Check roughness on the Ironbridge reach against the channel descriptions.</div>' +
-        '<div class="msg msg--agent"><div class="msg__who"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ<span class="cap">11:42</span></div>' +
+        '<div class="msg msg--agent"><div class="msg__who"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ<span class="cap">11:42</span></div>' +
           'Three river sections have Manning\'s <span class="mono">n</span> below the range for "winding, some weeds and stones". I\'d raise them to <span class="mono">0.040</span>.' +
           '<details><summary>Reasoning</summary><p>Compared survey photos and channel descriptions for <span class="mono">M012–M016</span> against Chow (1959) Table 5-6. Values of <span class="mono">0.035</span> sit at the lower bound for this class; peak stage at <span class="mono">M016</span> is sensitive (+<span class="mono">0.08 m</span> per <span class="mono">0.005</span>).</p></details>' +
           '<div class="proposal"><div class="proposal__h">Proposed change<span class="cap">3 units</span></div>' +
             '<div class="proposal__rows"><div><span>M012</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M014</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M016</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div></div>' +
             '<div class="proposal__f"><button class="btn btn--ghost btn--sm" data-act="preview">' + ico('show-selected') + 'Preview on map</button><span class="spacer"></span><button class="btn btn--secondary btn--sm" data-act="reject">Reject</button><button class="btn btn--primary btn--sm" data-act="accept">Accept</button></div>' +
-            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
+            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
           '</div>' +
           '<div class="follow"><span class="pulse"></span><span>Following agent</span><button class="btn btn--link" data-act="follow">Stop following</button></div>' +
         '</div>' +
@@ -819,7 +987,7 @@
       var v = input.value.trim(); if (!v) return; input.value = '';
       msgs.appendChild(h('div', { class: 'msg msg--me' }, esc(v)));
       var reply = h('div', { class: 'msg msg--agent' });
-      reply.innerHTML = '<div class="msg__who"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
+      reply.innerHTML = '<div class="msg__who"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
         '<div class="cost">' + ico('stopwatch') + '<span>Estimated cost</span><span class="mono">≈ 40 credits</span></div>' +
         '<div class="row" style="margin-top:8px;gap:4px;justify-content:flex-end"><button class="btn btn--secondary btn--sm">Cancel</button><button class="btn btn--primary btn--sm">Run · 40 credits</button></div>';
       msgs.appendChild(reply); hydrate(reply); msgs.scrollTop = msgs.scrollHeight;
@@ -879,7 +1047,6 @@
     ['--icon-secondary', '--surface-0', 'fine', 'Secondary icon'],
     ['--icon-active', '--surface-brand', 'fine', 'Active rail icon'],
     ['--agent-accent', '--surface-0', 'fine', 'Agent accent (cursor, AI series)'],
-    ['--agent-mark-fg', '--agent-mark-bg', 'fine', 'Agent mark icon'],
     ['--border-focus', '--surface-0', 'ring', 'Focus ring'],
     ['--edit-active', '--surface-0', 'ring', 'Edit ring on shell'],
     ['--border-selected', '--surface-0', 'ring', 'Selected outline'],

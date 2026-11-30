@@ -884,14 +884,29 @@
   --agent-accent-bg:    var(--ui-purple-1200);
   --agent-border:       var(--ui-purple-700);
   --agent-cursor:       var(--ui-purple-500);
-  /* Flood IQ agent marker: Flood Icons `flood-ai-2`, white on brand blue p2 (same in both themes) */
-  --agent-mark-bg:      var(--brand-blue-p2);
-  --agent-mark-fg:      var(--brand-core-white);
+  /* Flood IQ agent mark = the Flood IQ product symbol (assets/logos/flood-iq.svg), used as supplied */
 
   /* map — network */
   --map-link:           var(--ui-dark-neutral-1100);
-  --map-node-fill:      var(--ui-light-neutral-100);
-  --map-node-stroke:    var(--ui-dark-neutral-n200);
+  /* map units — FloodCalculationPoint (Flood Component Library 4471:9154).
+     Theme-independent: units sit on the basemap, not the chrome, so they look the same in both themes. */
+  --map-unit-fill:            var(--brand-core-white);
+  --map-unit-stroke:          var(--brand-neutral-n1);    /* #333 */
+  --map-unit-fill-inverse:    var(--brand-neutral-n1);    /* Urban 1D, Link: dark tile */
+  --map-unit-selected-fill:   var(--map-unit-fill);       /* 1D tiles stay white when selected — only the outer ring turns orange */
+  --map-unit-selected-stroke: var(--brand-orange-p1);     /* #FF6100 */
+  --map-unit-dot:             var(--brand-blue-p2);       /* gauge, gauge number, FM mini */
+  --map-unit-dot-selected:    var(--brand-blue-p1);
+  --map-unit-tuflow:          var(--ui-blue-1100);        /* Figma uses off-ramp #115781 — align in the library */
+  --map-unit-pad:             2px;                        /* white gap between the 16px glyph and the grey ring */
+  --map-unit-border:          2px;                        /* grey ring OUTSIDE the white tile: 16 + 2x2 + 2x2 = 24px overall */
+  --map-unit-border-hover:    3px;                        /* hover = thicker border, no halo */
+  --map-unit-border-mini:     1.5px;                      /* FM mini, TUFLOW mini */
+  --map-unit-radius:          1px;                        /* square units; gauges are round */
+  --map-unit-snap:            color-mix(in srgb, var(--ui-blue-700) 50%, transparent); /* 3px ring: link being dragged onto this unit */
+  --map-unit-hit:             28px;                       /* minimum pointer target around any unit (WCAG 2.5.8 >= 24px) */
+  --map-node-fill:      var(--map-unit-fill);             /* legacy aliases */
+  --map-node-stroke:    var(--map-unit-stroke);
   --map-label:          var(--ui-light-neutral-200);
   --map-label-halo:     var(--ui-dark-neutral-n200);
   --map-vertex:         var(--ui-blue-600);
@@ -1055,8 +1070,6 @@
   --agent-cursor:       var(--ui-purple-900);
 
   --map-link:           var(--ui-light-neutral-1100);
-  --map-node-fill:      var(--brand-core-white);
-  --map-node-stroke:    var(--ui-light-neutral-1200);
   --map-label:          var(--ui-light-neutral-1200);
   --map-label-halo:     var(--brand-core-white);
   --map-vertex:         var(--ui-blue-900);
@@ -1285,8 +1298,6 @@
     --agent-cursor:       var(--ui-purple-900);
 
     --map-link:           var(--ui-light-neutral-1100);
-    --map-node-fill:      var(--brand-core-white);
-    --map-node-stroke:    var(--ui-light-neutral-1200);
     --map-label:          var(--ui-light-neutral-1200);
     --map-label-halo:     var(--brand-core-white);
     --map-vertex:         var(--ui-blue-900);

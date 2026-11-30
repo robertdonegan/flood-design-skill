@@ -66,6 +66,15 @@ The map or the main work surface. Floating elements, each on `--surface-0`/`--su
 
 Never put a docked toolbar across the top of the canvas — the canvas starts directly under the top nav.
 
+**Map behaviour** (reference implementation: `github.com/robertdonegan/1D-network`, `GisCanvas.jsx` + `OsmBasemap.jsx`; ported into the design system site's suite shell):
+
+- **One transform for everything:** `screen = translate + scale × world` (plus rotation where supported). The basemap tiles, polygons, links and units all use it, so they stay georeferenced while panning and zooming.
+- **Basemap:** raster tiles (OSM in demos) drawn under the network, snapped to whole pixels so tiles meet without seams, at ~85% opacity. A basemap toggle in the map controls turns them off. The footer always names the provider (`© OpenStreetMap contributors`). Production basemaps follow the product's licensing.
+- **Units keep their pixel size at every zoom;** only positions scale. Labels sit to the right of the unit in Mono with a halo.
+- **Pan and zoom:** drag an empty part of the map to pan (`grabbing` cursor); the wheel zooms about the pointer; the zoom buttons zoom about the centre; North-up resets rotation and fits the network.
+- **Scale bar and coordinates update live** from the current scale (metres and feet; X/Y in the project CRS, Mono).
+- **Selection** follows `components.md` §4.1 (click, Shift/Ctrl, Alt, Esc, empty-map click) and stays in sync with the network table in the right panel.
+
 ## 5. Right panel — 240px (180–520, resizable)
 
 Same anatomy as the left panel. Tabs are product-specific but **`Flood IQ` is always the last tab** in every product. Data tables live here (see `components.md` §3.3).

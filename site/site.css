@@ -41,15 +41,9 @@ svg { display: block; }
 .ico--24 { width: 24px; height: 24px; }
 .ico--32 { width: 32px; height: 32px; }
 .ico:empty::before { content: ""; width: 60%; height: 60%; border: 1.5px solid currentColor; border-radius: var(--radius-xxs); opacity: .5; }
-/* Flood IQ agent mark: flood-ai-2 glyph, --agent-mark-fg on --agent-mark-bg (brand blue p2) */
-.agent-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: var(--radius-xxs); background: var(--agent-mark-bg); color: var(--agent-mark-fg); vertical-align: -3px; }
-.agent-mark .ico { width: 12px; height: 12px; }
-.agent-mark--12 { width: 12px; height: 12px; }
-.agent-mark--12 .ico { width: 9px; height: 9px; }
-.badge .agent-mark, .cap .agent-mark, .chart-tip .agent-mark { width: 12px; height: 12px; vertical-align: -2px; }
-.badge .agent-mark .ico, .cap .agent-mark .ico, .chart-tip .agent-mark .ico { width: 9px; height: 9px; }
-.cur__tag .agent-mark { width: 12px; height: 12px; }
-.cur__tag .agent-mark .ico { width: 9px; height: 9px; }
+/* Flood IQ agent mark: the Flood IQ product symbol (assets/logos/flood-iq.svg), used as supplied */
+.agent-mark { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; }
+.agent-mark--12, .badge .agent-mark, .cap .agent-mark, .chart-tip .agent-mark, .cur__tag .agent-mark { width: 12px; height: 12px; vertical-align: -2px; }
 
 /* ============================================================
    DOC SHELL  (top nav 48 · left panel 240 · content)
@@ -544,12 +538,20 @@ dialog.dialog::backdrop { background: var(--surface-scrim); }
 .map-reach { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .map-flow { fill: none; stroke: var(--map-label); stroke-width: 1; stroke-dasharray: 2 6; opacity: .7; animation: flow 1.6s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -16; } }
-.map-node rect, .map-node path, .map-node circle { fill: var(--map-node-fill); stroke: var(--map-node-stroke); stroke-width: 1; }
-.map-node .glyph { fill: none; stroke: var(--map-node-stroke); stroke-width: 1.25; }
-.map-node.is-selected rect { fill: var(--edit-fill); stroke: var(--edit-active); stroke-width: 2; }
-.map-node.is-selected .glyph { stroke: var(--edit-active); }
-.map-node .halo { fill: transparent; stroke: none; }
-.map-node.is-hover .halo { fill: var(--map-hover); }
+/* map units on the shell map — library tile (direct-child rect only, so unit glyph artwork is untouched) */
+.map-node > rect { fill: var(--map-unit-fill); stroke: var(--map-unit-stroke); stroke-width: var(--map-unit-border); }
+.map-node > .ring { fill: var(--map-unit-stroke); stroke: var(--map-unit-stroke); stroke-width: 0; }
+.map-node > .tile { fill: var(--map-unit-fill); stroke: none; }
+.map-node > .halo { fill: transparent; stroke: none; }
+.map-node.is-hover > .ring { stroke-width: 2; }   /* +1px each side -> 3px ring */
+.map-node.is-selected > .ring { fill: var(--map-unit-selected-stroke); stroke: var(--map-unit-selected-stroke); stroke-width: 0; }
+.map-node.is-selected > .tile { fill: var(--map-unit-selected-fill); }
+.map-node .unit-glyph { color: var(--map-unit-stroke); pointer-events: none; }
+/* Highlight the unit tile only — never the label. No browser outline around the whole group (it would wrap the name). */
+.map-node:focus, .map-node:focus-visible { outline: none; }
+.map-node:focus-visible > .ring { fill: var(--border-focus); stroke: var(--border-focus); stroke-width: 2; }
+.map-gauge-ring { fill: var(--map-unit-stroke); }
+.map-gauge-dot { fill: var(--map-unit-dot); }
 .map-node { cursor: pointer; }
 .map-label { font-family: var(--font-data); font-size: 10px; fill: var(--map-label); paint-order: stroke; stroke: var(--map-label-halo); stroke-width: 2px; stroke-linejoin: round; }
 .map-label--sel { fill: var(--edit-active); }
@@ -569,7 +571,35 @@ dialog.dialog::backdrop { background: var(--surface-scrim); }
 .cur--agent .cur__tag { background: var(--agent-cursor); color: var(--text-invert); }
 
 /* Calculation points */
-.cp-grid { display: grid; grid-template-columns: 140px repeat(3, 72px) 1fr; gap: 0; align-items: center; }
+.cp-grid { display: grid; grid-template-columns: 170px repeat(4, 80px) 1fr; gap: 0; align-items: center; }
+/* FloodCalculationPoint tiles — 16px glyph, 2px white gap (the tile), 2px grey ring OUTSIDE.
+   Selected: only the ring turns orange. Hover: ring 3px. Rings are outer box-shadows so the glyph never moves. */
+.cp { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--map-unit-radius); background: var(--map-unit-fill); box-shadow: 0 0 0 var(--map-unit-border) var(--map-unit-stroke); cursor: pointer; position: relative; }
+.cp .ico { width: 16px; height: 16px; }
+.cp:hover, .cp.is-hover { box-shadow: 0 0 0 var(--map-unit-border-hover) var(--map-unit-stroke); }
+.cp.is-selected { background: var(--map-unit-selected-fill); box-shadow: 0 0 0 var(--map-unit-border) var(--map-unit-selected-stroke); }
+.cp:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.cp.is-snap { box-shadow: 0 0 0 var(--map-unit-border) var(--map-unit-stroke), 0 0 0 5px var(--map-unit-snap); }
+.cp--inverse, .cp--inverse.is-selected { background: var(--map-unit-fill-inverse); }
+.cp--spill { height: 14px; }
+.cp--spill .cp-g-spill { width: 16px; height: 10px; }
+.cp--link { width: 12px; height: 12px; }
+.cp--link .ico { width: 12px; height: 12px; }
+.cp--rhombus { width: 12px; height: 12px; transform: rotate(45deg); }  /* tight to the upright 18px diamond glyph */
+.cp--rhombus .cp-up { display: inline-flex; transform: rotate(-45deg); }
+.cp--rhombus .cp-up .ico { width: 18px; height: 18px; }  /* glyph +2px, aspect kept */
+.cp--fmmini, .cp--tfmini { width: 8px; height: 8px; box-shadow: none; border: var(--map-unit-border-mini) solid var(--map-unit-stroke); }
+.cp--fmmini:hover, .cp--fmmini.is-hover { box-shadow: none; border-width: var(--map-unit-border); }
+.cp--fmmini.is-selected { box-shadow: none; border-color: var(--map-unit-selected-stroke); }
+.cp--tfmini { border-style: dashed; border-radius: var(--radius-round); cursor: default; }
+.cp--tfmini:hover { box-shadow: none; }
+.cp-dot { display: block; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--map-unit-dot); }
+.cp-dot--sq { width: 5px; height: 5px; border-radius: 0.25px; }
+.cp-dot--tf { width: 5px; height: 5px; background: var(--map-unit-tuflow); }
+.cp--gauge { width: 12px; height: 12px; border-radius: var(--radius-round); }
+.cp--gauge.is-selected .cp-dot, .cp--gnum.is-selected .cp-pill { background: var(--map-unit-dot-selected); }
+.cp--gnum { width: 24px; height: 15px; border-radius: 8px; }
+.cp-pill { display: inline-flex; align-items: center; justify-content: center; height: 11px; padding: 0 3px; border-radius: 20px; background: var(--map-unit-dot); color: var(--map-unit-fill); font: var(--fw-semibold) 10px/1 var(--font-system); }
 .cp-grid > div { height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--border-primary); }
 .cp-grid > .h { height: 28px; color: var(--text-secondary); font-weight: var(--fw-medium); }
 .cp-grid > .c { justify-content: center; }
@@ -793,15 +823,6 @@ dialog.dialog::backdrop { background: var(--surface-scrim); }
 [data-theme="light"] .q18-strong { background: var(--brand-blue-p1); }
 .q18-m { display: inline-flex; align-items: center; gap: var(--spacing-s); font-size: var(--fs-xxs); }
 
-/* ecosystem overview (hero) */
-.eco { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-m); margin: var(--spacing-s) 0 var(--spacing-m); }
-.eco__card { padding: var(--spacing-l); border: 1px solid var(--border-primary); border-radius: var(--radius-s); line-height: var(--lh-body); }
-.eco__h { display: flex; align-items: center; gap: var(--spacing-m); margin-bottom: var(--spacing-m); }
-.eco__h b { display: block; font-size: var(--fs-m); font-weight: var(--fw-semibold); line-height: 1.2; }
-.eco__h span { color: var(--text-link); font-weight: var(--fw-medium); }
-.eco__verbs { font-weight: var(--fw-medium); margin-bottom: var(--spacing-s); }
-.eco__card p { margin: 0; color: var(--text-secondary); }
-@media (max-width: 1024px) { .eco { grid-template-columns: 1fr; } }
 
 /* floating radius scale specimen */
 .float-scale { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--spacing-xl); }
@@ -811,3 +832,34 @@ dialog.dialog::backdrop { background: var(--surface-scrim); }
 .fs-s { border-radius: var(--radius-float-s); }
 .fs-m { border-radius: var(--radius-float-m); }
 .fs-l { border-radius: var(--radius-float-l); }
+
+/* Calculation points — in-situ interactive specimen + results flow (prototype 4471:9264) */
+.cp-situ-wrap { overflow-x: auto; background: var(--surface-canvas); }
+.cp-situ { position: relative; width: 880px; height: 340px; margin: 0 auto; }
+.cp-situ > svg { position: absolute; inset: 0; width: 880px; height: 340px; }
+.cp-situ .river { fill: none; stroke: var(--fi-water-pale); stroke-width: 26; stroke-linecap: round; opacity: .7; }
+.cp-situ .net { fill: none; stroke: var(--map-unit-stroke); stroke-width: 1.5; }
+.cp-situ .net--interp { stroke-dasharray: 4 3; }
+.cp-situ .cp { position: absolute; transform: translate(-50%, -50%); }
+.cp-situ .cp--rhombus { transform: translate(-50%, -50%) rotate(45deg); }
+.cp-situ .lbl { position: absolute; transform: translate(-50%, 0); font: var(--fw-regular) var(--fs-xxs)/1 var(--font-data); color: var(--map-label); text-shadow: 0 0 2px var(--map-label-halo), 0 0 2px var(--map-label-halo); pointer-events: none; white-space: nowrap; }
+.cp--flow, .cp--flow:hover { box-shadow: none; }
+.cp-flow { display: block; width: 16px; height: 16px; background: repeating-linear-gradient(90deg, var(--map-unit-dot) 0 2px, transparent 2px 4px); animation: cpflow 4s steps(4) infinite; }
+.cp--spill .cp-flow { height: 10px; }
+.cp--rhombus .cp-flow { width: 12px; height: 12px; }
+@keyframes cpflow { to { background-position: 16px 0; } }
+.cp-flowrow { display: flex; align-items: center; }
+.cp-flowrow > svg { width: 120px; height: 20px; }
+.cp-flowrow .flowline { stroke: var(--map-unit-stroke); stroke-width: 2; stroke-dasharray: 6 4; animation: cpline 4s linear infinite; }
+@keyframes cpline { to { stroke-dashoffset: -40; } }
+.cp-flowrow.is-paused .cp-flow, .cp-flowrow.is-paused .flowline { animation-play-state: paused; }
+
+/* Shell map — port of the 1D-network prototype map view (OsmBasemap + GisCanvas) */
+.map-base { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.map-base img { position: absolute; display: block; opacity: .85; user-select: none; -webkit-user-drag: none; }
+.map-base.is-off { display: none; }
+.sh-canvas.is-panning, .sh-canvas.is-panning .map-svg { cursor: grabbing; }
+.map-svg { cursor: default; }
+.map-edge { fill: none; stroke: var(--reach-1); stroke-width: 2; stroke-linecap: round; }
+.map-poly { fill: color-mix(in srgb, var(--map-vertex) 10%, transparent); stroke: var(--map-vertex); stroke-width: 1; }
+.map-msg { font: var(--fw-medium) var(--fs-xs) var(--font-system); fill: var(--text-secondary); }

@@ -17,8 +17,8 @@ Each product has a Jacobs product symbol: a 36×36 square in brand blue (`--bran
 | Flood IQ | `flood-iq.svg` | Eye / droplet |
 
 - **Where:** top-nav product mark (24px), app switcher and product menus (32px), splash / sign-in / start page (48px+), marketing.
-- **Not:** inside the working UI as an icon, a button, a status or a map symbol. Inside the app, Flood IQ's *agent* marker is the agent mark (Flood Icons `flood-ai-2`, `--agent-mark-fg` on a `--agent-mark-bg` square), next to its messages, cursor and attributions. The product symbol identifies the product; the agent mark identifies the agent's actions.
-- Minimum 16px. The symbol is its own square; it needs no extra container. Keep 25% of its size as clear space.
+- **Not:** inside the working UI as an icon, a button, a status or a map symbol — with one exception: the **Flood IQ symbol is also the in-app agent mark**, at 12–16px next to Flood IQ's messages, cursor tag, attributions and AI-derived values.
+- Minimum 16px (12px for the Flood IQ agent mark in tags and captions). The symbol is its own square; it needs no extra container. Keep 25% of its size as clear space.
 - The symbol is blue in both themes. Check its edges on `--surface-0` in dark and light.
 
 ---

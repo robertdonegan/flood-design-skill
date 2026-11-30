@@ -31,7 +31,7 @@
 <!-- ============================ TOP NAV ============================ -->
 <header class="doc-top">
   <a class="doc-mark" href="#overview" aria-label="Flood Intelligence design system home">
-    <span class="doc-mark__logo"><i class="ico" data-i="flood-ai-2"></i></span>
+    <span class="doc-mark__logo"><i class="ico" data-i="layers"></i></span>
   </a>
   <nav class="crumbs" aria-label="Breadcrumb">
     <span class="hide-s">Jacobs</span><span class="crumbs__sep hide-s">›</span>
@@ -138,28 +138,9 @@
       <span class="badge badge--neutral">Dark-first · ships light + dark</span>
       <span class="badge badge--neutral">IBM Plex Sans · IBM Plex Mono</span>
       <span class="badge badge--neutral">Flood Icons · 16px grid</span>
-      <span class="badge badge--agent"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ</span>
+      <span class="badge badge--agent"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ</span>
     </div>
   </div>
-
-  <div class="eco">
-    <div class="eco__card">
-      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="32" height="32" alt=""><div><b>Flood IQ</b><span>Shared intelligence layer</span></div></div>
-      <div class="eco__verbs">Understand · Assure · Optimise · Automate</div>
-      <p>Turns data, models and simulations into insight, recommendations and automation, across engineering, operational and decision intelligence. It is embedded in every product.</p>
-    </div>
-    <div class="eco__card">
-      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="32" height="32" alt=""><div><b>Flood Modeller</b><span>Modelling &amp; simulation</span></div></div>
-      <div class="eco__verbs">Build · Simulate · Analyse · Design</div>
-      <p>One modelling environment with multiple engines (FM1D, FM2D Flex, EPA SWMM, TUFLOW) and multiple hydrological methods.</p>
-    </div>
-    <div class="eco__card">
-      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="32" height="32" alt=""><div><b>Flood Platform</b><span>Management &amp; execution</span></div></div>
-      <div class="eco__verbs">Manage · Run · Collaborate · Govern</div>
-      <p>The enterprise foundation. It connects and governs flood data, models, simulations, compute and teams in one trusted environment.</p>
-    </div>
-  </div>
-  <p class="prose prose--s">Also built on this system: <strong>Flood Alert</strong> (operational alerting and situational awareness), <strong>Damage Calculator</strong> (impact, consequence and cost–benefit) and <strong>Flood Forecaster</strong> (draft). The same shell carries the outcome-based solutions (Risk, Forecast, Impact, Resilience and Design IQ) and the managed services.</p>
 
   <div class="callout">
     <i class="ico" data-i="information"></i>
@@ -597,7 +578,7 @@
 <section id="shell">
   <div class="eyebrow">13 · Layout</div>
   <h2>Suite shell</h2>
-  <p class="prose">Every Flood app uses the same zones: <strong>top navigation, side rail, left panel, canvas with floating tools, right panel, footer</strong>. Products switch zones on or off and fill them differently; they never invent a new frame. All zones sit on <code>--surface-0</code>, separated by a 1px <code>--border-primary</code> line. This is a live Flood Modeller v9 example — click the units, tools, rail and tabs.</p>
+  <p class="prose">Every Flood app uses the same zones: <strong>top navigation, side rail, left panel, canvas with floating tools, right panel, footer</strong>. Products switch zones on or off and fill them differently; they never invent a new frame. All zones sit on <code>--surface-0</code>, separated by a 1px <code>--border-primary</code> line. This is a live Flood Modeller v9 example: units use the library tiles and Flood Icons glyphs — click selects, Shift/Ctrl-click adds, Alt-click removes, Esc or an empty spot on the map clears; the network table stays in sync.</p>
 
   <div class="specimen">
     <div class="specimen__bar">
@@ -615,7 +596,7 @@
           <div class="crumbs">
             <span>Environment Agency</span><span class="badge badge--neutral">Enterprise</span><span class="crumbs__sep">›</span>
             <span>Severn Catchment</span><span class="crumbs__sep">›</span>
-            <span class="crumbs__current">Ironbridge 1-in-100</span><span class="badge badge--review">Peer review</span>
+            <span class="crumbs__current">Upton 1-in-100</span><span class="badge badge--review">Peer review</span>
           </div>
           <div class="doc-top__spacer"></div>
           <div class="sh-presence" aria-label="Collaborators">
@@ -673,7 +654,8 @@
         </aside>
         <!-- canvas -->
         <div class="sh-canvas" id="mapCanvas">
-          <svg class="map-svg" id="mapSvg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-label="Map of the Ironbridge reach with depth results"></svg>
+          <div class="map-base" id="mapBase" aria-hidden="true"></div>
+          <svg class="map-svg" id="mapSvg" aria-label="1D river network at Upton-upon-Severn on an OpenStreetMap basemap. Drag to pan, scroll to zoom."></svg>
           <div class="float toolrail" role="toolbar" aria-label="Map tools" id="toolRail">
             <button class="tool is-active" title="Select  V" aria-label="Select"><i class="ico" data-i="cursor-select"></i></button>
             <button class="tool" title="Pan  H" aria-label="Pan"><i class="ico" data-i="pan"></i></button>
@@ -698,16 +680,16 @@
             <button class="btn btn--primary btn--sm" id="ctxDone">Done</button>
           </div>
           <div class="float mapctl" aria-label="Map controls">
-            <button aria-label="North up"><i class="ico ico--20" data-i="north-star"></i></button>
-            <button aria-label="Zoom in"><i class="ico ico--20" data-i="crosshair-add"></i></button>
-            <button aria-label="Zoom out"><i class="ico ico--20" data-i="crosshair-minus"></i></button>
-            <button aria-label="Basemap"><i class="ico ico--20" data-i="layers"></i></button>
+            <button id="mapFit" aria-label="North up and fit network" title="North up · fit network"><i class="ico ico--20" data-i="north-star"></i></button>
+            <button id="mapZoomIn" aria-label="Zoom in" title="Zoom in"><i class="ico ico--20" data-i="crosshair-add"></i></button>
+            <button id="mapZoomOut" aria-label="Zoom out" title="Zoom out"><i class="ico ico--20" data-i="crosshair-minus"></i></button>
+            <button id="mapBasemap" aria-label="Toggle basemap" aria-pressed="true" title="Basemap on/off"><i class="ico ico--20" data-i="layers"></i></button>
           </div>
           <div class="float legend" aria-label="Legend">
-            <div class="legend__t">Max depth <span class="mono">m</span></div>
+            <div class="legend__t">Layers</div>
             <div id="mapLegend"></div>
           </div>
-          <div class="float scalebar"><i></i>0 · 200 m<br>0 · 600 ft</div>
+          <div class="float scalebar" id="mapScale"><i></i>0 · 200 m<br>0 · 600 ft</div>
         </div>
         <!-- footer -->
         <div class="sh-foot">
@@ -725,7 +707,7 @@
           <div class="sh-tabs" role="tablist" id="rightTabs">
             <button role="tab" aria-selected="true" data-tab="network">Network</button>
             <button role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
-            <button role="tab" aria-selected="false" data-tab="iq"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</button>
+            <button role="tab" aria-selected="false" data-tab="iq"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</button>
           </div>
           <div class="tabpanel" data-panel="network">
             <div class="input-wrap" style="margin-bottom:8px"><i class="ico" data-i="search"></i><input placeholder="Search units" aria-label="Search units"></div>
@@ -857,7 +839,7 @@
       <h4>Panel tabs — segmented, 24px</h4>
       <p class="prose prose--s">Active <code>--surface-2</code> + Medium.</p>
       <div class="sh-tabs" role="tablist" style="width:260px" data-seg>
-        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</button>
+        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</button>
       </div>
     </div>
     <div>
@@ -923,7 +905,7 @@
       <span class="badge badge--info"><span class="pip"></span>Running</span>
       <span class="badge badge--warning"><span class="pip"></span>Check</span>
       <span class="badge badge--error"><span class="pip"></span>Failed</span>
-      <span class="badge badge--agent"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>By Flood IQ</span>
+      <span class="badge badge--agent"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">By Flood IQ</span>
     </div>
   </div>
   <div class="specimen">
@@ -1092,12 +1074,27 @@
 <section id="map-units">
   <div class="eyebrow">27 · Map · <span class="mono">FloodCalculationPoint 4471:9154</span></div>
   <h2>Calculation points</h2>
-  <p class="prose">Every unit type has <strong>Default · Hover · Selected</strong>. Default <code>--map-node-fill</code> + 1px <code>--map-node-stroke</code>; Hover <code>--map-hover</code> halo; Selected 2px <code>--edit-active</code> ring + <code>--edit-fill</code>. Junctions use a dashed ring. Full icons ≥ 1:10 000, mini variants below.</p>
+  <p class="prose">A unit is a small <strong>tile that carries the Flood Icons colour glyph for its type</strong>: the glyph says <em>what</em> the unit is, the tile says <em>what state</em> it is in. Units sit on the basemap, so they look the same in dark and light (<code>--map-unit-*</code> tokens never change with the theme).</p>
+  <div class="grid-3">
+    <div class="principle"><div class="n">Default</div><p>16px glyph, a 2px white gap (the tile), then a 2px grey ring (<code>--map-unit-stroke</code>) outside it — 24px overall. Urban 1D and Link use the dark tile (<code>--map-unit-fill-inverse</code>).</p></div>
+    <div class="principle"><div class="n">Hover</div><p>The grey ring thickens to 3px (<code>--map-unit-border-hover</code>). No halo, no colour change, and the glyph doesn't move.</p></div>
+    <div class="principle"><div class="n">Selected</div><p>Only the ring changes: grey → bright orange (<code>--map-unit-selected-stroke</code>, orange p1). The tile stays white and the glyph is untouched. Gauge dots and number pills darken to blue p1.</p></div>
+  </div>
   <div class="specimen">
+    <div class="specimen__bar">FloodCalculationPoint · variants × states · actual size<span class="spacer"></span><span class="mono">Flood Component Library 4471:9154</span></div>
     <div class="specimen__body specimen__body--canvas"><div class="cp-grid" id="cpGrid"></div></div>
   </div>
+  <div class="specimen">
+    <div class="specimen__bar">In situ · interactive — click selects · Shift/Ctrl-click adds or removes · Alt-click deselects · click empty map or Esc clears<span class="spacer"></span><span class="mono" id="cpSelCount" aria-live="polite">0 selected</span><button class="btn btn--ghost btn--sm" id="cpClear" type="button">Clear selection</button></div>
+    <div class="specimen__body specimen__body--flush"><div class="cp-situ-wrap"><div class="cp-situ" id="cpSitu"></div></div></div>
+  </div>
+  <div class="specimen">
+    <div class="specimen__bar">Results variants · Flow1→2→3→4 every 1s, flow-direction line every 4s<span class="spacer"></span><button class="btn btn--secondary btn--sm" id="cpFlowToggle" type="button" aria-pressed="false">Pause</button></div>
+    <div class="specimen__body specimen__body--canvas"><div class="cp-flowrow" id="cpFlow"></div></div>
+  </div>
+  <p class="prose prose--s">Glyphs come from Flood Icons (colour style) and are swappable per unit type. Full tiles are used at 1:10 000 and closer; below that, FM mini and TUFLOW mini. Results variants (<code>FloodCalcPointFlow</code>, <code>FloodInterpolateFlow</code>, <code>FloodSpillFlow</code>) keep the tile, drop the border and show flow magnitude (Flow1–4) — animate only in the animator. Units are buttons: focusable, named (<span class="mono">Weir W01</span>), Enter selects.</p>
   <h4>Reaches, vertices and labels</h4>
-  <p class="prose prose--s">Reach line 2px in <code>--reach-n</code>. While drawing, the pending link is a dashed <code>--edit-pending</code> line. Vertex 8px square <code>--map-vertex</code>; selected vertex <code>--edit-active</code>. Labels Mono with a 2px <code>--map-label-halo</code> — never a filled box, except a selected label.</p>
+  <p class="prose prose--s">Reach line 2px in <code>--reach-n</code>. While drawing, the pending link is a dashed <code>--edit-pending</code> line. Vertex 8px square <code>--map-vertex</code>; selected vertex <code>--edit-active</code>. Labels Mono with a 2px <code>--map-label-halo</code> — never a filled box, and never highlighted — hover, selection and focus show on the unit tile only.</p>
   <div class="specimen">
     <div class="specimen__body specimen__body--canvas" style="padding:0"><svg viewBox="0 0 900 140" class="chart" id="reachDemo" aria-label="Reach, pending link and vertex examples"></svg></div>
   </div>
@@ -1107,7 +1104,7 @@
 <section id="cursors">
   <div class="eyebrow">28 · Map · <span class="mono">Cursor 4471:10116</span></div>
   <h2>Cursors &amp; collaboration</h2>
-  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
+  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
   <div class="specimen">
     <div class="specimen__body specimen__body--canvas row" style="gap:40px" id="cursorRow"></div>
   </div>
@@ -1171,7 +1168,7 @@
       <table class="tbl tbl--doc">
         <thead><tr><th>Rule</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>Identity</td><td><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> agent mark (Flood Icons <code>flood-ai-2</code>, white on <code>--agent-mark-bg</code> = brand blue p2) + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
+          <tr><td>Identity</td><td><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> agent mark (the Flood IQ product symbol, <code>assets/logos/flood-iq.svg</code>) + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
           <tr><td>Proposed change</td><td>Dashed <code>--agent-border</code> card; before → after in Mono; scope count; Preview / Reject / Accept.</td></tr>
           <tr><td>Preview</td><td>Draws dashed <code>--agent-border</code> geometry on the map.</td></tr>
           <tr><td>Follow</td><td>Canvas pans to the agent cursor; any manual pan turns it off.</td></tr>
@@ -1249,7 +1246,7 @@
   <h2>Products</h2>
   <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
   <h3>Product marks</h3>
-  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour, redraw or use as an in-app icon. Inside the app the Flood IQ <em>agent</em> marker is the agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>.</p>
+  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour or redraw. One exception: the Flood IQ symbol doubles as the in-app agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">.</p>
   <div class="specimen">
     <div class="specimen__bar">Symbols at 48 · 32 · 24 · 16<span class="spacer"></span><span class="mono">assets/logos/*.svg</span></div>
     <div class="specimen__body pmarks">
@@ -1349,7 +1346,7 @@
     <li><span><strong>Flood IQ standalone.</strong> Both embedded and standalone. Still open: whether standalone goes ahead, and scope.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Production stacks</strong> per product. To be supplied.</span><span class="badge badge--draft">Deferred</span></li>
     <li><span><strong>Icon stroke and sizes.</strong> 16×16 default; mono 1.5px. Icon repo README still says 24×24.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Flood IQ mark.</strong> In-app agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> = Flood Icons <code>flood-ai-2</code>, white on brand blue p2 (<code>--agent-mark-bg</code>). The product symbol is for identity only. Forecaster uses the Flood Cloud symbol.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Flood IQ mark.</strong> In-app agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> = the Flood IQ product symbol, also used for product identity. Forecaster uses the Flood Cloud symbol.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Repo and licence.</strong> Robert Donegan, MIT.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Light tertiary text.</strong> Now <span class="mono">#666666</span>; <span class="mono">#999999</span> for icons and dividers only.</span><span class="badge badge--approved">Done</span></li>
     <li><span><strong>Light primary button.</strong> Now <code>--blue-900</code> <span class="mono">#2D52D2</span> (6.5:1).</span><span class="badge badge--approved">Done</span></li>

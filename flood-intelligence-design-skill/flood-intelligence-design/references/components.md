@@ -106,23 +106,54 @@ Label-value pairs in a `<dl>`: label `--text-secondary` left, value Mono right, 
 
 ### 4.1 Calculation Point family (units)
 
-Figma `FloodCalculationPoint` (`4471:9154`). Every unit type has **Default · Hover · Selected**.
+Figma `FloodCalculationPoint` (component set `4471:9154`; in-situ reference `4471:9264`). Units are **map symbols that sit on the basemap**, so they look the same in dark and light (`--map-unit-*` tokens never change with the theme).
 
-| Variant | Size | Represents |
-| --- | --- | --- |
-| Node | 20×20 | River section / general 1D unit (icon inside a square) |
-| Spill | 20×14 | Spill unit |
-| Urban 1D | 20×20 | SWMM / urban drainage node |
-| Link | 12×12 | Link or junction point |
-| Rhombus | 17×17 (rotated square) | Interpolate / replicate |
-| FM Mini, TUFLOW mini | 8×8 | Dense networks at low zoom |
-| Gauge | 12×12 circle | Gauge location |
-| Gauge number | 24×15 pill | Gauge with ID / value |
-| Reservoir | 26×25 | `FloodReservoirUnit` (Default · Hover · Pressed) |
+**Anatomy (1D units).** From the inside out: a **16×16 Flood Icons colour glyph** for the unit type (the swappable `instance` slot, e.g. `cross-section-node`, `flow-head`, `spill`), a **white gap** of `--map-unit-pad` (2px) — the white tile — and a **grey ring** of `--map-unit-border` (2px) `--map-unit-stroke` *outside* the tile. Overall 16 + 2×2 + 2×2 = **24px**; corners `--map-unit-radius`. The glyph identifies the unit; only the ring carries state.
 
-States: **Default** `--map-node-fill` with 1px `--map-node-stroke` · **Hover** `--map-hover` halo · **Selected** 2px `--edit-active` ring + `--edit-fill`. Junctions use a dashed ring. Results: `FloodCalcPointFlow`, `FloodInterpolateFlow`, `FloodSpillFlow` — Flow1–4 variants show flow magnitude; animate between them in the animator only.
+| Variant | Size | Tile | Content | Represents |
+| --- | --- | --- | --- | --- |
+| Node | 20×20 tile (24×24 with ring) | `--map-unit-fill` (white) | 16px unit glyph | River section and general 1D units (boundaries, structures, bridges, weirs…) |
+| Spill | 20×14 tile (24×18 with ring) | white | 16×10 `spill` glyph (Flood Icons colour) | Spill unit |
+| Urban 1D | 20×20 | `--map-unit-fill-inverse` (#333) | 16px glyph | SWMM / urban drainage node |
+| Link | 12×12 | `--map-unit-fill-inverse` | 12px glyph | Link or junction point |
+| Rhombus | 12×12 tile rotated 45° (16×16 with ring), tight to the glyph | white | 18px glyph (16px artwork scaled +2px, aspect kept), counter-rotated upright — its diamond fits the rotated tile | Interpolate / replicate |
+| FM mini | 8×8 | white, `--map-unit-border-mini` (1.5px) | 5px `--map-unit-dot` square | FM unit at low zoom |
+| TUFLOW mini | 8×8 circle | white, 1.5px **dashed** border | 5px `--map-unit-tuflow` dot | TUFLOW unit at low zoom (no hover / selected) |
+| Gauge | 12×12 circle | white, 1.5px padding | 8px `--map-unit-dot` | Gauge location |
+| Gauge number | 24×15, 8px radius | white | `--map-unit-dot` pill (20px radius), white 12px SemiBold number | Gauge with ID / reading |
+| Reservoir | 26×25 | `FloodReservoirUnit` | — | Reservoir (Default · Hover · Pressed) |
 
-Zoom levels: full icons ≥ 1:10 000, mini variants below, labels only when they do not collide.
+**States** (every variant except TUFLOW mini):
+
+| State | Fill | Border | Notes |
+| --- | --- | --- | --- |
+| Default | `--map-unit-fill` white (Urban 1D, Link: `-fill-inverse`) | 2px grey ring `--map-unit-stroke`, outside the tile | |
+| Hover | unchanged | ring thickens to `--map-unit-border-hover` (3px) | No halo, no colour change, the glyph never moves. |
+| Selected | **unchanged — stays white** | ring turns `--map-unit-selected-stroke` (bright orange p1), 2px | Only the ring changes. Gauge dots and number pills darken to `--map-unit-dot-selected` (blue p1). |
+
+- The unit glyph is unchanged in all states; only the tile changes.
+- **Highlight the unit only, never its label.** Hover, selection and focus act on the tile's ring alone. The label keeps its normal colour and halo and never gets a box, outline or colour change. Suppress the browser's default focus outline on the unit's group (it would wrap the label too) and show keyboard focus as a `--border-focus` ring on the tile.
+- Glyphs always use the **light** values of the `--fi-*` icon tokens (they sit on a white tile in both themes). In code, render the tile in a light-token scope (e.g. `data-theme="light"` on the unit) or use a light-only glyph export.
+- Network links between units are 1–1.5px `--map-unit-stroke` lines; interpolate chains are dashed. Reach colour comes from `--reach-n` on the reach line, not on the units.
+- **Results variants:** `FloodCalcPointFlow`, `FloodInterpolateFlow`, `FloodSpillFlow` — same tile with a transparent border and a flow-magnitude glyph (Flow1–4), plus `FM-Flow-Direction-Line` between units. Animate between Flow1–4 in the animator only.
+- **Zoom:** full tiles ≥ 1:10 000; below that, FM mini / TUFLOW mini. Labels only when they do not collide.
+- Units are buttons: keyboard focusable, with an accessible name (`Weir W01`), Enter or Space toggles selection, `aria-pressed` reflects it.
+
+**Interaction** (Figma prototype `4471:9264` and the 1D-network prototype):
+- **Hover** switches to the Hover variant instantly (no transition) and reverts when the pointer leaves. A selected unit does not change on hover.
+- **Selection (desktop GIS model, as built in the 1D-network prototype):** click selects that unit and clears the rest; **Shift- or Ctrl/Cmd-click** adds or removes it; **Alt-click** deselects it; clicking empty canvas or pressing **Escape** clears the selection. The Figma prototype's simpler "click toggles" is a prototyping shortcut for the same states.
+- **Double-click** opens the unit's editor where one exists (for example the weir form).
+- **Snap:** while a link is being drawn or a unit dragged, the target unit shows a 3px `--map-unit-snap` ring (outside the tile). Release connects or merges.
+- **Ports:** in link-drawing mode each unit shows four 5px connection ports (N, E, S, W) just outside its edges.
+- **Cursor:** `grab` over a movable unit in Live Edit, `grabbing` while dragging; the default select cursor otherwise.
+- **Hit area:** every unit has at least a `--map-unit-hit` (28px) pointer target, centred on the tile, so 8–20px tiles stay easy to hit.
+- **Link segments** between units (`Component 1`, Default / Selected) are clickable and toggle the same way. `FloodReservoirUnit` goes Default → Hover → Pressed and toggles back.
+- **Results animation:** `FloodCalcPointFlow`, `FloodInterpolateFlow` and `FloodSpillFlow` loop Flow1 → Flow2 → Flow3 → Flow4 → Flow1, one step per second (Smart Animate). `FM-Flow-Direction-Line` animates Default → Flow2 over 4 s. Data motion, so it ignores the UI motion durations, but it always has a pause control and stops under `prefers-reduced-motion`.
+
+**Implementation reference — 1D-network prototype** (`github.com/robertdonegan/1D-network`, `GisCanvas.jsx` → `NodeBox`):
+- One `NodeBox` renders every square, diamond and rect unit: a border-box `div` (white or `--map-unit-selected-fill`; 2px, 3px on hover; `--map-unit-stroke` or `--map-unit-selected-stroke`) containing an `<img>` of the unit's colour SVG. Diamonds rotate the box 45° and counter-rotate the image; rect units (Spill) recentre a wider box in the same logical footprint so lines and hit-tests still use one size.
+- Icons are **static SVG files imported by the bundler** (no CDN, no expiry), keyed by unit type (`icon: "crossSection"`). Because the tile is always white, the SVGs use their light colours in both themes. New work should import the same glyphs from `flood-icons-fi` (colour style, light values) instead of local copies with hard-coded hex.
+- Sizes differ from the library: the prototype uses a **28px tile with a 20px glyph and 4px corners** (diamond 16px / 14px glyph, spill 32×18); the library uses 20px / 16px / 1px. Treat the library as the visual spec and the prototype's 28px as the desktop hit area (see `--map-unit-hit`) until the two are aligned.
 
 ### 4.2 Reaches and links
 
@@ -140,7 +171,7 @@ Figma `Cursor` (`4471:10116`). Three kinds, never confused:
 | --- | --- | --- |
 | **Local** | Always | Tool cursor from the GUI icon set. Never coloured. |
 | **Collaborator** | Collab mode only — other users in the same model or view | Filled arrow in that user's `--collab-n` hue, with a name tag (initials or first name, `--fs-xxs` Medium, `--collab-label-text` on the hue, `--radius-round`). One hue per user for the whole session. More than 5 users: repeat hues, tags keep them apart. |
-| **Flood IQ agent** | When the agent is working on the canvas | `--agent-cursor` arrow **plus the agent mark** (`flood-ai-2` on `--agent-mark-bg`) on its tag. Never shares a hue with a collaborator. |
+| **Flood IQ agent** | When the agent is working on the canvas | `--agent-cursor` arrow **plus the agent mark** (Flood IQ symbol, 12px) on its tag. Never shares a hue with a collaborator. |
 
 Collab mode also shows:
 
@@ -151,7 +182,7 @@ Collab mode also shows:
 
 ### 4.5 Labels
 
-`--fs-xxs`/`--fs-xs` Mono for unit IDs, `--map-label` with a 2px `--map-label-halo`. Never a filled label box on the map, except a selected label.
+`--fs-xxs`/`--fs-xs` Mono for unit IDs, `--map-label` with a 2px `--map-label-halo`. Never a filled label box on the map, and labels never change for hover, selection or focus — state shows on the unit tile only (§4.1).
 
 ---
 
@@ -201,7 +232,7 @@ Lives in the right panel, last tab, in every product. Expands to full screen (`-
 └─────────────────────────────────────────────────┘
 ```
 
-- Agent identity: the agent mark (Flood Icons `flood-ai-2`, `--agent-mark-fg` on a `--agent-mark-bg` square) + `--agent-accent`. Messages wrap at `--lh-body`.
+- Agent identity: the agent mark — the Flood IQ product symbol (`assets/logos/flood-iq.svg`), used as supplied + `--agent-accent`. Messages wrap at `--lh-body`.
 - **Proposed change card:** 1px `--agent-border` dashed, before → after in Mono, scope count, Preview / Reject / Accept. Preview draws dashed `--agent-border` geometry on the map.
 - **Follow:** when on, the canvas pans to the agent cursor; any manual pan turns it off.
 - **Cost:** an action above a threshold shows its credit estimate before it runs, with Cancel.
