@@ -38,7 +38,7 @@ If a rule here conflicts with the Jacobs brand or the Experience Library, the pa
 - **Every number has a unit, a time and a provenance.** Observed, modelled, forecast or AI-derived. These four never look the same.
 - **Flood IQ proposes, the person disposes.** Every agent action is visible, attributed, previewable and reversible. The agent never silently changes a model, a forecast or an alert.
 - **Expert density, calm hierarchy.** Long sessions, big networks, live incidents. Make density possible and keyboard paths fast, but keep the primary answer obvious.
-- **Tokens are the only colour.** No hex in a component. No `--ui-*` or `--brand-*` primitive either. Use a semantic token; fall back to a moded ramp only where no semantic token fits.
+- **Tokens are the only colour.** No hex in a component. No `--ui-*` or `--brand-*` primitive either. Use a semantic token. Moded ramps (`--blue-800` …) are only for data visualisation, code highlighting and documentation — never in a component; if no semantic token fits, add one to the semantic layer.
 
 ---
 
@@ -92,7 +92,7 @@ Rows are 28px. Inputs, small buttons and section headers are 24px. Regular butto
 1. Space alone.
 2. A 1px `--border-primary` divider — between docked panels and the canvas, between panel sections.
 3. A surface step — `--surface-2` active tab, `--surface-3` input.
-4. A floating surface over the map — `--surface-0` or `--surface-1`, `--radius-s`, `--shadow-float`. Tool rails, context toolbars, map controls, legends, popovers.
+4. A floating surface over the map — `--surface-0` or `--surface-1`, `--shadow-float`, and a corner radius that grows with its size: `--radius-float-s` 2px (tooltips, tool rails, context toolbars, legends, menus, popovers), `--radius-float-m` 4px (dialogs, modals), `--radius-float-l` 8px (large floating objects). Inner corners never exceed the container's (`references/tokens.md` §5).
 5. A scrim and an overlay — modal dialogs only.
 
 Docked panels never get a shadow. Anything that floats over the map always does, because the map is a busy, unknown background.
@@ -156,7 +156,7 @@ Any change to a model, a simulation, a forecast configuration, an alert threshol
 
 Flood IQ appears in every app in the same place (the right panel, `Flood IQ` tab) and can expand to full screen. The rules do not change by product:
 
-- One colour (`--agent-accent`), one icon, one cursor style. Nothing else uses them.
+- One colour (`--agent-accent`), one marker, one cursor style. Nothing else uses them. The marker is the agent mark (Flood Icons `flood-ai-2`, `--agent-mark-fg` on a `--agent-mark-bg` square) — 12–16px beside agent messages, attributions, cursor tags and AI-derived values. The Flood IQ *product symbol* (`assets/logos/flood-iq.svg`) is for product identity only (`references/products.md`).
 - The agent's cursor and highlights appear on the canvas so the person can **follow** it.
 - Every proposed change renders as a **preview** (dashed, `--agent-border`) with Accept / Reject. Accepted changes become ordinary state, with "by Flood IQ" in the history.
 - Reasoning on demand, collapsed by default. Credit cost shown **before** an expensive action.
@@ -179,7 +179,7 @@ One icon family across the suite: **Flood Icons** (`robertdonegan.github.io/Floo
 
 - No hex, rgb or named colour in a component. No `--ui-*` or `--brand-*` in a component.
 - No shadow on a docked panel, table or input.
-- No radius above 8px on working chrome (rows, controls, toolbars, popovers, dialogs). 12–20px only for the larger surfaces listed in `references/tokens.md` §5; 24–32px only outside the working app. Pills/circles for status, toggles, map controls.
+- No radius above 8px on working chrome (rows, controls, toolbars, popovers, dialogs). Floating containers follow the float scale (2 → 4 → 8 by size); an inner element is never rounder than its container. 12–20px only for the larger surfaces listed in `references/tokens.md` §5; 24–32px only outside the working app. Pills/circles for status, toggles, map controls.
 - No pure black surface and no pure white body text on dark.
 - No orange for selection, no blue for editing, no severity colour for a software state.
 - No colour as the only signal.
@@ -216,5 +216,5 @@ One icon family across the suite: **Flood Icons** (`robertdonegan.github.io/Floo
 - **`references/iconography.md`** — the Flood Products icon set: grid, stroke, states, categories, naming.
 - **`references/platform-mapping.md`** — React prototype, plain HTML/CSS, Figma, production handoff.
 - **`assets/tokens.css`** — the complete token file.
-- **`assets/logos/`** — Jacobs product symbols (Modeller, Platform, Alert, Forecaster — interim Flood Cloud — and Flood IQ). Usage in `references/products.md`.
+- **`assets/logos/`** — Jacobs product symbols (Modeller, Platform, Alert, Forecaster — the Flood Cloud symbol — and Flood IQ). Usage in `references/products.md`.
 - **`assets/chronos.css`** — `@font-face` for Jacobs Chronos (brand surfaces only). Font files go in `assets/fonts/` (git-ignored, proprietary).

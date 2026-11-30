@@ -348,7 +348,7 @@
       var lg = '<div class="chart-legend"><span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-observed);stroke-width:1.5"/><circle cx="14" cy="5" r="2.5" style="fill:var(--series-observed)"/></svg>Observed · ' + d.gauge.id + '</span>' +
         '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-modelled);stroke-width:1.5"/></svg>Modelled</span>' +
         (o.forecast ? '<span><svg viewBox="0 0 28 10"><rect x="0" y="1" width="28" height="8" style="fill:var(--series-forecast-band)"/><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-forecast);stroke-width:1.5;stroke-dasharray:5 3"/></svg>Forecast · issued ' + d.issued + ' · +' + (d.hours - d.now) + 'h</span>' : '') +
-        (o.ai ? '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/></svg><span class="agent-mark">◆</span> Flood IQ estimate</span>' : '') + '</div>';
+        (o.ai ? '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/></svg><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ estimate</span>' : '') + '</div>';
       return '<div class="chart-head"><span class="t">Stage · ' + esc(d.gauge.name) + '</span><span class="mono muted">' + d.gauge.id + '</span><span class="cap">' + d.start + ' → ' + when(d.hours) + ' GMT</span></div>' + s + lg;
     }
   });
@@ -491,12 +491,12 @@
       var cls = d.state === 'accepted' ? ' is-accepted' : d.state === 'rejected' ? ' is-rejected' : '';
       return '<div class="iq__msgs" style="padding:0">' +
         '<div class="msg msg--me">' + esc(d.ask) + '</div>' +
-        '<div class="msg msg--agent"><div class="msg__who"><span class="agent-mark">◆</span>Flood IQ<span class="cap">' + d.at + '</span></div>' + esc(d.reply) +
+        '<div class="msg msg--agent"><div class="msg__who"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ<span class="cap">' + d.at + '</span></div>' + esc(d.reply) +
         (o.reasoning ? '<details><summary>Reasoning</summary><p>' + esc(d.reasoning) + '</p></details>' : '') +
         '<div class="proposal' + cls + '"><div class="proposal__h">' + esc(d.changes[0].parameter) + '<span class="cap">' + d.changes.length + ' unit' + (d.changes.length > 1 ? 's' : '') + '</span></div>' +
         '<div class="proposal__rows">' + rows + '</div>' +
         '<div class="proposal__f"><button class="btn btn--ghost btn--sm" data-act="preview">' + ico('show-selected') + 'Preview</button><span class="spacer"></span><button class="btn btn--secondary btn--sm" data-act="reject">Reject</button><button class="btn btn--primary btn--sm" data-act="accept">Accept</button></div>' +
-        '<div class="proposal__done">' + ico('check') + '<span>Accepted · <span class="agent-mark">◆</span> by Flood IQ · <span class="mono">' + d.at + '</span></span><span style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div></div>' +
+        '<div class="proposal__done">' + ico('check') + '<span>Accepted · <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> by Flood IQ · <span class="mono">' + d.at + '</span></span><span style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div></div>' +
         (o.cost ? '<div class="cost">' + ico('stopwatch') + '<span>Re-run to confirm</span><span class="mono">≈ ' + d.credits + ' credits</span></div>' : '') +
         '</div></div>';
     },
@@ -516,7 +516,7 @@
      ================================================================== */
   var FRAMES = [['240', 'Panel 240'], ['360', '360'], ['560', '560'], ['fluid', 'Fluid']];
   var THEMES = [['page', 'Page'], ['dark', 'Dark'], ['light', 'Light'], ['both', 'Both']];
-  var st = { spec: SPECS[0], seed: 2026, opts: {}, frame: null, theme: 'page', inspect: false, tab: 'html', pinned: null, data: null, an: null };
+  var st = { touched: false, spec: SPECS[0], seed: 2026, opts: {}, frame: null, theme: 'page', inspect: false, tab: 'html', pinned: null, data: null, an: null };
   var uidN = 0;
 
   function defaults(s) { var o = {}; s.controls.forEach(function (c) { o[c.id] = c.def; }); return o; }
@@ -537,7 +537,7 @@
     if (/^(html|react|css|tokens|data)$/.test(q.get('tab') || '')) st.tab = q.get('tab');
     return true;
   }
-  function linkURL() {
+  function linkURL(forShare) {
     var q = new URLSearchParams(location.search);
     ['pg', 'seed', 'fw', 'pt', 'tab'].forEach(function (k) { q.delete(k); });
     if (st.tab !== 'html') q.set('tab', st.tab);
@@ -546,8 +546,11 @@
     if (st.frame !== st.spec.frame) q.set('fw', st.frame);
     if (st.theme !== 'page') q.set('pt', st.theme);
     st.spec.controls.forEach(function (c) { if (st.opts[c.id] !== c.def) q.set('c_' + c.id, c.type === 'toggle' ? (st.opts[c.id] ? '1' : '0') : st.opts[c.id]); });
-    return location.pathname + '?' + q.toString() + '#playground';
+    return location.pathname + '?' + q.toString() + (forShare ? '#playground' : location.hash);
   }
+  // Only mirror playground state into the address bar once the user has used the playground,
+  // and never change the current #section, so reloads and TOC links are not hijacked.
+  function syncURL() { if (st.touched) history.replaceState(null, '', linkURL(false)); }
 
   /* ==================================================================
      Build chrome
@@ -632,7 +635,7 @@
     if (st.spec.after) $$('.pg-frame', elStages).forEach(function (f) { st.spec.after(f, st.data); });
     st.an = analyse($('.pg-frame', elStages));
     setSegs(); renderLint(); renderTab();
-    history.replaceState(null, '', linkURL());
+    syncURL();
   }
 
   /* ==================================================================
@@ -794,7 +797,7 @@
       '<span class="label-s">Token lint</span>' +
       pf(prim === 0, prim === 0 ? 'No primitives in component' : prim + ' primitive token' + (prim > 1 ? 's' : '') + ' used') +
       pf(an.hard.length === 0, an.hard.length === 0 ? 'No hard-coded colours' : an.hard.length + ' hard-coded colour' + (an.hard.length > 1 ? 's' : '')) +
-      (moded ? pf(false, moded + ' moded ramp' + (moded > 1 ? 's' : '') + ' (only if no semantic fits)', true) : '') +
+      pf(moded === 0, moded === 0 ? 'No moded ramps in component' : moded + ' moded ramp' + (moded > 1 ? 's' : '') + ' in component (semantic only)') +
       '<span class="cap"><span class="mono">' + sem + '</span> semantic · <span class="mono">' + non + '</span> non-colour · <span class="mono">' + an.locals.size + '</span> component-local · <span class="mono">' + an.rules.length + '</span> CSS rules · <span class="mono">' + an.els.length + '</span> elements</span>';
     FI.hydrate($('#pgLint'));
     $('[data-n="tokens"]').textContent = an.tokens.size; $('[data-n="css"]').textContent = an.rules.length;
@@ -1012,7 +1015,7 @@
     if (st.pinned && st.tab === 'html') lastLines = [[seg('com', '<!-- pinned: ' + describe(st.pinned) + ' -->')]].concat(lastLines.slice(1));
     elPanel.innerHTML = '<pre class="pg-code"><code>' + linesToHTML(lastLines) + '</code></pre>';
   }
-  $('#pgTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.tab = b.dataset.tab; renderTab(); history.replaceState(null, '', linkURL()); });
+  $('#pgTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.tab = b.dataset.tab; renderTab(); syncURL(); });
   $('#pgUnpin').addEventListener('click', function () { st.pinned = null; clearOv(); renderTab(); });
   $('#pgCopy').addEventListener('click', function () {
     if (st.tab === 'data') { FI.copy(JSON.stringify(st.data, null, 2)); return; }
@@ -1080,7 +1083,8 @@
   $('#pgFrame').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.frame = b.dataset.v; render(); } });
   $('#pgTheme').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { st.theme = b.dataset.v; render(); } });
   $('#pgInspect').addEventListener('click', function () { st.inspect = !st.inspect; if (!st.inspect) clearOv(); setSegs(); });
-  $('#pgLink').addEventListener('click', function () { FI.copy(location.origin + linkURL()); });
+  $('#pgLink').addEventListener('click', function () { FI.copy(location.origin + linkURL(true)); });
+  ['click', 'input', 'change', 'keydown'].forEach(function (ev) { host.addEventListener(ev, function () { st.touched = true; }, true); });
   host.addEventListener('keydown', function (e) {
     if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { st.seed = Math.floor(Math.random() * 99999); render(); }
     if (e.key === 'Escape' && st.pinned) { st.pinned = null; clearOv(); renderTab(); }
@@ -1090,7 +1094,8 @@
   FI.onTheme(function () { if (!st.an) return; matchCache.clear(); st.an = analyse($('.pg-frame', elStages)); renderLint(); renderTab(); $$('.pg-stage__label', elStages).forEach(function (l) { if (/^Page/.test(l.textContent)) l.textContent = l.textContent.replace(/^Page theme · \w+/, 'Page theme · ' + FI.theme()); }); });
 
   var fromURL = readURL();
+  st.touched = fromURL;
   selectSpec(st.spec, fromURL);
-  if (fromURL && !location.hash) location.hash = '#playground';
-  if (fromURL) setTimeout(function () { var s = document.getElementById('playground'); if (s) s.scrollIntoView(); }, 50);
+  // Scroll to the playground only when the link is a playground link without another #section.
+  if (fromURL && (!location.hash || location.hash === '#playground')) setTimeout(function () { var s = document.getElementById('playground'); if (s) s.scrollIntoView(); }, 50);
 })();

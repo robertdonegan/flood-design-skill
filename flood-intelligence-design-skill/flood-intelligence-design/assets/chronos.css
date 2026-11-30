@@ -16,10 +16,11 @@
    Families:
      "Jacobs Chronos"            300 Light · 400 Regular · 700 Bold · 800 Heavy (+ italics)
      "Jacobs Chronos Condensed"  400 Cd Regular · 700 Cd Bold (+ italics)
-     "Jacobs Chronos Display"    400 Display — large headlines only
+     (Jacobs Chronos Display: brand artwork only — not declared, not used in product or site UI)
 
+   Headlines use Jacobs Chronos Bold (700).
    OpenType: text styles default to TABULAR figures (pnum for
-   proportional); Display defaults to proportional (tnum for tabular).
+   proportional).
    ss01 alternate closed 4 · ss02 square bullets · zero slashed zero.
    ============================================================ */
 
@@ -49,5 +50,4 @@
 @font-face { font-family: "Jacobs Chronos Condensed"; font-style: italic; font-weight: 700; font-display: swap;
   src: local("Jacobs Chronos Cd Bold Italic"), local("JacobsChronos-CdBoldItalic"), url("fonts/JacobsChronos_W_CdBdIt.woff2") format("woff2"), url("fonts/JacobsChronos_W_CdBdIt.woff") format("woff"); }
 
-@font-face { font-family: "Jacobs Chronos Display"; font-style: normal; font-weight: 400; font-display: swap;
-  src: local("Jacobs Chronos Display"), local("JacobsChronos-Display"), url("fonts/JacobsChronos_W_Display.woff2") format("woff2"), url("fonts/JacobsChronos_W_Display.woff") format("woff"); }
+/* Jacobs Chronos Display is reserved for brand artwork and is deliberately not declared here. */

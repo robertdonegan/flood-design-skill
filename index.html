@@ -130,16 +130,36 @@
 <!-- ============================ OVERVIEW ============================ -->
 <section id="overview">
   <div class="hero">
-    <div class="eyebrow">Flood Intelligence · Design system · v0.2.0-draft</div>
-    <h1>The water is the hero.</h1>
-    <p class="prose">One shell, one grammar, one set of tokens for the Flood Intelligence suite — <strong>Flood Modeller</strong>, <strong>Flood Platform</strong>, <strong>Flood Alert</strong>, <strong>Flood Forecaster</strong> and <strong>Flood IQ</strong>. The users build models of rivers and catchments, run them, watch the water rise in real time, and make decisions that people's homes depend on. The interface is a workbench and an instrument: the map and the water are the work, and everything else steps back.</p>
+    <div class="eyebrow">Water IQ by Jacobs · Flood Intelligence · Design system · v0.2.0-draft</div>
+    <h1>Manage. Model. Decide.</h1>
+    <p class="prose">The design system for the <strong>Jacobs Flood Intelligence portfolio</strong>. Flood Platform, Flood Modeller and Flood IQ are stronger together, and the products built on them share the same foundation. This system gives them one shell, one set of tokens and one interaction grammar. Connected teams can move between products without relearning them, modelling stays efficient, and every decision is better informed.</p>
+    <p class="prose">The people using these tools manage data and compute, build and run hydraulic and hydrological models, interpret results and forecasts, and act on alerts. The interface is a <strong>professional workbench</strong>: the data, the model and the evidence lead, and the chrome stays quiet, consistent and out of the way.</p>
     <div class="hero__meta">
       <span class="badge badge--neutral">Dark-first · ships light + dark</span>
       <span class="badge badge--neutral">IBM Plex Sans · IBM Plex Mono</span>
       <span class="badge badge--neutral">Flood Icons · 16px grid</span>
-      <span class="badge badge--agent"><span class="agent-mark">◆</span> Flood IQ</span>
+      <span class="badge badge--agent"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ</span>
     </div>
   </div>
+
+  <div class="eco">
+    <div class="eco__card">
+      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="32" height="32" alt=""><div><b>Flood IQ</b><span>Shared intelligence layer</span></div></div>
+      <div class="eco__verbs">Understand · Assure · Optimise · Automate</div>
+      <p>Turns data, models and simulations into insight, recommendations and automation, across engineering, operational and decision intelligence. It is embedded in every product.</p>
+    </div>
+    <div class="eco__card">
+      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="32" height="32" alt=""><div><b>Flood Modeller</b><span>Modelling &amp; simulation</span></div></div>
+      <div class="eco__verbs">Build · Simulate · Analyse · Design</div>
+      <p>One modelling environment with multiple engines (FM1D, FM2D Flex, EPA SWMM, TUFLOW) and multiple hydrological methods.</p>
+    </div>
+    <div class="eco__card">
+      <div class="eco__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="32" height="32" alt=""><div><b>Flood Platform</b><span>Management &amp; execution</span></div></div>
+      <div class="eco__verbs">Manage · Run · Collaborate · Govern</div>
+      <p>The enterprise foundation. It connects and governs flood data, models, simulations, compute and teams in one trusted environment.</p>
+    </div>
+  </div>
+  <p class="prose prose--s">Also built on this system: <strong>Flood Alert</strong> (operational alerting and situational awareness), <strong>Damage Calculator</strong> (impact, consequence and cost–benefit) and <strong>Flood Forecaster</strong> (draft). The same shell carries the outcome-based solutions (Risk, Forecast, Impact, Resilience and Design IQ) and the managed services.</p>
 
   <div class="callout">
     <i class="ico" data-i="information"></i>
@@ -165,7 +185,7 @@
     <tbody>
       <tr><td>1a · Primitive</td><td class="mono">--ui-blue-500: #55C7FF</td><td><span class="pf pf--fail">Never</span></td></tr>
       <tr><td>1b · Non-colour primitive</td><td class="mono">--spacing-s: 8px · --radius-xs: 4px · --fs-xs: 12px</td><td><span class="pf pf--pass">Yes</span></td></tr>
-      <tr><td>1c · Moded ramp</td><td class="mono">--blue-800 → #3B6DE6 light / #55C7FF dark</td><td><span class="pf pf--large">Only if no semantic token fits</span></td></tr>
+      <tr><td>1c · Moded ramp</td><td class="mono">--blue-800 → #3B6DE6 light / #55C7FF dark</td><td><span class="pf pf--fail">No — data viz, code highlighting, docs only</span></td></tr>
       <tr><td>2 · Semantic</td><td class="mono">--action-primary: var(--blue-800)</td><td><span class="pf pf--pass">Yes — first choice</span></td></tr>
     </tbody>
   </table>
@@ -177,14 +197,14 @@
   <div class="eyebrow">01 · Philosophy</div>
   <h2>Principles</h2>
   <div class="principles">
-    <div class="principle"><div class="n">1</div><h4>The water is the hero</h4><p>The map, network, hydrograph and results carry the colour. Chrome is quiet, neutral and dark so the data reads. If chrome competes with the water, the chrome is wrong.</p></div>
-    <div class="principle"><div class="n">2</div><h4>The art of water movement</h4><p>Beauty comes from real hydraulic data drawn well — a depth grid, a flow line, a long section, a forecast fan. Never from decoration. No gradients, glows or illustrations in the chrome.</p></div>
+    <div class="principle"><div class="n">1</div><h4>The data leads</h4><p>The map, network, hydrograph and results carry the colour. Chrome is quiet, neutral and consistent so the data reads. If chrome competes with the data, the chrome is wrong.</p></div>
+    <div class="principle"><div class="n">2</div><h4>Evidence, drawn honestly</h4><p>Clarity comes from real hydraulic data drawn accurately: a depth grid, a long section, a forecast with its uncertainty. Never from decoration. No gradients, glows or illustrations in the chrome.</p></div>
     <div class="principle"><div class="n">3</div><h4>One suite, one grammar</h4><p>A user who knows one Flood app can find their way in another. Same shell zones, map controls, footer, Flood IQ panel, icons and states. Products differ in content, not grammar.</p></div>
     <div class="principle"><div class="n">4</div><h4>State is always explicit</h4><p>At a glance: what is active, selected, being edited, unsaved, running, live, forecast, alerting, reviewed.</p></div>
     <div class="principle"><div class="n">5</div><h4>Unit, time, provenance</h4><p>Every number has a unit, a time and a provenance — observed, modelled, forecast or AI-derived. These four never look the same.</p></div>
     <div class="principle"><div class="n">6</div><h4>Flood IQ proposes, the person disposes</h4><p>Every agent action is visible, attributed, previewable and reversible. The agent never silently changes a model, a forecast or an alert.</p></div>
     <div class="principle"><div class="n">7</div><h4>Expert density, calm hierarchy</h4><p>Long sessions, big networks, live incidents. Density and fast keyboard paths — but the primary answer stays obvious.</p></div>
-    <div class="principle"><div class="n">8</div><h4>Tokens are the only colour</h4><p>No hex in a component. No <code>--ui-*</code> or <code>--brand-*</code> either. Use a semantic token; fall back to a moded ramp only where no semantic token fits.</p></div>
+    <div class="principle"><div class="n">8</div><h4>Tokens are the only colour</h4><p>No hex in a component. No <code>--ui-*</code> or <code>--brand-*</code> either. Use a semantic token. Moded ramps are for data viz, code highlighting and docs only; if no semantic token fits, add one.</p></div>
   </div>
 
   <h3>Three layers of importance</h3>
@@ -198,7 +218,7 @@
     </tbody>
   </table>
   </div>
-  <p class="prose prose--s"><strong>The blur test:</strong> blur the screenshot. The brightest, most saturated area must be the water. If a panel or a button is brighter, demote it.</p>
+  <p class="prose prose--s"><strong>The blur test:</strong> blur the screenshot. The brightest, most saturated area must be the data. If a panel or a button is brighter, demote it.</p>
 </section>
 
 <!-- ============================ WORKFLOW ============================ -->
@@ -265,10 +285,10 @@
   <p class="prose">Splash, sign-in, start pages and marketing only — <strong>never in working UI, never for data</strong>. Proprietary (© Jacobs, Dalton Maag EULA): the font files are not in this public repo. They load from an installed copy or local files; otherwise the specimen below shows the <strong>IBM Plex Sans fallback</strong>, which every brand layout must also survive.</p>
   <div class="family-card chronos-card">
     <div class="row" style="justify-content:space-between">
-      <div class="cap">--font-brand · --font-brand-display · assets/chronos.css</div>
+      <div class="cap">--font-brand · assets/chronos.css · headlines in Bold 700</div>
       <span class="badge badge--neutral" id="chronosStatus">Checking…</span>
     </div>
-    <div class="family-card__big" style="font-family:var(--font-brand-display);font-weight:400;font-synthesis:none">Jacobs Chronos Display</div>
+    <div class="family-card__big" style="font-family:var(--font-brand);font-weight:700">Jacobs Chronos Bold</div>
     <div class="chronos-weights">
       <span style="font-weight:300">Light 300</span><span style="font-weight:300;font-style:italic">Light Italic</span>
       <span style="font-weight:400">Regular 400</span><span style="font-style:italic">Italic</span>
@@ -398,7 +418,7 @@
 <section id="colour-moded">
   <div class="eyebrow">06 · Foundations · Layer 1c</div>
   <h2>Colour · moded ramps</h2>
-  <p class="prose">The Flood Component Library's interface collection has Light and Dark modes. <strong>Chromatic stops mirror in dark: dark stop N = light stop (1300 − N)</strong>, so <code>--blue-800</code> keeps the role "strong fill that carries text" in both themes. Neutrals don't mirror; they follow the light or dark neutral ramp. A component uses these only where no semantic token fits.</p>
+  <p class="prose">The Flood Component Library's interface collection has Light and Dark modes. <strong>Chromatic stops mirror in dark: dark stop N = light stop (1300 − N)</strong>, so <code>--blue-800</code> keeps the role "strong fill that carries text" in both themes. Neutrals don't mirror; they follow the light or dark neutral ramp. <strong>Components never use these</strong>: they are for data visualisation, code highlighting and documentation. If a component needs a colour with no semantic role, add a semantic token.</p>
   <div id="modedRamps"></div>
 </section>
 
@@ -432,9 +452,9 @@
       <p class="prose prose--s">Pair velocity with flow arrows.</p>
     </div>
     <div>
-      <h4>Hazard rating <span class="badge badge--draft">Draft</span> <span class="cap">--results-hazard-*</span></h4>
+      <h4>Hazard rating <span class="badge badge--neutral">FD2320</span> <span class="cap">--results-hazard-*</span></h4>
       <div class="ramp"><div class="ramp__strip" data-list="--results-hazard-low|--results-hazard-moderate|--results-hazard-significant|--results-hazard-extreme" data-labels="Low|Moderate|Significant|Extreme"></div></div>
-      <p class="prose prose--s">Match the banding standard exactly (FD2320-style bands to confirm).</p>
+      <p class="prose prose--s">Defra/EA FD2320 Table 13.1: <span class="mono">HR = d × (v + 0.5) + DF</span>; &lt; 0.75 · 0.75–1.25 · 1.25–2.0 · &gt; 2.0.</p>
       <h4>Difference B − A <span class="cap">--results-diff-1…9 · divBlueRed · m</span></h4>
       <div class="ramp"><div class="ramp__strip diff-strip" data-ramp="--results-diff-" data-n="9" data-labels="−0.5|−0.3|−0.1|−0.05|0|+0.05|+0.1|+0.3|+0.5"></div></div>
       <p class="prose prose--s">Blue = drier, red = wetter. Midpoint is <strong>transparent</strong> — the basemap shows through, never grey.</p>
@@ -448,7 +468,7 @@
       <p class="prose prose--s">Max 6. Beyond 6, repeat hues with a dash pattern.</p>
     </div>
     <div>
-      <h4>Flood severity <span class="badge badge--draft">Draft scheme</span> <span class="cap">--severity-*</span></h4>
+      <h4>Flood severity <span class="badge badge--neutral">UK three-tier</span> <span class="cap">--severity-*</span></h4>
       <div class="ramp"><div class="ramp__strip" data-list="--severity-none|--severity-alert|--severity-warning|--severity-severe" data-labels="None|Alert|Warning|Severe"></div></div>
       <p class="prose prose--s">Reserved. Never decorative, never a software state.</p>
     </div>
@@ -499,8 +519,20 @@
 <section id="radius">
   <div class="eyebrow">10 · Foundations</div>
   <h2>Radius</h2>
-  <p class="prose"><strong>Radius grows with the size of the surface.</strong> 2, then 4–32 in 4px steps. Working chrome stays at 2–8. Large surfaces (sheets, start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing — <strong>never inside the working app</strong> (dashed below).</p>
+  <p class="prose"><strong>Radius grows with the size of the surface.</strong> 2, then 4–32 in 4px steps. Working chrome stays at 2–8; floating containers follow the float scale below. Large surfaces (sheets, start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing — <strong>never inside the working app</strong> (dashed below).</p>
   <div class="radius-grid" id="radiusScale"></div>
+
+  <h3>Floating containers grow their corners with size</h3>
+  <p class="prose">Anything not docked to the shell rounds its <strong>outside corners</strong> by size: small floating things 2px, dialogs and modals 4px, large floating objects 8px. Inside, nothing is rounder than its container: tool buttons in a 2px toolbar are 2px. Docked zones keep square corners; map controls and pills stay round.</p>
+  <div class="specimen">
+    <div class="specimen__bar">Small → large<span class="spacer"></span><span class="mono">--radius-float-s · -m · -l</span></div>
+    <div class="specimen__body specimen__body--canvas float-scale">
+      <figure><span class="tooltip">Measure <kbd>M</kbd></span><figcaption><span class="mono">--radius-float-s · 2px</span><span class="cap">Tooltip, toast</span></figcaption></figure>
+      <figure><div class="fs-box fs-s" style="padding:4px"><button class="tool is-active" style="border-radius:var(--radius-float-s)" aria-label="Select"><i class="ico" data-i="cursor-select"></i></button><button class="tool" style="border-radius:var(--radius-float-s)" aria-label="Pan"><i class="ico" data-i="pan"></i></button><button class="tool" style="border-radius:var(--radius-float-s)" aria-label="Measure"><i class="ico" data-i="measure-tool"></i></button></div><figcaption><span class="mono">--radius-float-s · 2px</span><span class="cap">GIS toolbar, legend, menu</span></figcaption></figure>
+      <figure><div class="fs-box fs-m" style="width:200px;height:110px;padding:12px;align-items:flex-start;flex-direction:column"><b style="color:var(--text-primary)">Dialog</b><span class="cap">One bounded task</span></div><figcaption><span class="mono">--radius-float-m · 4px</span><span class="cap">Dialog, modal, floating form</span></figcaption></figure>
+      <figure><div class="fs-box fs-l" style="width:280px;height:170px;padding:16px;align-items:flex-start;flex-direction:column"><b style="color:var(--text-primary)">Large floating panel</b><span class="cap">Full-screen Flood IQ, side sheet, detached panel</span></div><figcaption><span class="mono">--radius-float-l · 8px</span><span class="cap">Large floating objects</span></figcaption></figure>
+    </div>
+  </div>
 </section>
 
 <!-- ============================ ELEVATION ============================ -->
@@ -515,7 +547,7 @@
       <tr><td class="mono">1</td><td>Space alone</td><td>Default</td></tr>
       <tr><td class="mono">2</td><td>1px <code>--border-primary</code> divider</td><td>Between docked panels and the canvas, between panel sections</td></tr>
       <tr><td class="mono">3</td><td>Surface step</td><td><code>--surface-2</code> active tab, <code>--surface-3</code> input</td></tr>
-      <tr><td class="mono">4</td><td>Floating surface — <code>--surface-1</code>, <code>--radius-s</code>, <code>--shadow-float</code></td><td>Tool rails, context toolbars, map controls, legends, popovers</td></tr>
+      <tr><td class="mono">4</td><td>Floating surface — <code>--surface-1</code>, <code>--radius-float-s/-m/-l</code> by size, <code>--shadow-float</code></td><td>Tool rails, context toolbars, map controls, legends, popovers</td></tr>
       <tr><td class="mono">5</td><td>Scrim + overlay — <code>--shadow-overlay</code></td><td>Modal dialogs, full-screen Flood IQ</td></tr>
     </tbody>
   </table>
@@ -693,7 +725,7 @@
           <div class="sh-tabs" role="tablist" id="rightTabs">
             <button role="tab" aria-selected="true" data-tab="network">Network</button>
             <button role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
-            <button role="tab" aria-selected="false" data-tab="iq"><span class="agent-mark">◆</span>Flood IQ</button>
+            <button role="tab" aria-selected="false" data-tab="iq"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</button>
           </div>
           <div class="tabpanel" data-panel="network">
             <div class="input-wrap" style="margin-bottom:8px"><i class="ico" data-i="search"></i><input placeholder="Search units" aria-label="Search units"></div>
@@ -825,7 +857,7 @@
       <h4>Panel tabs — segmented, 24px</h4>
       <p class="prose prose--s">Active <code>--surface-2</code> + Medium.</p>
       <div class="sh-tabs" role="tablist" style="width:260px" data-seg>
-        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><span class="agent-mark">◆</span>Flood IQ</button>
+        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</button>
       </div>
     </div>
     <div>
@@ -891,11 +923,11 @@
       <span class="badge badge--info"><span class="pip"></span>Running</span>
       <span class="badge badge--warning"><span class="pip"></span>Check</span>
       <span class="badge badge--error"><span class="pip"></span>Failed</span>
-      <span class="badge badge--agent"><span class="agent-mark">◆</span>By Flood IQ</span>
+      <span class="badge badge--agent"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>By Flood IQ</span>
     </div>
   </div>
   <div class="specimen">
-    <div class="specimen__bar">Flood severity — Flood Alert / Forecaster <span class="badge badge--draft">Draft scheme</span><span class="spacer"></span><span class="mono">--severity-*</span></div>
+    <div class="specimen__bar">Flood severity — Flood Alert / Forecaster <span class="badge badge--neutral">UK three-tier · EA / SEPA / NRW</span><span class="spacer"></span><span class="mono">--severity-*</span></div>
     <div class="specimen__body">
       <div class="stack" style="max-width:420px">
         <div class="sev sev--severe"><i class="ico" data-i="warning"></i><span class="sev__lvl">Severe Flood Warning</span><span class="muted">Danger to life</span><span class="sev__n">1</span></div>
@@ -903,7 +935,7 @@
         <div class="sev sev--alert"><i class="ico" data-i="notification"></i><span class="sev__lvl">Flood Alert</span><span class="muted">Flooding possible</span><span class="sev__n">12</span></div>
         <div class="sev sev--none"><i class="ico" data-i="check"></i><span class="sev__lvl">No alerts in force</span><span class="sev__n">—</span></div>
       </div>
-      <p class="cap" style="margin-top:12px">Open question: product "Flood Alert" vs severity level "Flood Alert" naming clash.</p>
+      <p class="cap" style="margin-top:12px">Always the full level name with its icon; the product name "Flood Alert" appears only in chrome.</p>
     </div>
   </div>
 </section>
@@ -1075,7 +1107,7 @@
 <section id="cursors">
   <div class="eyebrow">28 · Map · <span class="mono">Cursor 4471:10116</span></div>
   <h2>Cursors &amp; collaboration</h2>
-  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the ◆ mark — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
+  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
   <div class="specimen">
     <div class="specimen__body specimen__body--canvas row" style="gap:40px" id="cursorRow"></div>
   </div>
@@ -1139,7 +1171,7 @@
       <table class="tbl tbl--doc">
         <thead><tr><th>Rule</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>Identity</td><td>◆ mark + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
+          <tr><td>Identity</td><td><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> agent mark (Flood Icons <code>flood-ai-2</code>, white on <code>--agent-mark-bg</code> = brand blue p2) + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
           <tr><td>Proposed change</td><td>Dashed <code>--agent-border</code> card; before → after in Mono; scope count; Preview / Reject / Accept.</td></tr>
           <tr><td>Preview</td><td>Draws dashed <code>--agent-border</code> geometry on the map.</td></tr>
           <tr><td>Follow</td><td>Canvas pans to the agent cursor; any manual pan turns it off.</td></tr>
@@ -1217,14 +1249,14 @@
   <h2>Products</h2>
   <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
   <h3>Product marks</h3>
-  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour, redraw or use as an in-app icon. Inside the app the Flood IQ <em>agent</em> marker stays the inline <span class="agent-mark">◆</span>.</p>
+  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour, redraw or use as an in-app icon. Inside the app the Flood IQ <em>agent</em> marker is the agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>.</p>
   <div class="specimen">
     <div class="specimen__bar">Symbols at 48 · 32 · 24 · 16<span class="spacer"></span><span class="mono">assets/logos/*.svg</span></div>
     <div class="specimen__body pmarks">
       <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-modeller.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Modeller<span class="cap">flood-modeller.svg</span></figcaption></figure>
       <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-platform.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Platform<span class="cap">flood-platform.svg</span></figcaption></figure>
       <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Alert<span class="cap">flood-alert.svg</span></figcaption></figure>
-      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Forecaster<span class="cap">flood-forecaster.svg</span><span class="badge badge--draft">Interim: Flood Cloud symbol</span></figcaption></figure>
+      <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood Forecaster<span class="cap">flood-forecaster.svg</span><span class="badge badge--neutral">Flood Cloud symbol</span></figcaption></figure>
       <figure class="pmarks__item"><div class="pmarks__sizes"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="48" height="48" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="32" height="32" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="24" height="24" alt="" aria-hidden="true"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" width="16" height="16" alt="" aria-hidden="true"></div><figcaption>Flood IQ<span class="cap">flood-iq.svg</span></figcaption></figure>
     </div>
   </div>
@@ -1242,7 +1274,7 @@
     <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-alert.svg" width="24" height="24" alt="Flood Alert symbol"><h4>Flood Alert</h4><span class="badge badge--draft">Draft</span></div>
       <p>Know where flooding is expected now, and issue or act on alerts.</p>
       <dl><dt>Users</dt><dd>Incident and duty officers, responders</dd><dt>Form</dt><dd>Web, wall display or tablet; map-first; legible at 1024; light-theme checked for bright control rooms</dd></dl></div>
-    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="Flood Forecaster symbol (interim: Flood Cloud)"><h4>Flood Forecaster</h4><span class="badge badge--draft">Draft</span></div>
+    <div class="product"><div class="product__h"><img class="pmark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-forecaster.svg" width="24" height="24" alt="Flood Forecaster symbol (Flood Cloud)"><h4>Flood Forecaster</h4><span class="badge badge--draft">Draft</span></div>
       <p>Run and review forecasts, compare to observed, decide whether thresholds will be crossed.</p>
       <dl><dt>Users</dt><dd>Forecasters, hydrologists</dd><dt>Form</dt><dd>Web or desktop; gauge network canvas; hydrograph with NOW line; issue-time selector in top nav</dd></dl></div>
   </div>
@@ -1305,24 +1337,55 @@
   <p class="prose">Each item is marked Draft in the skill. Answer, then remove the Draft marker.</p>
   <ol class="oq">
     <li><span><strong>Extended dark greys.</strong> Keep placeholders <span class="mono">n200 #222222 · n300 #1C1C1C · n400 #161616</span> until official stops exist.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Moded ramps in code.</strong> Expose <code>--blue-800</code> etc. to components as a fallback layer, or semantic-only (like AquaDNA)?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Moded ramps in code.</strong> Semantic-only in components (like AquaDNA). Moded ramps for data viz, code highlighting and docs; the playground lint fails a component that uses one.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>IBM Plex Mono for data.</strong> Adopted across v9 and every Flood app.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Radius scale.</strong> 2, then 4–32 in 4px steps. Confirm names match Figma <code>radius/*</code>.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Default theme.</strong> Every product ships light and dark; System by default; designed dark-first.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Flood IQ colour.</strong> Purple is a placeholder. Brand colour / mark? Is purple free (AquaDNA uses it for "modelled")?</span><span class="badge badge--review">Open</span></li>
-    <li><span><strong>Severity scheme.</strong> EA, SEPA, client-configurable or international? Naming clash: product "Flood Alert" vs level "Flood Alert".</span><span class="badge badge--review">Open</span></li>
-    <li><span><strong>Hazard rating bands.</strong> FD2320-style Low / Moderate / Significant / Extreme? Fixed colours?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Flood IQ colour.</strong> Keep the purple placeholder for now; revisit with AquaDNA before 1.0.</span><span class="badge badge--approved">Decided for now</span></li>
+    <li><span><strong>Severity scheme.</strong> UK three-tier, shared by EA, SEPA and NRW: Flood Alert · Flood Warning · Severe Flood Warning, plus a neutral "no longer in force" state. Other regions map onto the same three tokens. Always the full level name; the product name appears only in chrome. <a href="#q-standards">See standard ↓</a></span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Hazard rating bands.</strong> Defra/EA FD2320 Table 13.1: <span class="mono">HR = d × (v + 0.5) + DF</span>; Low &lt; 0.75 · Moderate 0.75–1.25 · Significant 1.25–2.0 · Extreme &gt; 2.0. FD2321 land-use debris factors as a project option. <a href="#q-standards">See standard ↓</a></span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Collaborator cursors.</strong> <code>--collab-1…5</code> added; purple excluded. v9 purple cursor to settle with Q6.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Product briefs.</strong> Flood Platform, Flood Alert, Flood Forecaster — users, job, desktop vs web.</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Product briefs.</strong> Flood Platform, Flood Alert, Flood Forecaster — users, job, desktop vs web. To be supplied.</span><span class="badge badge--draft">Deferred</span></li>
     <li><span><strong>Flood IQ standalone.</strong> Both embedded and standalone. Still open: whether standalone goes ahead, and scope.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Production stacks</strong> per product.</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Production stacks</strong> per product. To be supplied.</span><span class="badge badge--draft">Deferred</span></li>
     <li><span><strong>Icon stroke and sizes.</strong> 16×16 default; mono 1.5px. Icon repo README still says 24×24.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Flood IQ mark.</strong> Is there one already?</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>Flood IQ mark.</strong> In-app agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> = Flood Icons <code>flood-ai-2</code>, white on brand blue p2 (<code>--agent-mark-bg</code>). The product symbol is for identity only. Forecaster uses the Flood Cloud symbol.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Repo and licence.</strong> Robert Donegan, MIT.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Light tertiary text.</strong> Now <span class="mono">#666666</span>; <span class="mono">#999999</span> for icons and dividers only.</span><span class="badge badge--approved">Done</span></li>
     <li><span><strong>Light primary button.</strong> Now <code>--blue-900</code> <span class="mono">#2D52D2</span> (6.5:1).</span><span class="badge badge--approved">Done</span></li>
-    <li><span><strong>White on <code>--surface-brand</code></strong> is 3.39:1 dark / 3.90:1 light — icons only, not text. Confirm.</span><span class="badge badge--review">Open</span></li>
+    <li><span><strong>White on <code>--surface-brand</code></strong> is 3.39:1 dark / 3.90:1 light — below AA for text. <strong>Designer decision: option B</strong> — 12px white text allowed for short active-state labels as an accepted exception; WCAG AA products use option D. <a href="#q18">Options ↓</a></span><span class="badge badge--approved">Decided</span></li>
   </ol>
+
+  <h3 id="q18">Q18 — text on <code>--surface-brand</code>: decided B (accepted exception)</h3>
+  <p class="prose prose--s">Each option is drawn in both themes. Scores are computed live from the tokens: APCA Lc (lead) and the WCAG 2 ratio (subset). The targets are 12px text Lc 75 / 4.5:1, 16px+ SemiBold Lc 60 / 3:1, and icons Lc 60 / 3:1.</p>
+  <div class="q18" id="q18Grid"></div>
+
+  <h3 id="q-standards">Q7 / Q8 — adopted standards</h3>
+  <div class="grid-2">
+    <div>
+      <h4>Flood warning severity (UK three-tier)</h4>
+      <div class="stack" style="gap:4px">
+        <div class="sev sev--severe"><i class="ico" data-i="warning"></i><span class="sev__lvl">Severe Flood Warning</span><span class="muted">Severe flooding — danger to life</span></div>
+        <div class="sev sev--warning"><i class="ico" data-i="warning"></i><span class="sev__lvl">Flood Warning</span><span class="muted">Flooding expected — act now</span></div>
+        <div class="sev sev--alert"><i class="ico" data-i="notification"></i><span class="sev__lvl">Flood Alert</span><span class="muted">Flooding possible — be prepared</span></div>
+        <div class="sev sev--none"><i class="ico" data-i="check"></i><span class="sev__lvl">No longer in force</span><span class="muted">Neutral, never green</span></div>
+      </div>
+      <p class="prose prose--s" style="margin-top:12px">Same level names across the Environment Agency, SEPA and Natural Resources Wales. Other regions or clients map their levels onto these three tokens; never add a fourth severity hue. Show the issuing body and issue time.</p>
+    </div>
+    <div>
+      <h4>Hazard to people (FD2320 Table 13.1)</h4>
+      <table class="tbl tbl--doc">
+        <thead><tr><th></th><th>Class</th><th class="num">HR</th><th>Hazard to people</th></tr></thead>
+        <tbody>
+          <tr><td><span class="legend__chip" style="display:inline-block;background:var(--results-hazard-low)"></span></td><td>Low</td><td class="num">&lt; 0.75</td><td>Caution</td></tr>
+          <tr><td><span class="legend__chip" style="display:inline-block;background:var(--results-hazard-moderate)"></span></td><td>Moderate</td><td class="num">0.75–1.25</td><td>Danger for some — children, elderly, infirm</td></tr>
+          <tr><td><span class="legend__chip" style="display:inline-block;background:var(--results-hazard-significant)"></span></td><td>Significant</td><td class="num">1.25–2.0</td><td>Danger for most — general public</td></tr>
+          <tr><td><span class="legend__chip" style="display:inline-block;background:var(--results-hazard-extreme)"></span></td><td>Extreme</td><td class="num">&gt; 2.0</td><td>Danger for all — includes emergency services</td></tr>
+        </tbody>
+      </table>
+      <p class="prose prose--s" style="margin-top:12px"><span class="mono">HR = d × (v + 0.5) + DF</span>. Default DF: 0.5 for d ≤ 0.25 m, 1.0 above (FD2320). Project option: FD2321 land-use debris factors, where "danger for all" starts at 2.5. The legend always names the method.</p>
+    </div>
+  </div>
 </section>
 
 <footer class="doc-footer">

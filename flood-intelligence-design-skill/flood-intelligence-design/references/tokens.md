@@ -19,7 +19,7 @@ The `--ui-*` and `--brand-*` primitives are **identical** to AquaDNA's. Never ed
 | --- | --- | --- |
 | 1a. Primitive | `--ui-blue-500: #55C7FF` | **Never** |
 | 1b. Non-colour primitive | `--spacing-s: 8px`, `--radius-xs: 4px`, `--fs-xs: 12px` | Yes |
-| 1c. Moded ramp | `--blue-800` → `#3B6DE6` light / `#55C7FF` dark | Only if no semantic token fits |
+| 1c. Moded ramp | `--blue-800` → `#3B6DE6` light / `#55C7FF` dark | **No** — data visualisation, code highlighting and docs only. Missing a role? Add a semantic token |
 | 2. Semantic | `--action-primary: var(--blue-800)` | **Yes — first choice** |
 
 `--ui-red-700` in a badge tells the next person nothing. `--state-error` tells them it is an error; `--severity-severe` tells them it is danger to life. Those are different decisions, so they are different tokens.
@@ -37,8 +37,7 @@ Self-host for desktop builds (the v8 prototype ships woff2 with `local()` first)
 | --- | --- |
 | `--font-system` | IBM Plex Sans |
 | `--font-data` | IBM Plex Mono |
-| `--font-brand` | Jacobs Chronos → IBM Plex Sans — splash, sign-in, start page, marketing only |
-| `--font-brand-display` | Jacobs Chronos Display → Jacobs Chronos → IBM Plex Sans — hero headlines ≥ 32px only |
+| `--font-brand` | Jacobs Chronos → IBM Plex Sans — splash, sign-in, start page, marketing only. Headlines in Bold 700 |
 
 ### Jacobs Chronos (brand typeface)
 
@@ -48,11 +47,11 @@ Dalton Maag for Jacobs, v1.500. Link `assets/chronos.css` after `tokens.css`; it
 | --- | --- | --- |
 | `Jacobs Chronos` | 300 Light · 400 Regular · 700 Bold · 800 Heavy, each with italic | Start-page and sign-in headings, marketing copy |
 | `Jacobs Chronos Condensed` | 400 · 700, each with italic | Tight marketing headlines, posters |
-| `Jacobs Chronos Display` | 400 | Hero headlines ≥ 32px only |
+| `Jacobs Chronos Display` | 400 | **Brand artwork only.** Not declared in `chronos.css`; never used in product UI, start pages or this site. Large headlines use Jacobs Chronos Bold |
 
 - **Licence: proprietary** (© Jacobs, all rights reserved; Dalton Maag EULA). Never commit the font files to a public repository or serve them from a public CDN. The repo git-ignores `assets/fonts/`; get the files from Jacobs brand resources and keep them local or on an internal host. Without them, `--font-brand` falls back to IBM Plex Sans, so layouts must work in both.
 - Brand surfaces follow the Jacobs brand guidelines, so Bold and Heavy are allowed there. The working-UI weight rule (400/500/600, never Bold) does not change.
-- Numerals: text styles default to **tabular** figures (`font-variant-numeric: proportional-nums` for running text); Display defaults to proportional. OpenType `ss01` alternate closed 4, `ss02` square bullets, `zero` slashed zero.
+- Numerals: text styles default to **tabular** figures (`font-variant-numeric: proportional-nums` for running text). OpenType `ss01` alternate closed 4, `ss02` square bullets, `zero` slashed zero.
 - Never use Chronos for data. Values, IDs and units stay in IBM Plex Mono even on a start page.
 
 ## 3. Type scale
@@ -117,7 +116,7 @@ Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = mos
 | | `--surface-2` active tab, hover row | `#333333` | `#FAFAFA` |
 | | `--surface-3` input, search | `#434343` | `#F3F3F3` |
 | | `--surface-4` pressed | `#4B4B4B` | `#E5E5E5` |
-| | `--surface-brand` active tool / rail mode | `#468AF3` | `#0A7DFF` |
+| | `--surface-brand` active tool / rail mode / active label (white text: accepted exception, §4.5) | `#468AF3` | `#0A7DFF` |
 | | `--surface-selected` selected row, active simulation | `#2D52D2` | `#DEF8FF` |
 | Text | `--text-primary / -secondary / -tertiary / -disabled / -invert` | `#FAFAFA / #B6B6B6 / #A5A5A5 / #747474 / #333333` | `#333333 / #666666 / #666666* / #B1B1B1 / #FAFAFA` |
 | Border | `--border-primary / -secondary / -focus / -selected` | `#434343 / #545454 / #FFFFFF / #468AF3` | `#E5E5E5 / #C8C8C8 / #0A7DFF / #0A7DFF` |
@@ -125,8 +124,8 @@ Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = mos
 | State | `--state-success / -warning / -error / -info` + `-bg` | software states | |
 | Editing | `--edit-active / -fill / -pending / -unsaved` | orange family | |
 | Governance | `--status-review / -approved / -draft` | | |
-| Severity | `--severity-none / -alert / -warning / -severe` + `-bg` | **flood risk only** (draft) | |
-| Agent | `--agent-accent / -accent-bg / -border / -cursor` | purple (draft) | |
+| Severity | `--severity-none / -alert / -warning / -severe` + `-bg` | **flood risk only** — UK three-tier (§7.1) | |
+| Agent | `--agent-accent / -accent-bg / -border / -cursor` (purple, placeholder); `--agent-mark-bg / -mark-fg` (brand blue p2 / white, both themes) | | |
 | Collaboration | `--collab-1…5`, `--collab-label-text` | other users in collab mode | |
 | Map | `--map-link / -node-fill / -node-stroke / -label / -label-halo / -vertex / -hover`, `--reach-1…6` | | |
 | Series | `--series-observed / -modelled / -forecast / -forecast-band / -now` | | |
@@ -139,17 +138,26 @@ The light primary button uses `--blue-900`, one stop darker than dark mode's `--
 
 Theme switch: every product ships light and dark. The user chooses **System · Light · Dark** (default **System**). Set `<html data-theme="system">`, `"light"` or `"dark"`. `system` follows `prefers-color-scheme`; dark is the fallback when nothing is set. A component written with semantic names needs no theme code.
 
+### 4.5 Accepted contrast exception — text on `--surface-brand` (Q18)
+
+**Designer decision:** 12px Medium white text (`--text-on-brand`) is allowed on `--surface-brand` for the **active state of a small control** (active tool or mode label, active segmented option, selected chip). Measured: dark 3.39:1 / APCA Lc 66, light 3.90:1 / Lc 71 — **below WCAG 2.x AA (4.5:1) and the APCA Lc 75 target.**
+
+- Scope: short active-state labels only (one to three words). Never body text, values, data, links or form text.
+- Keep the second signal: the active item must also differ by weight (Medium) or an icon, so the state reads even if the text is hard to read.
+- The contrast audit keeps reporting this pair as a fail; that is intentional, so the exception stays visible.
+- Conformance note: a product that must claim WCAG 2.x AA cannot use this exception; use `--surface-selected` + `--text-on-selected` there (6.46:1 dark, 11.4:1 light).
+
 ## 5. Space, radius, size
 
 ```css
 --spacing-xxs: 2px;  --spacing-xs: 4px;  --spacing-s: 8px;   --spacing-m: 12px;
 --spacing-l: 16px;   --spacing-xl: 24px; --spacing-xxl: 32px;
 
---radius-xxs: 2px;   /* rows, checkboxes, selection outlines, map units */
---radius-xs:  4px;   /* buttons, inputs, tabs, tool buttons */
---radius-s:   8px;   /* floating toolbars, popovers, menus, dialogs */
+--radius-xxs: 2px;   /* rows, checkboxes, selection outlines, map units; small floating */
+--radius-xs:  4px;   /* buttons, inputs, tabs; dialogs and modals */
+--radius-s:   8px;   /* large floating objects */
 --radius-m:   12px;  /* Flood IQ message bubbles */
---radius-l:   16px;  /* side sheets, full-screen Flood IQ, start-page cards */
+--radius-l:   16px;  /* start-page cards */
 --radius-xl:  20px;  /* large media and preview tiles */
 --radius-xxl: 24px;  /* splash / sign-in panels */
 --radius-xxxl: 28px; /* reserved */
@@ -157,7 +165,21 @@ Theme switch: every product ships light and dark. The user chooses **System · L
 --radius-round: 999px; /* pills, map controls, switches, avatars, circular buttons */
 ```
 
-The scale runs 2, then 4 to 32 in 4px steps. **Radius grows with the size of the surface.** Working chrome (rows, controls, toolbars, popovers, dialogs) stays at 2–8. Larger surfaces (sheets, start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing surfaces, never inside the working app.
+The scale runs 2, then 4 to 32 in 4px steps. **Radius grows with the size of the surface.** Working chrome (rows, controls, toolbars, popovers, dialogs) stays at 2–8. Larger surfaces (start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing surfaces, never inside the working app.
+
+### Floating containers
+
+Anything that is not docked to the shell (it floats over the canvas or the page) rounds its **outside corners** by size, using a component token:
+
+| Token | Value | Size | Examples |
+| --- | --- | --- | --- |
+| `--radius-float-s` | 2px | Small | Tooltip, toast, GIS tool rail, context toolbar, legend, scale bar, menu, picker, popover |
+| `--radius-float-m` | 4px | Medium | Dialog, modal, floating form, confirm box |
+| `--radius-float-l` | 8px | Large | Full-screen Flood IQ, side sheet, detached panel, large map overlay |
+
+- **Concentric rule:** an element inside a floating container never has a larger radius than the container. Tool buttons in a 2px toolbar are 2px; a button in a 4px dialog keeps 4px. If padding is wide (≥ 12px), the inner radius may stay at its own default.
+- Map controls and pills stay `--radius-round`; they are shapes, not containers.
+- Docked zones (panels, rails, top nav, footer) have square outer corners.
 
 Shell sizes: top nav 48, rail 48, panels 240 (180–520), footer 32, row 28, dense row/input 24, button 24 (small) / 32 (regular) / 40 (large).
 
@@ -187,10 +209,47 @@ Select a ramp by data type, never by preference. All chain to Experience Library
 | --- | --- | --- |
 | Depth | `--results-depth-1…5` (seqBlue5) | 9-step `--dataviz-seqBlue9-*` only if a value must be read from colour |
 | Velocity | `--results-velocity-1…5` (seqPurple5) | Pair with flow arrows |
-| Hazard rating | `--results-hazard-low / -moderate / -significant / -extreme` | DRAFT — match the banding standard exactly |
+| Hazard rating | `--results-hazard-low / -moderate / -significant / -extreme` | FD2320 Table 13.1 bands (§7.2) |
 | Difference (B − A) | `--results-diff-1…9` (divBlueRed) | Blue = drier, red = wetter, midpoint transparent |
 | Reaches, gauges, catchments | `--reach-1…6` | Max 6; beyond 6, repeat hues with a dash pattern |
 | Flood severity | `--severity-*` | Reserved; never decorative |
 | Pass / fail bands | `--dataviz-rag3/5/7/9-*` | Ramp size = number of bands |
 
 Rules: never mix families in one chart; midpoint of a diverging ramp stays on the baseline; colour is never the only signal; check adjacent categorical pairs for contrast on both themes.
+
+### 7.1 Flood warning severity (Flood Alert, Forecaster, Platform)
+
+UK three-tier scheme — the same names are used by the Environment Agency (England), SEPA (Scotland) and Natural Resources Wales.
+
+| Token | Level | Meaning | Icon |
+| --- | --- | --- | --- |
+| `--severity-alert` | **Flood Alert** | Flooding is possible — be prepared | bell |
+| `--severity-warning` | **Flood Warning** | Flooding is expected — immediate action required | warning |
+| `--severity-severe` | **Severe Flood Warning** | Severe flooding — danger to life | warning, filled |
+| `--severity-none` | No longer in force / none | Neutral, never green | check |
+
+- Always the full official name with its icon; never "Alert" or "Warning" alone (the product is also called Flood Alert).
+- Other regions or clients map their own levels onto these three tokens in configuration; never add a fourth severity hue.
+- Lead times differ by agency (e.g. SEPA aims for 3–6 h ahead for Flood Alerts). Show the issuing body and issue time, never a generic one.
+
+### 7.2 Hazard to people (results)
+
+Defra/Environment Agency **FD2320 Table 13.1** (the version the EA/HR Wallingford 2008 supplementary note recommends for development planning and control). Formula from FD2321 and FD2320:
+
+```
+HR = d × (v + 0.5) + DF     d = depth (m), v = velocity (m/s), DF = debris factor
+```
+
+| Token | Class | HR | Hazard to people |
+| --- | --- | --- | --- |
+| `--results-hazard-low` | Low | < 0.75 | Caution — shallow flowing or deep standing water |
+| `--results-hazard-moderate` | Moderate | 0.75 – 1.25 | Danger for some — includes children, the elderly and the infirm |
+| `--results-hazard-significant` | Significant | 1.25 – 2.0 | Danger for most — includes the general public |
+| `--results-hazard-extreme` | Extreme | > 2.0 | Danger for all — includes the emergency services |
+
+- **Debris factor (default, FD2320):** 0.5 for d ≤ 0.25 m, 1.0 for d > 0.25 m.
+- **Debris factor (project option, FD2321 Table 3.1):** by depth and land use — 0–0.25 m: 0 / 0 / 0; 0.25–0.75 m: 0 / 0.5 / 1; d > 0.75 m or v > 2 m/s: 0.5 / 1 / 1 (pasture-arable / woodland / urban). FD2321 sets "danger for all" at > 2.5; if a project uses FD2321, say so in the legend.
+- The legend always names the method (`FD2320 · DF default`) and shows HR bands in Mono.
+- Hazard is results data: never use these tokens for warnings (`--severity-*`) or UI state.
+- Shared with AquaDNA by lineage: the tokens chain to Experience Library primitives, so AquaDNA can use the same four tokens if it ever shows flood hazard.
+

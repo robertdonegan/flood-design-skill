@@ -1,6 +1,6 @@
 /* ============================================================
    Playground — chrome (.pg-*) and component helpers (.pgc-*, badge--sev-*)
-   Semantic tokens only. Syntax colours use moded ramps (Layer 1c)
+   Semantic tokens only. Syntax colours use moded ramps (Layer 1c) — allowed for code highlighting, never in components
    because no semantic role exists for code highlighting.
    ============================================================ */
 

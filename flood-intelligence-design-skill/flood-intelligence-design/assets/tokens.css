@@ -511,8 +511,7 @@
   /* type */
   --font-system: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-data:   "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
-  --font-brand:  "Jacobs Chronos", "IBM Plex Sans", sans-serif;            /* splash, sign-in, start page, marketing only — faces in assets/chronos.css */
-  --font-brand-display: "Jacobs Chronos Display", "Jacobs Chronos", "IBM Plex Sans", sans-serif;  /* hero headlines ≥ 32px only */
+  --font-brand:  "Jacobs Chronos", "IBM Plex Sans", sans-serif;            /* splash, sign-in, start page, marketing only — faces in assets/chronos.css. Headlines: Bold 700 */
 
   --fs-xxs: 10px;   /* badges, axis ticks, chainage labels on the map */
   --fs-xs:  12px;   /* DEFAULT UI size: rows, tabs, buttons, fields */
@@ -538,16 +537,22 @@
   --spacing-xxl:  32px;
 
   /* radius — Figma radius/radius-* */
-  --radius-xxs:   2px;    /* rows, checkboxes, selection outlines, map nodes */
-  --radius-xs:    4px;    /* buttons, inputs, tabs, tool buttons */
-  --radius-s:     8px;    /* floating toolbars, popovers, menus, dialogs */
+  --radius-xxs:   2px;    /* rows, checkboxes, selection outlines, map nodes; small floating */
+  --radius-xs:    4px;    /* buttons, inputs, tabs; dialogs and modals */
+  --radius-s:     8px;    /* large floating objects */
   --radius-m:     12px;   /* Flood IQ message bubbles */
-  --radius-l:     16px;   /* side sheets, full-screen Flood IQ, start-page cards */
+  --radius-l:     16px;   /* start-page cards */
   --radius-xl:    20px;   /* large media and preview tiles */
   --radius-xxl:   24px;   /* splash / sign-in panels */
   --radius-xxxl:  28px;   /* reserved */
   --radius-4xl:   32px;   /* hero / marketing surfaces only */
   --radius-round: 999px;  /* status pills, map controls, toggles, avatars */
+
+  /* floating containers (anything not docked to the shell): the outer corner grows
+     with the size of the object. Inner elements never exceed their container's radius. */
+  --radius-float-s: var(--radius-xxs);  /* 2px — tooltips, toasts, GIS tool rail + context toolbar, legend, scale bar, menus, pickers, popovers */
+  --radius-float-m: var(--radius-xs);   /* 4px — dialogs, modals, floating forms, confirm boxes */
+  --radius-float-l: var(--radius-s);    /* 8px — large floating objects: full-screen Flood IQ, side sheets, detached panels, large map overlays */
 
   /* fixed shell sizes (v9) */
   --shell-topnav-h:   48px;
@@ -579,8 +584,9 @@
    Neutral stops follow the light or dark neutral ramp directly.
 
    These names match Figma (blue/blue-800, neutral/neutral-600).
-   A component prefers a Layer 2 semantic token. It may use a moded
-   ramp where no semantic token fits. It never uses --ui-* or --brand-*.
+   Components use Layer 2 semantic tokens ONLY. Moded ramps are for
+   data visualisation, code highlighting and documentation. If no
+   semantic token fits, add one. Components never use --ui-* or --brand-*.
    ============================================================ */
 
 :root,
@@ -800,7 +806,7 @@
   --surface-hover:      var(--ui-light-neutral-alpha-200);
   --surface-pressed:    var(--ui-light-neutral-alpha-300);
   --surface-scrim:      var(--ui-dark-neutral-alpha-700);
-  --surface-brand:      var(--ui-blue-700);           /* #468AF3 active tool / rail mode — ICON ONLY (3.4:1) */
+  --surface-brand:      var(--ui-blue-700);           /* #468AF3 active tool / rail mode / active label. White text 3.39:1 — below AA, accepted designer exception (Q18) */
   --surface-selected:   var(--ui-blue-900);           /* #2D52D2 selected row / active simulation */
   --surface-canvas:     var(--ui-dark-neutral-n200);  /* map with basemap off */
 
@@ -857,7 +863,7 @@
   --status-approved:    var(--ui-green-700);
   --status-draft:       var(--ui-dark-neutral-1000);
 
-  /* flood severity — RESERVED for flood risk to people (DRAFT: confirm scheme) */
+  /* flood severity — RESERVED for flood risk to people. UK three-tier (EA / SEPA / NRW): Flood Alert · Flood Warning · Severe Flood Warning */
   --severity-none:        var(--ui-dark-neutral-900);   /* no alerts in force */
   --severity-alert:       var(--ui-yellow-600);         /* Flood Alert: flooding possible */
   --severity-warning:     var(--ui-orange-600);         /* Flood Warning: flooding expected */
@@ -878,6 +884,9 @@
   --agent-accent-bg:    var(--ui-purple-1200);
   --agent-border:       var(--ui-purple-700);
   --agent-cursor:       var(--ui-purple-500);
+  /* Flood IQ agent marker: Flood Icons `flood-ai-2`, white on brand blue p2 (same in both themes) */
+  --agent-mark-bg:      var(--brand-blue-p2);
+  --agent-mark-fg:      var(--brand-core-white);
 
   /* map — network */
   --map-link:           var(--ui-dark-neutral-1100);
@@ -932,11 +941,14 @@
   --results-velocity-4: var(--dataviz-seqPurple5-4);
   --results-velocity-5: var(--dataviz-seqPurple5-5);
 
-  /* hazard rating (DRAFT — confirm banding standard, see OPEN-QUESTIONS) */
+  /* hazard to people — Defra/EA FD2320 Table 13.1: HR = d x (v + 0.5) + DF
+     low < 0.75 Caution · moderate 0.75–1.25 Danger for some ·
+     significant 1.25–2.0 Danger for most · extreme > 2.0 Danger for all.
+     Extreme is deep red (not purple) so purple stays reserved for Flood IQ. */
   --results-hazard-low:         var(--ui-yellow-400);
   --results-hazard-moderate:    var(--ui-orange-600);
   --results-hazard-significant: var(--ui-red-700);
-  --results-hazard-extreme:     var(--ui-purple-1000);
+  --results-hazard-extreme:     var(--ui-red-1000);
 
   /* difference map: scenario B minus A. Blue = drier, red = wetter. */
   --results-diff-1: var(--dataviz-divBlueRed-1);

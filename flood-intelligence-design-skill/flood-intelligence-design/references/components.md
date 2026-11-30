@@ -26,7 +26,7 @@ Contents: 1. Library index · 2. Controls · 3. Panels and data display · 4. Ma
 | Separator | `2077:8179` | 1px `--border-primary` |
 | Switch | `4418:119907` | Used for "Active" simulation |
 | Tabs | `429:62605` | Segmented (panel) and document (top nav) |
-| Tooltip | `4418:123757` | `--surface-1-invert` bg, `--text-invert`, 10–12px, shortcut in Mono |
+| Tooltip | `4418:123757` | `--surface-1-invert` bg, `--text-invert`, `--radius-float-s` (2px), 10–12px, shortcut in Mono |
 
 Legacy names (`fm-v8.0-primary-button`, `fm-v8.0-panel-search`, `fm-v8.0-project-section`) map to the `Flood*` components; keep the old name in code comments when re-theming v8 parts.
 
@@ -68,11 +68,11 @@ Switch 24×12 for on/off state that takes effect immediately (Active simulation,
 
 ### 2.5 Menus and pickers
 
-`--surface-1`, `--radius-s`, `--shadow-float`, 4px padding, 28px rows, 16px icon + label + optional shortcut (Mono, `--text-tertiary`). A picker adds a search field at the top and a type caption under each name (e.g. **River Section** / *River*). Escape closes and returns focus.
+`--surface-1`, `--radius-float-s` (2px), `--shadow-float`, 4px padding, 28px rows, 16px icon + label + optional shortcut (Mono, `--text-tertiary`). A picker adds a search field at the top and a type caption under each name (e.g. **River Section** / *River*). Escape closes and returns focus.
 
 ### 2.6 Dialogs
 
-One bounded task. `--surface-1`, `--radius-s`, `--shadow-overlay`, scrim `--surface-scrim`. 24px padding, 16px title SemiBold, 16px between blocks. Footer right-aligned. Destructive confirm (v8 `ConfirmModal`): title states the action, body states the consequence, danger button labelled with the verb ("Revert to start"), not "OK". Never a modal inside a modal.
+One bounded task. `--surface-1`, `--radius-float-m` (4px), `--shadow-overlay`, scrim `--surface-scrim`. 24px padding, 16px title SemiBold, 16px between blocks. Footer right-aligned. Destructive confirm (v8 `ConfirmModal`): title states the action, body states the consequence, danger button labelled with the verb ("Revert to start"), not "OK". Never a modal inside a modal.
 
 ---
 
@@ -140,7 +140,7 @@ Figma `Cursor` (`4471:10116`). Three kinds, never confused:
 | --- | --- | --- |
 | **Local** | Always | Tool cursor from the GUI icon set. Never coloured. |
 | **Collaborator** | Collab mode only — other users in the same model or view | Filled arrow in that user's `--collab-n` hue, with a name tag (initials or first name, `--fs-xxs` Medium, `--collab-label-text` on the hue, `--radius-round`). One hue per user for the whole session. More than 5 users: repeat hues, tags keep them apart. |
-| **Flood IQ agent** | When the agent is working on the canvas | `--agent-cursor` arrow **plus the ◆ agent mark** on its tag. Never shares a hue with a collaborator. |
+| **Flood IQ agent** | When the agent is working on the canvas | `--agent-cursor` arrow **plus the agent mark** (`flood-ai-2` on `--agent-mark-bg`) on its tag. Never shares a hue with a collaborator. |
 
 Collab mode also shows:
 
@@ -181,7 +181,7 @@ Progress Indicator in the simulation row and a run panel: state (Queued · Runni
 
 ## 6. Flood IQ panel
 
-Lives in the right panel, last tab, in every product. Expands to full screen (`--shadow-overlay`). The standalone chatbot (`products.md`) reuses every part below in the canvas column; only the shell around it changes.
+Lives in the right panel, last tab, in every product. Expands to full screen (`--shadow-overlay`, `--radius-float-l` 8px). The standalone chatbot (`products.md`) reuses every part below in the canvas column; only the shell around it changes.
 
 ```
 ┌ Flood IQ ──────────────── [convos ▾] [⋯] [⤢] ┐
@@ -189,7 +189,7 @@ Lives in the right panel, last tab, in every product. Expands to full screen (`-
 │ Credits 1,240 left                              │
 ├─────────────────────────────────────────────────┤
 │ You ▸ message (right, --surface-2, radius-m)    │
-│ ◆ Flood IQ ▸ message (left, --agent-accent-bg)  │
+│ [ai] Flood IQ ▸ message (left, --agent-accent-bg)│
 │   ▸ Reasoning (collapsed)                        │
 │   ┌ Proposed change ───────────── 3 units ┐     │
 │   │ M016  Mannings n  0.035 → 0.040       │     │
@@ -201,7 +201,7 @@ Lives in the right panel, last tab, in every product. Expands to full screen (`-
 └─────────────────────────────────────────────────┘
 ```
 
-- Agent identity: ◆ mark + `--agent-accent`. Messages wrap at `--lh-body`.
+- Agent identity: the agent mark (Flood Icons `flood-ai-2`, `--agent-mark-fg` on a `--agent-mark-bg` square) + `--agent-accent`. Messages wrap at `--lh-body`.
 - **Proposed change card:** 1px `--agent-border` dashed, before → after in Mono, scope count, Preview / Reject / Accept. Preview draws dashed `--agent-border` geometry on the map.
 - **Follow:** when on, the canvas pans to the agent cursor; any manual pan turns it off.
 - **Cost:** an action above a threshold shows its credit estimate before it runs, with Cancel.
@@ -229,7 +229,7 @@ Before you deliver:
 - [ ] Placed in the suite shell; no new zones.
 - [ ] No hex/rgb/named colours, no `--ui-*`/`--brand-*` in components.
 - [ ] Plex Sans for language, Plex Mono for data; 12px default; weights 400/500/600 only.
-- [ ] Radius: 2 rows/units, 4 controls, 8 floating and dialogs, 12–20 large surfaces only, round for pills and map controls.
+- [ ] Radius: 2 rows/units, 4 controls; floating by size — 2 small (tooltips, toolbars, menus), 4 dialogs/modals, 8 large floating; inner never rounder than its container; 12–20 large surfaces only; round for pills and map controls.
 - [ ] Shadow only on floating-over-map elements and overlays.
 - [ ] Library components used by Figma name where they exist.
 - [ ] Blue = selected, orange = editing; severity colours only for flood risk.

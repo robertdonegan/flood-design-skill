@@ -297,7 +297,7 @@
       ['Observed', 'gauge, telemetry', 'Solid, neutral-high', 'Filled', 'Source + last reading time', '--series-observed', '', true],
       ['Modelled', 'simulation result', 'Solid, data colour', '—', 'Simulation name', '--series-modelled', '', false],
       ['Forecast', '', 'Dashed after "now", with band', '—', 'Issue time + lead time', '--series-forecast', '5 3', false],
-      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent mark ◆', '--agent-accent', '1 3', 'hollow']
+      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent mark <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>', '--agent-accent', '1 3', 'hollow']
     ];
     $('#provTable').innerHTML = rows.map(function (r) {
       var pt = r[7] === true ? '<circle cx="14" cy="5" r="2.5" style="fill:var(' + r[5] + ')"/>' : r[7] === 'hollow' ? '<circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(' + r[5] + ');stroke-width:1.25"/>' : '';
@@ -335,7 +335,7 @@
     $('#shellSizes').innerHTML = sizes.map(function (s) { return '<tr><td class="mono">' + s[0] + '</td><td class="num" data-v="' + s[0] + '"></td><td>' + s[1] + '</td></tr>'; }).join('') +
       '<tr><td class="mono">button</td><td class="num">24 / 32 / 40</td><td>Small · Regular · Large</td></tr>';
 
-    var rad = [['xxs', 'rows, checkboxes, map units'], ['xs', 'buttons, inputs, tabs'], ['s', 'floating, popovers, dialogs'], ['m', 'Flood IQ bubbles'], ['l', 'side sheets, full-screen IQ'], ['xl', 'media tiles'],
+    var rad = [['xxs', 'rows, checkboxes, map units · small floating'], ['xs', 'buttons, inputs, tabs · dialogs'], ['s', 'large floating objects'], ['m', 'Flood IQ bubbles'], ['l', 'start-page cards'], ['xl', 'media tiles'],
       ['xxl', 'splash / sign-in', 1], ['xxxl', 'reserved', 1], ['4xl', 'hero / marketing', 1], ['round', 'pills, map controls, avatars']];
     $('#radiusScale').innerHTML = rad.map(function (r) {
       return '<div class="radius-tile' + (r[2] ? ' is-outside' : '') + '"><div class="radius-tile__shape" style="border-radius:var(--radius-' + r[0] + ')"></div><div><div class="mono">--radius-' + r[0] + '</div><div class="cap" data-v="--radius-' + r[0] + '"></div><div class="cap" style="font-family:var(--font-system)">' + r[1] + '</div></div></div>';
@@ -533,14 +533,20 @@
     function cursor(x, y, fillVar, tag, tagText, agent) {
       var cg = svgEl('g', { transform: 'translate(' + x + ' ' + y + ')' });
       cg.appendChild(svgEl('path', { d: 'M0 0 L0 14 L4 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z', style: 'fill:var(' + fillVar + ');stroke:var(--surface-0);stroke-width:1' }));
-      var w = tagText.length * 6 + 14;
+      var w = tagText.length * 6 + 14 + (agent ? 16 : 0);
       cg.appendChild(svgEl('rect', { x: 10, y: 14, width: w, height: 16, rx: 8, style: 'fill:var(' + fillVar + ')' }));
-      var t = svgEl('text', { x: 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
+      if (agent) {
+        // Agent mark (flood-ai-2 on --agent-mark-bg) as HTML inside the SVG tag.
+        var fo = svgEl('foreignObject', { x: 13, y: 16, width: 12, height: 12 });
+        fo.innerHTML = '<span xmlns="http://www.w3.org/1999/xhtml" class="agent-mark agent-mark--12" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>';
+        cg.appendChild(fo);
+      }
+      var t = svgEl('text', { x: agent ? 29 : 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
       return cg;
     }
     s.appendChild(cursor(m20x + 10, m20y - 46, '--collab-3', 'JM', 'JM'));
     s.appendChild(cursor(300, 150, '--collab-1', 'AK', 'AK'));
-    var ag = cursor(380, centre(372) + 30, '--agent-cursor', 'IQ', '◆ Flood IQ', true); ag.setAttribute('id', 'agentCursor'); s.appendChild(ag);
+    var ag = cursor(380, centre(372) + 30, '--agent-cursor', 'IQ', 'Flood IQ', true); ag.setAttribute('id', 'agentCursor'); s.appendChild(ag);
 
     s.addEventListener('click', function (e) { var n = e.target.closest('.map-node'); if (n) selectUnit(n.dataset.id); });
     s.addEventListener('keydown', function (e) { var n = e.target.closest('.map-node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectUnit(n.dataset.id); } });
@@ -636,7 +642,7 @@
     $('#cursorRow').innerHTML =
       '<div class="stack" style="align-items:center"><span class="cur">' + arrow('--icon-primary') + '</span><span class="cap">Local — never coloured</span></div>' +
       people.map(function (p) { return '<div class="stack" style="align-items:center"><span class="cur">' + arrow(p[0]) + '<span class="cur__tag" style="background:var(' + p[0] + ')">' + p[1] + '</span></span><span class="cap">' + p[0] + '</span></div>'; }).join('') +
-      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag">◆ Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
+      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
       '<div class="stack" style="align-items:center"><span class="sh-presence" style="display:flex"><span class="avatar" style="--ring:var(--collab-1)">AK</span><span class="avatar" style="--ring:var(--collab-3)">JM</span><span class="avatar" style="--ring:var(--collab-4)">PS</span></span><span class="cap">Presence in top nav</span></div>';
   })();
 
@@ -696,8 +702,8 @@
       if (t <= NOW) lines.push((t > GAP[0] && t < GAP[1]) ? 'Observed  NO DATA · last 11.07 @ ' + fmtT(GAP[0]) : 'Observed  ' + obs(t).toFixed(3) + ' mAOD · gauge 2134');
       lines.push('Modelled  ' + mod(t).toFixed(3) + ' mAOD · Q100_CC');
       if (t >= NOW) lines.push('Forecast  ' + base(t).toFixed(3) + ' ±' + bw(t).toFixed(2) + ' · +' + (t - NOW).toFixed(1) + 'h');
-      if (t >= NOW && t <= 54) lines.push('◆ Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
-      tip.innerHTML = lines.join('<br>'); tip.style.opacity = 1;
+      if (t >= NOW && t <= 54) lines.push('<span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
+      tip.innerHTML = lines.join('<br>'); hydrate(tip); tip.style.opacity = 1;
       var wr = s.parentElement.getBoundingClientRect();
       var left = px - wr.left + 12; if (left > wr.width - 260) left = px - wr.left - 250;
       tip.style.left = left + 'px'; tip.style.top = (py - wr.top + 12) + 'px';
@@ -713,7 +719,7 @@
     var lg = [['Observed · gauge 2134 · 11:42', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-observed);stroke-width:1.5"/><circle cx="14" cy="5" r="2.5" style="fill:var(--series-observed)"/>'],
       ['Modelled · Q100_CC', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-modelled);stroke-width:1.5"/>'],
       ['Forecast · issued 11:00 · +24h', '<rect x="0" y="1" width="28" height="8" style="fill:var(--series-forecast-band)"/><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-forecast);stroke-width:1.5;stroke-dasharray:5 3"/>'],
-      ['◆ Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
+      ['<span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
       ['Missing — never interpolated', '<rect x="0" y="0" width="28" height="10" style="fill:var(--absence-inactive)"/>']];
     $('#hydroLegend').innerHTML = lg.map(function (l) { return '<span><svg viewBox="0 0 28 10" style="overflow:visible">' + l[1] + '</svg>' + l[0] + '</span>'; }).join('');
 
@@ -775,7 +781,7 @@
   function buildIQ(compact) {
     var w = h('div', { class: 'iq' + (compact ? '' : ' iq--card') });
     w.innerHTML =
-      '<div class="iq__head"><span class="t"><span class="agent-mark">◆</span>Flood IQ</span>' +
+      '<div class="iq__head"><span class="t"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ</span>' +
         '<button class="btn btn--ghost btn--sm">Roughness review ' + ico('down-arrow', 'ico--12') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="More">' + ico('ellipsis-hor') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="Full screen">' + ico('open-full') + '</button></div>' +
@@ -783,13 +789,13 @@
         '<div class="r">Credits <span class="mono">1,240</span> left · MCP <span class="mono">2</span> connected</div></div>' +
       '<div class="iq__msgs">' +
         '<div class="msg msg--me">Check roughness on the Ironbridge reach against the channel descriptions.</div>' +
-        '<div class="msg msg--agent"><div class="msg__who"><span class="agent-mark">◆</span>Flood IQ<span class="cap">11:42</span></div>' +
+        '<div class="msg msg--agent"><div class="msg__who"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ<span class="cap">11:42</span></div>' +
           'Three river sections have Manning\'s <span class="mono">n</span> below the range for "winding, some weeds and stones". I\'d raise them to <span class="mono">0.040</span>.' +
           '<details><summary>Reasoning</summary><p>Compared survey photos and channel descriptions for <span class="mono">M012–M016</span> against Chow (1959) Table 5-6. Values of <span class="mono">0.035</span> sit at the lower bound for this class; peak stage at <span class="mono">M016</span> is sensitive (+<span class="mono">0.08 m</span> per <span class="mono">0.005</span>).</p></details>' +
           '<div class="proposal"><div class="proposal__h">Proposed change<span class="cap">3 units</span></div>' +
             '<div class="proposal__rows"><div><span>M012</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M014</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M016</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div></div>' +
             '<div class="proposal__f"><button class="btn btn--ghost btn--sm" data-act="preview">' + ico('show-selected') + 'Preview on map</button><span class="spacer"></span><button class="btn btn--secondary btn--sm" data-act="reject">Reject</button><button class="btn btn--primary btn--sm" data-act="accept">Accept</button></div>' +
-            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · <span class="agent-mark">◆</span> by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
+            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · <span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span> by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
           '</div>' +
           '<div class="follow"><span class="pulse"></span><span>Following agent</span><button class="btn btn--link" data-act="follow">Stop following</button></div>' +
         '</div>' +
@@ -813,7 +819,7 @@
       var v = input.value.trim(); if (!v) return; input.value = '';
       msgs.appendChild(h('div', { class: 'msg msg--me' }, esc(v)));
       var reply = h('div', { class: 'msg msg--agent' });
-      reply.innerHTML = '<div class="msg__who"><span class="agent-mark">◆</span>Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
+      reply.innerHTML = '<div class="msg__who"><span class="agent-mark" role="img" aria-label="Flood IQ"><i class="ico" data-i="flood-ai-2"></i></span>Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
         '<div class="cost">' + ico('stopwatch') + '<span>Estimated cost</span><span class="mono">≈ 40 credits</span></div>' +
         '<div class="row" style="margin-top:8px;gap:4px;justify-content:flex-end"><button class="btn btn--secondary btn--sm">Cancel</button><button class="btn btn--primary btn--sm">Run · 40 credits</button></div>';
       msgs.appendChild(reply); hydrate(reply); msgs.scrollTop = msgs.scrollHeight;
@@ -868,11 +874,12 @@
     ['--text-invert', '--surface-1-invert', 'body', 'Tooltip'],
     ['--text-link', '--surface-0', 'body', 'Link'],
     ['--state-error', '--surface-0', 'body', 'Error message'],
-    ['--text-on-brand', '--surface-brand', 'body', 'Text on surface-brand (restricted)'],
+    ['--text-on-brand', '--surface-brand', 'body', 'Text on surface-brand (accepted exception, Q18)'],
     ['--icon-primary', '--surface-0', 'fine', 'Default icon'],
     ['--icon-secondary', '--surface-0', 'fine', 'Secondary icon'],
     ['--icon-active', '--surface-brand', 'fine', 'Active rail icon'],
-    ['--agent-accent', '--surface-0', 'fine', 'Agent mark ◆'],
+    ['--agent-accent', '--surface-0', 'fine', 'Agent accent (cursor, AI series)'],
+    ['--agent-mark-fg', '--agent-mark-bg', 'fine', 'Agent mark icon'],
     ['--border-focus', '--surface-0', 'ring', 'Focus ring'],
     ['--edit-active', '--surface-0', 'ring', 'Edit ring on shell'],
     ['--border-selected', '--surface-0', 'ring', 'Selected outline'],
@@ -893,7 +900,7 @@
         : k === 'warn' ? '<span class="pf pf--large">' + ico('warning', 'ico--12') + (apcaOk ? 'APCA only' : 'WCAG 2 only') + '</span>'
         : '<span class="pf pf--fail">' + ico('cancel', 'ico--12') + 'Fail</span>';
       var bar = '<span class="lc-bar" style="--w:' + Math.min(100, a / 106 * 100).toFixed(0) + '%;--k:var(' + (apcaOk ? '--state-success' : a >= role[0] - 15 ? '--state-warning' : '--state-error') + ')"><span></span></span>';
-      var sample = p[2] === 'body' || p[2] === 'spot' ? 'Aa 12.40' : p[2] === 'divider' ? '────' : '◆ ' + ico('check', 'ico--12');
+      var sample = p[2] === 'body' || p[2] === 'spot' ? 'Aa 12.40' : p[2] === 'divider' ? '────' : '● ' + ico('check', 'ico--12');
       return '<tr><td><span class="ct-sample" style="color:var(' + p[0] + ');background:var(' + p[1] + ')">' + sample + '</span></td>' +
         '<td>' + p[3] + '<div class="cap">' + p[0] + ' on ' + p[1] + '</div></td>' +
         '<td class="num"><span class="lc">' + (lc >= 0 ? '+' : '−') + a.toFixed(1) + '</span>' + bar + '</td>' +
@@ -907,6 +914,35 @@
     hydrate(tbl);
   }
   onTheme(renderContrast);
+
+  /* Q18 decision aid: text vs icons on --surface-brand, both themes, live APCA + WCAG 2 */
+  (function () {
+    var host = $('#q18Grid'); if (!host) return;
+    var OPTS = [
+      ['A', 'Icon only on --surface-brand', 'Current rule: active rail mode / tool.', 'icon', '<span class="q18-s q18-icon" style="background:var(--surface-brand);color:var(--icon-active)">' + ico('cross-section', 'ico--20') + '</span>'],
+      ['B', '12px text on --surface-brand — CHOSEN', 'Designer decision: short active-state labels only; accepted exception below AA.', 'text12', '<span class="q18-s q18-t12" style="background:var(--surface-brand);color:var(--text-on-brand)">FM 1D mode</span>'],
+      ['C', '16px SemiBold text on --surface-brand', 'Large-text exception only (start page, empty state).', 'text16', '<span class="q18-s q18-t16" style="background:var(--surface-brand);color:var(--text-on-brand)">Open model</span>'],
+      ['D', '12px text on --surface-selected instead', 'Use the selected surface whenever a label is needed.', 'text12', '<span class="q18-s q18-t12" style="background:var(--surface-selected);color:var(--text-on-selected)">FM 1D mode</span>'],
+      ['E', 'Darker brand fill for text', 'Proposal: a new token (e.g. --surface-brand-strong) = blue-900 in dark, brand blue p1 in light.', 'text12', '<span class="q18-s q18-t12 q18-strong">FM 1D mode</span>']
+    ];
+    var NEED = { icon: [60, 3], text12: [75, 4.5], text16: [60, 3] };
+    host.innerHTML = '<div class="q18-head"><span></span><span class="cap">Dark</span><span class="cap">Light</span></div>' + OPTS.map(function (o) {
+      var cell = function (th) { return '<div class="q18-cell" data-theme="' + th + '">' + o[4] + '<span class="q18-m" data-need="' + o[3] + '"></span></div>'; };
+      return '<div class="q18-row"><div><b class="mono">' + o[0] + '</b> ' + o[1] + '<div class="cap" style="font-family:var(--font-system);margin-top:4px">' + o[2] + '</div></div>' + cell('dark') + cell('light') + '</div>';
+    }).join('') +
+      '<p class="prose prose--s" style="margin-top:12px"><strong>Decision: B</strong> (designer decision). 12px white text on <code>--surface-brand</code> is allowed for short active-state labels, with weight or an icon as a second signal. It stays below WCAG AA in both themes, so the audit keeps flagging it. Products that must claim WCAG 2.x AA use D instead. Rules in <code>tokens.md</code> §4.5.</p>';
+    function measure() {
+      $$('.q18-cell', host).forEach(function (c) {
+        var s = $('.q18-s', c), cs = getComputedStyle(s), need = NEED[$('.q18-m', c).dataset.need];
+        var bg = rgba(cs.backgroundColor), fg = over(rgba(cs.color), bg);
+        var lc = Math.abs(apcaLc(fg, bg)), l1 = lum(fg), l2 = lum(bg), r = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        var ok = lc >= need[0] && r >= need[1], half = lc >= need[0] || r >= need[1];
+        $('.q18-m', c).innerHTML = '<span class="pf ' + (ok ? 'pf--pass' : half ? 'pf--large' : 'pf--fail') + '">' + ico(ok ? 'check' : half ? 'warning' : 'cancel', 'ico--12') + (ok ? 'Pass' : half ? 'One method' : 'Fail') + '</span> <span class="mono">Lc ' + lc.toFixed(0) + ' · ' + r.toFixed(2) + ':1</span>';
+      });
+      hydrate(host);
+    }
+    onTheme(measure);
+  })();
 
   /* ------------------------------------------------------------------
      Checklist

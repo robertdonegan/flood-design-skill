@@ -53,7 +53,7 @@ A drag handle on the inner edge resizes the panel; double-click resets to 240px.
 
 ## 4. Canvas
 
-The map or the main work surface. Floating elements, each on `--surface-0`/`--surface-1`, `--radius-s`, `--shadow-float`, 8px from the canvas edge:
+The map or the main work surface. Floating elements, each on `--surface-0`/`--surface-1`, `--radius-float-s` (2px; larger floating objects use `-m` 4px / `-l` 8px, see `tokens.md` §5), `--shadow-float`, 8px from the canvas edge:
 
 | Element | Position | Spec |
 | --- | --- | --- |
