@@ -44,6 +44,26 @@
     var a = [c[0], c[1], c[2]].map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
     return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
   }
+  // OKLab / OKLCH (Björn Ottosson). Input: [r, g, b, a] 0–255 sRGB.
+  function oklab(c) {
+    var f = function (x) { x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    var r = f(c[0]), g = f(c[1]), b = f(c[2]);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function oklchOf(v) {
+    var c = rgba(v), o = oklab(c), C = Math.sqrt(o[1] * o[1] + o[2] * o[2]), H = (Math.atan2(o[2], o[1]) * 180 / Math.PI + 360) % 360;
+    return { L: o[0], C: C, H: H, alpha: c[3] };
+  }
+  function fmtOklch(v) {
+    if (!v) return '';
+    if (v === 'transparent') return 'transparent';
+    var k = oklchOf(v);
+    return 'oklch(' + (k.L * 100).toFixed(1) + '% ' + k.C.toFixed(3) + ' ' + (k.C < 0.002 ? 'none' : k.H.toFixed(1)) + (k.alpha < 1 ? ' / ' + k.alpha.toFixed(2) : '') + ')';
+  }
+  function deltaEOK(v1, v2) { var a = oklab(rgba(v1)), b = oklab(rgba(v2)); return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2)); }
   function over(fg, bg) { var a = fg[3]; return [fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1]; }
   function ratio(fgName, bgName) {
     var base = rgba(raw('--surface-0'));
@@ -182,7 +202,7 @@
   function swatch(name, use) {
     var b = h('button', { type: 'button', class: 'swatch', title: 'Copy var(' + name + ')' });
     b.innerHTML = '<span class="swatch__chip"><span style="background:var(' + name + ')"></span></span>' +
-      '<span style="min-width:0"><div class="swatch__name">' + name + '</div><div class="swatch__val"></div>' +
+      '<span style="min-width:0"><div class="swatch__name">' + name + '</div><div class="swatch__ok"></div><div class="swatch__val"></div>' +
       (use ? '<div class="swatch__use">' + use + '</div>' : '') + '</span>';
     b.addEventListener('click', function () { copy('var(' + name + ')'); });
     b._name = name;
@@ -192,6 +212,7 @@
     var v = norm(raw(b._name)), a = alias(b._name);
     $('.swatch__chip', b).classList.toggle('is-alpha', v === 'transparent' || isAlpha(v));
     $('.swatch__val', b).textContent = (v || '—') + (a && a.charAt(0) === '-' ? '  ← ' + a : '');
+    $('.swatch__ok', b).textContent = fmtOklch(v);
   }
   var allSwatches = [];
   onTheme(function () { allSwatches.forEach(updateSwatch); });
@@ -253,19 +274,40 @@
   }
   function updateChip(b) {
     var v = norm(raw(b._name)), a = alias(b._name);
-    b.title = b._name + '  ' + v + (a && a.charAt(0) === '-' ? '  ← ' + a : '');
+    b.title = b._name + '  ' + fmtOklch(v) + '  ' + v + (a && a.charAt(0) === '-' ? '  ← ' + a : '');
     b.classList.toggle('is-alpha', v === 'transparent' || isAlpha(v));
     // Doc-only legibility: pick a dark or light stop label against the chip colour.
     var st = $('.stop', b);
     if (st) { var c = over(rgba(v), rgba(raw('--surface-0'))); st.style.color = lum(c) > 0.35 ? 'rgba(0,0,0,.7)' : 'rgba(255,255,255,.85)'; }
   }
   onTheme(function () { allChips.forEach(updateChip); });
+  // Ramps show an OKLCH lightness (L) sparkline + step evenness, so uneven ramps are visible at a glance.
+  var allRamps = [];
+  function updateRampL(w) {
+    var el = $('.ramp__l', w); if (!el) return;
+    var vals = w._names.map(function (n) { return norm(raw(n)); });
+    if (vals.some(function (v) { return !v || v === 'transparent' || isAlpha(v); })) { el.innerHTML = '<span class="cap">alpha ramp · L n/a</span>'; return; }
+    var L = vals.map(function (v) { return oklchOf(v).L; });
+    var steps = L.slice(1).map(function (x, i) { return x - L[i]; });
+    var mean = steps.reduce(function (a, b) { return a + Math.abs(b); }, 0) / Math.max(1, steps.length);
+    var sd = Math.sqrt(steps.reduce(function (a, b) { return a + Math.pow(Math.abs(b) - mean, 2); }, 0) / Math.max(1, steps.length));
+    var mono = steps.every(function (d) { return d <= 0.0005; }) || steps.every(function (d) { return d >= -0.0005; });
+    var even = mean > 0 ? Math.max(0, 1 - sd / mean) : 0;
+    var W = 96, H = 18, pts = L.map(function (l, i) { return (i / Math.max(1, L.length - 1) * W).toFixed(1) + ',' + ((1 - l) * H).toFixed(1); }).join(' ');
+    // Evenness and monotonic checks only mean something for sequential ramps; categorical, RAG and diverging sets show L for reference.
+    var seq = !/cat|pastel|rag|div|brand|blueGreen|blueOrange|greenPurple|purpleGold|purpleOrange|tealRed|yellowBlue/.test(w._title || '');
+    var verdict = !seq ? 'categorical / diverging — L for reference' : (L.length > 2 ? 'evenness ' + Math.round(even * 100) + '%' : '') + (mono ? '' : ' · <b class="ramp__warn">non-monotonic</b>');
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><polyline points="' + pts + '"/></svg>' +
+      '<span class="cap">L ' + L[0].toFixed(2) + '→' + L[L.length - 1].toFixed(2) + ' · ' + verdict + '</span>';
+  }
+  onTheme(function () { allRamps.forEach(updateRampL); });
   function ramp(host, title, names, labels, note, small) {
     var w = h('div', { class: 'ramp' });
-    w.innerHTML = '<div class="ramp__head"><span class="ramp__name">' + esc(title) + '</span>' + (note ? '<span class="cap">' + esc(note) + '</span>' : '') + '</div>';
+    w.innerHTML = '<div class="ramp__head"><span class="ramp__name">' + esc(title) + '</span><span class="ramp__l"></span>' + (note ? '<span class="cap">' + esc(note) + '</span>' : '') + '</div>';
     var s = h('div', { class: 'ramp__strip' });
     names.forEach(function (n, i) { s.appendChild(chip(n, labels ? labels[i] : null, small)); });
     w.appendChild(s); host.appendChild(w);
+    w._names = names; w._title = title; allRamps.push(w);
   }
   var STOPS = range(1, 12).map(function (i) { return i * 100; });
   (function renderRamps() {
@@ -301,6 +343,36 @@
       var labels = s.dataset.labels ? s.dataset.labels.split('|') : names.map(function (n, i) { return i + 1; });
       names.forEach(function (n, i) { s.appendChild(chip(n, labels[i])); });
     });
+  })();
+
+  /* categorical separation — OKLab ΔE between every pair in a set (current theme) */
+  (function () {
+    var SETS = [
+      ['Reach identity', 'map / table dots', ['--reach-1', '--reach-2', '--reach-3', '--reach-4', '--reach-5', '--reach-6']],
+      ['Collaborators', 'cursors + tags (vs Flood IQ)', ['--collab-1', '--collab-2', '--collab-3', '--collab-4', '--collab-5', '--agent-cursor']],
+      ['Flood severity', 'alert · warning · severe', ['--severity-alert', '--severity-warning', '--severity-severe']],
+      ['Hazard to people', 'FD2320 classes', ['--results-hazard-low', '--results-hazard-moderate', '--results-hazard-significant', '--results-hazard-extreme']],
+      ['Selected vs editing', 'blue selects · orange edits', ['--border-selected', '--edit-active']],
+      ['System state', 'success · warning · error · info', ['--state-success', '--state-warning', '--state-error', '--state-info']],
+      ['Categorical 8', 'Experience Library cat8', ['--dataviz-cat8-1', '--dataviz-cat8-2', '--dataviz-cat8-3', '--dataviz-cat8-4', '--dataviz-cat8-5', '--dataviz-cat8-6', '--dataviz-cat8-7', '--dataviz-cat8-8']]
+    ];
+    var GOOD = 0.15, MIN = 0.08;
+    function render() {
+      var tbl = $('#sepTable'); if (!tbl) return;
+      tbl.innerHTML = '<thead><tr><th>Set</th><th>Swatches</th><th class="num">Closest pair ΔE</th><th>Pairs under ' + GOOD + '</th><th>Result · ' + theme() + '</th></tr></thead><tbody>' + SETS.map(function (set) {
+        var names = set[2], vals = names.map(function (n) { return norm(raw(n)); }), pairs = [];
+        for (var i = 0; i < names.length; i++) for (var j = i + 1; j < names.length; j++) pairs.push([names[i], names[j], deltaEOK(vals[i], vals[j])]);
+        pairs.sort(function (a, b) { return a[2] - b[2]; });
+        var min = pairs[0][2], close = pairs.filter(function (p) { return p[2] < GOOD; });
+        var k = min >= GOOD ? 'pass' : min >= MIN ? 'warn' : 'fail';
+        var verdict = '<span class="pf ' + (k === 'pass' ? 'pf--pass' : k === 'warn' ? 'pf--large' : 'pf--fail') + '">' + ico(k === 'pass' ? 'check' : k === 'warn' ? 'warning' : 'cancel', 'ico--12') + (k === 'pass' ? 'Distinct' : k === 'warn' ? 'Close — add a second cue' : 'Too close') + '</span>';
+        var chips = names.map(function (n) { return '<span class="sep-chip" title="' + n + ' · ' + fmtOklch(norm(raw(n))) + '" style="background:var(' + n + ')"></span>'; }).join('');
+        var list = close.length ? close.slice(0, 4).map(function (p) { return '<span class="mono">' + p[0].replace('--', '') + ' / ' + p[1].replace('--', '') + ' ' + p[2].toFixed(3) + '</span>'; }).join('<br>') + (close.length > 4 ? '<br><span class="cap">+' + (close.length - 4) + ' more</span>' : '') : '<span class="cap">none</span>';
+        return '<tr><td>' + set[0] + '<div class="cap">' + set[1] + '</div></td><td>' + chips + '</td><td class="num ratio">' + min.toFixed(3) + '</td><td class="sep-list">' + list + '</td><td>' + verdict + '</td></tr>';
+      }).join('') + '</tbody>';
+      hydrate(tbl);
+    }
+    onTheme(render);
   })();
 
   /* provenance table */
@@ -650,7 +722,7 @@
     if (window.ResizeObserver) new ResizeObserver(function () { var c = canvasSize(); if (Math.abs(c.w - lastW) > 2) { lastW = c.w; fitView(); redraw(); } }).observe(canvas);
     $('#mapLegend').innerHTML =
       '<div class="legend__row"><span class="legend__chip" style="height:2px;background:var(--reach-1)"></span>Reach · Severn — Upton</div>' +
-      '<div class="legend__row"><span class="legend__chip" style="box-shadow:inset 0 0 0 1px var(--map-vertex);background:color-mix(in srgb, var(--map-vertex) 10%, transparent)"></span>Shapefile (demo)</div>' +
+      '<div class="legend__row"><span class="legend__chip" style="box-shadow:inset 0 0 0 1px var(--map-vertex);background:color-mix(in oklch, var(--map-vertex) 10%, transparent)"></span>Shapefile (demo)</div>' +
       '<div class="legend__row"><span class="legend__chip" style="width:10px;height:10px;background:var(--map-unit-fill);box-shadow:inset 0 0 0 2px var(--map-unit-stroke)"></span>1D unit</div>' +
       '<div class="legend__row"><span class="legend__chip" style="background:none;box-shadow:inset 0 0 0 1px var(--agent-border)"></span>Flood IQ preview</div>';
     drawNet();
@@ -1188,7 +1260,11 @@
     var input = $('#tocSearch');
     input.addEventListener('input', function () {
       var t = input.value.trim().toLowerCase();
-      links.forEach(function (a) { var id = a.getAttribute('href').slice(1); a.hidden = !!t && a.textContent.toLowerCase().indexOf(t) < 0 && (idx[id] || '').indexOf(t) < 0; });
+      links.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1), sec = document.getElementById(id);
+        if (sec && sec.hidden) { a.hidden = true; return; }   // hidden sections stay out of the TOC
+        a.hidden = !!t && a.textContent.toLowerCase().indexOf(t) < 0 && (idx[id] || '').indexOf(t) < 0;
+      });
       $$('.toc__group').forEach(function (g) { g.hidden = $$('a:not([hidden])', g).length === 0; });
     });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = $('#toc a:not([hidden])'); if (a) location.hash = a.getAttribute('href'); } if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); } });

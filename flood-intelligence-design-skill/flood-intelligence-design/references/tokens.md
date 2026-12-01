@@ -147,6 +147,19 @@ Theme switch: every product ships light and dark. The user chooses **System · L
 - The contrast audit keeps reporting this pair as a fail; that is intentional, so the exception stays visible.
 - Conformance note: a product that must claim WCAG 2.x AA cannot use this exception; use `--surface-selected` + `--text-on-selected` there (6.46:1 dark, 11.4:1 light).
 
+### 4.6 Colour space — OKLCH first
+
+Specify, generate and reason about colour in **OKLCH** (perceptual lightness L, chroma C, hue H). Ship sRGB.
+
+- **Primitives** stay owned by the Jacobs Experience Library. Express them as `oklch()` at enough precision to round-trip to the identical hex; never retune them here — propose ramp fixes upstream.
+- **Brand-set colours are not retuned here.** Current palette values (including reach, collaborator, severity and data-viz hues) are set by brand; OKLCH is used to *measure and report* them. Revised light-neutral and dark-neutral ramps will be supplied by the design owner — until then the audit findings are reported, not acted on.
+- **New Flood-owned colour** (future data-viz ramps, roles that don't exist yet) is generated in OKLCH: even L steps within a ramp, controlled C, fixed H per family. The moded-ramp mirror (dark N = light 1300 − N) is a lightness rule.
+- **Derived states** (tints, hover/pressed washes, selection fills) use `color-mix(in oklch, …)`, never `in srgb`, so tints stay even and don't grey out.
+- **Gamut:** UI colour stays inside sRGB. Wide-gamut (Display P3) is allowed only for optional data-viz extras, always with an sRGB fallback.
+- **Fallbacks:** a custom property holding an unsupported value does not fall back to an earlier declaration, so hex fallbacks go in `@supports not (color: oklch(0 0 0)) { … }`, not as a second line.
+- **Checks:** contrast is still APCA (lead) + WCAG 2 (subset), computed from final sRGB. Categorical sets must also be separable: OKLab ΔE ≥ 0.15 between any two members (0.08–0.15 needs a second cue; < 0.08 fails). The design system site shows L/C/H for every token, an L sparkline and evenness score per ramp, and a ΔE table per categorical set.
+- **Delivery:** Figma variables and desktop themes receive sRGB hex generated from the same values.
+
 ## 5. Space, radius, size
 
 ```css

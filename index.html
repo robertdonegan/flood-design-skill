@@ -121,8 +121,8 @@
     <div class="toc__title">Review</div>
     <a href="#anti-patterns">Anti-patterns</a>
     <a href="#contrast">Contrast audit (APCA)</a>
-    <a href="#checklist">Checklist</a>
-    <a href="#open-questions">Open questions</a>
+    <a href="#checklist" hidden>Checklist</a>
+    <a href="#open-questions" hidden>Open questions</a>
   </div>
 </nav>
 
@@ -220,7 +220,7 @@
       <tr><td class="mono">6</td><td>Compose with the craft rules.</td><td class="mono">SKILL.md §2.1–2.12</td></tr>
       <tr><td class="mono">7</td><td>Get exact values.</td><td class="mono">tokens.md</td></tr>
       <tr><td class="mono">8</td><td>Build the parts. Reuse a Flood Component Library component by its Figma name.</td><td class="mono">components.md</td></tr>
-      <tr><td class="mono">9</td><td>Check — the checklist, in both themes.</td><td class="mono"><a href="#checklist">Checklist ↓</a></td></tr>
+      <tr><td class="mono">9</td><td>Check — the checklist, in both themes.</td><td class="mono">components.md §8</td></tr>
     </tbody>
   </table>
   </div>
@@ -455,6 +455,10 @@
       <p class="prose prose--s">Reserved. Never decorative, never a software state.</p>
     </div>
   </div>
+
+  <h4>Categorical separation <span class="cap">OKLab ΔE · current theme</span></h4>
+  <p class="prose prose--s">For colours that must be told apart (reaches, collaborators, severity, hazard, state), contrast against the background is not enough — they must also differ from <em>each other</em>. ΔE is the straight-line distance in OKLab. Working thresholds: <span class="mono">≥ 0.15</span> distinct · <span class="mono">0.08–0.15</span> close, so pair colour with a second cue (icon, label, dash) · <span class="mono">&lt; 0.08</span> too close.</p>
+  <div class="tbl-wrap"><table class="tbl tbl--doc" id="sepTable"></table></div>
 
   <h4>Time-series provenance</h4>
   <div class="tbl-wrap">
@@ -1320,7 +1324,7 @@
 </section>
 
 <!-- ============================ CHECKLIST ============================ -->
-<section id="checklist">
+<section id="checklist" hidden>
   <div class="eyebrow">37 · Review</div>
   <h2>Checklist</h2>
   <p class="prose">Before you deliver. Ticks are saved in this browser so you can work through a review.</p>
@@ -1329,7 +1333,7 @@
 </section>
 
 <!-- ============================ OPEN QUESTIONS ============================ -->
-<section id="open-questions">
+<section id="open-questions" hidden>
   <div class="eyebrow">38 · Review · OPEN-QUESTIONS.md</div>
   <h2>Open questions</h2>
   <p class="prose">Each item is marked Draft in the skill. Answer, then remove the Draft marker.</p>

@@ -8,6 +8,8 @@
    Layer 3: component   (framework variables — platform-mapping.md)
 
    Rule: a component references Layer 2 or Layer 3. Never Layer 1.
+   Colour space: specify and mix in OKLCH (color-mix(in oklch, …)); values
+   ship as sRGB. See references/tokens.md §4.6.
    Every product ships LIGHT and DARK. The user picks System, Light
    or Dark; set <html data-theme="system|light|dark">.
    With no attribute, or "dark", the dark theme applies. "system"
@@ -903,7 +905,7 @@
   --map-unit-border-hover:    3px;                        /* hover = thicker border, no halo */
   --map-unit-border-mini:     1.5px;                      /* FM mini, TUFLOW mini */
   --map-unit-radius:          1px;                        /* square units; gauges are round */
-  --map-unit-snap:            color-mix(in srgb, var(--ui-blue-700) 50%, transparent); /* 3px ring: link being dragged onto this unit */
+  --map-unit-snap:            color-mix(in oklch, var(--ui-blue-700) 50%, transparent); /* 3px ring: link being dragged onto this unit */
   --map-unit-hit:             28px;                       /* minimum pointer target around any unit (WCAG 2.5.8 >= 24px) */
   --map-node-fill:      var(--map-unit-fill);             /* legacy aliases */
   --map-node-stroke:    var(--map-unit-stroke);

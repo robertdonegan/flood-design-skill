@@ -99,6 +99,8 @@ Docked panels never get a shadow. Anything that floats over the map always does,
 
 ### 2.6 Colour as meaning
 
+**Colour space:** think, generate and mix in **OKLCH**; ship sRGB. Even lightness steps, `color-mix(in oklch, …)` for derived states, categorical sets separated by OKLab ΔE ≥ 0.15. See `references/tokens.md` §4.6.
+
 ```
 Neutral ramp     -> shell, text hierarchy, borders, inputs, disabled
 Blue             -> selection, focus, active tool, primary action, active simulation
