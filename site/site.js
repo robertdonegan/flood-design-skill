@@ -309,7 +309,7 @@
       ['Observed', 'gauge, telemetry', 'Solid, neutral-high', 'Filled', 'Source + last reading time', '--series-observed', '', true],
       ['Modelled', 'simulation result', 'Solid, data colour', '—', 'Simulation name', '--series-modelled', '', false],
       ['Forecast', '', 'Dashed after "now", with band', '—', 'Issue time + lead time', '--series-forecast', '5 3', false],
-      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">', '--agent-accent', '1 3', 'hollow']
+      ['AI-derived', 'Flood IQ', 'Dotted, --agent-accent', 'Hollow', 'Agent cursor', '--agent-accent', '1 3', 'hollow']
     ];
     $('#provTable').innerHTML = rows.map(function (r) {
       var pt = r[7] === true ? '<circle cx="14" cy="5" r="2.5" style="fill:var(' + r[5] + ')"/>' : r[7] === 'hollow' ? '<circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(' + r[5] + ');stroke-width:1.25"/>' : '';
@@ -519,14 +519,9 @@
   function cursorG(x, y, fillVar, tagText, agent) {
     var cg = svgEl('g', { transform: 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')', 'pointer-events': 'none' });
     cg.appendChild(svgEl('path', { d: 'M0 0 L0 14 L4 10.5 L7 16 L9 15 L6.5 9.5 L11 9.5 Z', style: 'fill:var(' + fillVar + ');stroke:var(--surface-0);stroke-width:1' }));
-    var w = tagText.length * 6 + 14 + (agent ? 16 : 0);
+    var w = tagText.length * 6 + 14;
     cg.appendChild(svgEl('rect', { x: 10, y: 14, width: w, height: 16, rx: 8, style: 'fill:var(' + fillVar + ')' }));
-    if (agent) {
-      var fo = svgEl('foreignObject', { x: 13, y: 16, width: 12, height: 12 });
-      fo.innerHTML = '<img xmlns="http://www.w3.org/1999/xhtml" class="agent-mark agent-mark--12" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="12" height="12"/>';
-      cg.appendChild(fo);
-    }
-    var t = svgEl('text', { x: agent ? 29 : 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
+    var t = svgEl('text', { x: 17, y: 25, class: 'cursor-tag', style: 'fill:var(' + (agent ? '--text-invert' : '--collab-label-text') + ')' }); t.textContent = tagText; cg.appendChild(t);
     return cg;
   }
   function drawNet() {
@@ -553,9 +548,9 @@
       if (previewHidden) r.style.display = 'none';
       s.appendChild(r);
     }
-    // collaborator JM has M029 selected (1px outline in their hue)
-    var jm = byLabel('M029');
-    if (jm) { var jp = scr(jm.x, jm.y); s.appendChild(svgEl('rect', { class: 'map-collab-sel', x: jp[0] - 14, y: jp[1] - 14, width: 28, height: 28, rx: 2 })); }
+    // collaborator DO has M029 selected (1px outline in their hue)
+    var dm = byLabel('M029');
+    if (dm) { var jp = scr(dm.x, dm.y); s.appendChild(svgEl('rect', { class: 'map-collab-sel', x: jp[0] - 14, y: jp[1] - 14, width: 28, height: 28, rx: 2 })); }
     // units — library tile + Flood Icons glyph, light-token scope, 28px hit halo
     NET.nodes.forEach(function (n) {
       var p = scr(n.x, n.y), gl = GLYPH1D[n.icon] || ['cross-section-node', 'colour'];
@@ -569,8 +564,8 @@
       s.appendChild(gg); mapNodes[n.label] = gg;
     });
     // cursors: collaborators + Flood IQ agent (screen-anchored to their units)
-    if (jm) { var jp2 = scr(jm.x, jm.y); s.appendChild(cursorG(jp2[0] + 10, jp2[1] - 40, '--collab-3', 'JM')); }
-    var ak = byLabel('M033'); if (ak) { var ap = scr(ak.x, ak.y); s.appendChild(cursorG(ap[0] + 26, ap[1] - 10, '--collab-1', 'AK')); }
+    if (dm) { var jp2 = scr(dm.x, dm.y); s.appendChild(cursorG(jp2[0] + 10, jp2[1] - 40, '--collab-3', 'DO')); }
+    var ak = byLabel('M033'); if (ak) { var ap = scr(ak.x, ak.y); s.appendChild(cursorG(ap[0] + 26, ap[1] - 10, '--collab-1', 'LW')); }
     if (pv.length) { var agp = pv[pv.length - 1]; var ag = cursorG(agp[0] + 26, agp[1] + 18, '--agent-cursor', 'Flood IQ', true); ag.setAttribute('id', 'agentCursor'); s.appendChild(ag); }
     placeGlyphs();
     applySel();
@@ -806,12 +801,12 @@
 
     // cursors row
     var arrow = function (fill) { return '<svg viewBox="0 0 16 16"><path d="M1 1 L1 15 L5 11.5 L8 16 L10 15 L7.5 10.5 L12 10.5 Z" style="fill:var(' + fill + ');stroke:var(--surface-0);stroke-width:1"/></svg>'; };
-    var people = [['--collab-1', 'Aisha'], ['--collab-2', 'Ben'], ['--collab-3', 'JM'], ['--collab-4', 'Priya'], ['--collab-5', 'Tom']];
+    var people = [['--collab-1', 'Lena'], ['--collab-2', 'Callum'], ['--collab-3', 'Daniel'], ['--collab-4', 'Sofia'], ['--collab-5', 'Hugo']];
     $('#cursorRow').innerHTML =
       '<div class="stack" style="align-items:center"><span class="cur">' + arrow('--icon-primary') + '</span><span class="cap">Local — never coloured</span></div>' +
       people.map(function (p) { return '<div class="stack" style="align-items:center"><span class="cur">' + arrow(p[0]) + '<span class="cur__tag" style="background:var(' + p[0] + ')">' + p[1] + '</span></span><span class="cap">' + p[0] + '</span></div>'; }).join('') +
-      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
-      '<div class="stack" style="align-items:center"><span class="sh-presence" style="display:flex"><span class="avatar" style="--ring:var(--collab-1)">AK</span><span class="avatar" style="--ring:var(--collab-3)">JM</span><span class="avatar" style="--ring:var(--collab-4)">PS</span></span><span class="cap">Presence in top nav</span></div>';
+      '<div class="stack" style="align-items:center"><span class="cur cur--agent">' + arrow('--agent-cursor') + '<span class="cur__tag">Flood IQ</span></span><span class="cap">--agent-cursor</span></div>' +
+      '<div class="stack" style="align-items:center"><span class="sh-presence" style="display:flex"><span class="avatar" style="--ring:var(--collab-1)">LW</span><span class="avatar" style="--ring:var(--collab-3)">DO</span><span class="avatar" style="--ring:var(--collab-4)">SR</span></span><span class="cap">Presence in top nav</span></div>';
   })();
 
   /* ------------------------------------------------------------------
@@ -870,7 +865,7 @@
       if (t <= NOW) lines.push((t > GAP[0] && t < GAP[1]) ? 'Observed  NO DATA · last 11.07 @ ' + fmtT(GAP[0]) : 'Observed  ' + obs(t).toFixed(3) + ' mAOD · gauge 2134');
       lines.push('Modelled  ' + mod(t).toFixed(3) + ' mAOD · Q100_CC');
       if (t >= NOW) lines.push('Forecast  ' + base(t).toFixed(3) + ' ±' + bw(t).toFixed(2) + ' · +' + (t - NOW).toFixed(1) + 'h');
-      if (t >= NOW && t <= 54) lines.push('<img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
+      if (t >= NOW && t <= 54) lines.push('Flood IQ  ' + ai(t).toFixed(3) + ' mAOD');
       tip.innerHTML = lines.join('<br>'); hydrate(tip); tip.style.opacity = 1;
       var wr = s.parentElement.getBoundingClientRect();
       var left = px - wr.left + 12; if (left > wr.width - 260) left = px - wr.left - 250;
@@ -887,7 +882,7 @@
     var lg = [['Observed · gauge 2134 · 11:42', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-observed);stroke-width:1.5"/><circle cx="14" cy="5" r="2.5" style="fill:var(--series-observed)"/>'],
       ['Modelled · Q100_CC', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-modelled);stroke-width:1.5"/>'],
       ['Forecast · issued 11:00 · +24h', '<rect x="0" y="1" width="28" height="8" style="fill:var(--series-forecast-band)"/><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-forecast);stroke-width:1.5;stroke-dasharray:5 3"/>'],
-      ['<img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
+      ['Flood IQ estimate', '<line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/><circle cx="14" cy="5" r="2.5" style="fill:var(--surface-0);stroke:var(--agent-accent)"/>'],
       ['Missing — never interpolated', '<rect x="0" y="0" width="28" height="10" style="fill:var(--absence-inactive)"/>']];
     $('#hydroLegend').innerHTML = lg.map(function (l) { return '<span><svg viewBox="0 0 28 10" style="overflow:visible">' + l[1] + '</svg>' + l[0] + '</span>'; }).join('');
 
@@ -949,7 +944,7 @@
   function buildIQ(compact) {
     var w = h('div', { class: 'iq' + (compact ? '' : ' iq--card') });
     w.innerHTML =
-      '<div class="iq__head"><span class="t"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</span>' +
+      '<div class="iq__head"><span class="t">Flood IQ</span>' +
         '<button class="btn btn--ghost btn--sm">Roughness review ' + ico('down-arrow', 'ico--12') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="More">' + ico('ellipsis-hor') + '</button>' +
         '<button class="btn btn--ghost btn--icon btn--sm" aria-label="Full screen">' + ico('open-full') + '</button></div>' +
@@ -957,13 +952,13 @@
         '<div class="r">Credits <span class="mono">1,240</span> left · MCP <span class="mono">2</span> connected</div></div>' +
       '<div class="iq__msgs">' +
         '<div class="msg msg--me">Check roughness on the Ironbridge reach against the channel descriptions.</div>' +
-        '<div class="msg msg--agent"><div class="msg__who"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ<span class="cap">11:42</span></div>' +
+        '<div class="msg msg--agent"><div class="msg__who">Flood IQ<span class="cap">11:42</span></div>' +
           'Three river sections have Manning\'s <span class="mono">n</span> below the range for "winding, some weeds and stones". I\'d raise them to <span class="mono">0.040</span>.' +
           '<details><summary>Reasoning</summary><p>Compared survey photos and channel descriptions for <span class="mono">M012–M016</span> against Chow (1959) Table 5-6. Values of <span class="mono">0.035</span> sit at the lower bound for this class; peak stage at <span class="mono">M016</span> is sensitive (+<span class="mono">0.08 m</span> per <span class="mono">0.005</span>).</p></details>' +
           '<div class="proposal"><div class="proposal__h">Proposed change<span class="cap">3 units</span></div>' +
             '<div class="proposal__rows"><div><span>M012</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M014</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div><div><span>M016</span><span>n</span><span><span class="from">0.035</span> → <span class="to">0.040</span></span></div></div>' +
             '<div class="proposal__f"><button class="btn btn--ghost btn--sm" data-act="preview">' + ico('show-selected') + 'Preview on map</button><span class="spacer"></span><button class="btn btn--secondary btn--sm" data-act="reject">Reject</button><button class="btn btn--primary btn--sm" data-act="accept">Accept</button></div>' +
-            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
+            '<div class="proposal__done">' + ico('check', '', null) + '<span>Accepted · by Flood IQ · <span class="mono">11:43</span></span><span class="spacer" style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div>' +
           '</div>' +
           '<div class="follow"><span class="pulse"></span><span>Following agent</span><button class="btn btn--link" data-act="follow">Stop following</button></div>' +
         '</div>' +
@@ -987,7 +982,7 @@
       var v = input.value.trim(); if (!v) return; input.value = '';
       msgs.appendChild(h('div', { class: 'msg msg--me' }, esc(v)));
       var reply = h('div', { class: 'msg msg--agent' });
-      reply.innerHTML = '<div class="msg__who"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
+      reply.innerHTML = '<div class="msg__who">Flood IQ<span class="cap">now</span></div>That needs a sensitivity run on <span class="mono">Q100_CC</span>.' +
         '<div class="cost">' + ico('stopwatch') + '<span>Estimated cost</span><span class="mono">≈ 40 credits</span></div>' +
         '<div class="row" style="margin-top:8px;gap:4px;justify-content:flex-end"><button class="btn btn--secondary btn--sm">Cancel</button><button class="btn btn--primary btn--sm">Run · 40 credits</button></div>';
       msgs.appendChild(reply); hydrate(reply); msgs.scrollTop = msgs.scrollHeight;

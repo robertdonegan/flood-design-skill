@@ -348,7 +348,7 @@
       var lg = '<div class="chart-legend"><span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-observed);stroke-width:1.5"/><circle cx="14" cy="5" r="2.5" style="fill:var(--series-observed)"/></svg>Observed · ' + d.gauge.id + '</span>' +
         '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-modelled);stroke-width:1.5"/></svg>Modelled</span>' +
         (o.forecast ? '<span><svg viewBox="0 0 28 10"><rect x="0" y="1" width="28" height="8" style="fill:var(--series-forecast-band)"/><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--series-forecast);stroke-width:1.5;stroke-dasharray:5 3"/></svg>Forecast · issued ' + d.issued + ' · +' + (d.hours - d.now) + 'h</span>' : '') +
-        (o.ai ? '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/></svg><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ estimate</span>' : '') + '</div>';
+        (o.ai ? '<span><svg viewBox="0 0 28 10"><line x1="0" y1="5" x2="28" y2="5" style="stroke:var(--agent-accent);stroke-width:1.5;stroke-dasharray:1 3;stroke-linecap:round"/></svg>Flood IQ estimate</span>' : '') + '</div>';
       return '<div class="chart-head"><span class="t">Stage · ' + esc(d.gauge.name) + '</span><span class="mono muted">' + d.gauge.id + '</span><span class="cap">' + d.start + ' → ' + when(d.hours) + ' GMT</span></div>' + s + lg;
     }
   });
@@ -491,12 +491,12 @@
       var cls = d.state === 'accepted' ? ' is-accepted' : d.state === 'rejected' ? ' is-rejected' : '';
       return '<div class="iq__msgs" style="padding:0">' +
         '<div class="msg msg--me">' + esc(d.ask) + '</div>' +
-        '<div class="msg msg--agent"><div class="msg__who"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ<span class="cap">' + d.at + '</span></div>' + esc(d.reply) +
+        '<div class="msg msg--agent"><div class="msg__who">Flood IQ<span class="cap">' + d.at + '</span></div>' + esc(d.reply) +
         (o.reasoning ? '<details><summary>Reasoning</summary><p>' + esc(d.reasoning) + '</p></details>' : '') +
         '<div class="proposal' + cls + '"><div class="proposal__h">' + esc(d.changes[0].parameter) + '<span class="cap">' + d.changes.length + ' unit' + (d.changes.length > 1 ? 's' : '') + '</span></div>' +
         '<div class="proposal__rows">' + rows + '</div>' +
         '<div class="proposal__f"><button class="btn btn--ghost btn--sm" data-act="preview">' + ico('show-selected') + 'Preview</button><span class="spacer"></span><button class="btn btn--secondary btn--sm" data-act="reject">Reject</button><button class="btn btn--primary btn--sm" data-act="accept">Accept</button></div>' +
-        '<div class="proposal__done">' + ico('check') + '<span>Accepted · <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> by Flood IQ · <span class="mono">' + d.at + '</span></span><span style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div></div>' +
+        '<div class="proposal__done">' + ico('check') + '<span>Accepted · by Flood IQ · <span class="mono">' + d.at + '</span></span><span style="flex:1"></span><button class="btn btn--ghost btn--sm" data-act="undo">' + ico('undo') + 'Undo</button></div></div>' +
         (o.cost ? '<div class="cost">' + ico('stopwatch') + '<span>Re-run to confirm</span><span class="mono">≈ ' + d.credits + ' credits</span></div>' : '') +
         '</div></div>';
     },

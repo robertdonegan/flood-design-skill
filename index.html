@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flood Intelligence — Design System</title>
 <meta name="description" content="Flood Intelligence design system: tokens, type, colour, shell, components, map, time series, Flood IQ and icons for Flood Modeller, Flood Platform, Flood Alert, Flood Forecaster and Flood IQ.">
+<link rel="icon" type="image/svg+xml" href="site/favicon.svg">
 <script>
   // Apply the stored theme before first paint (System · Light · Dark; default System).
   // ?theme=light|dark|system overrides the stored choice (useful for review links).
@@ -31,7 +32,7 @@
 <!-- ============================ TOP NAV ============================ -->
 <header class="doc-top">
   <a class="doc-mark" href="#overview" aria-label="Flood Intelligence design system home">
-    <span class="doc-mark__logo"><i class="ico" data-i="layers"></i></span>
+    <span class="doc-mark__logo"><i class="ico" data-i="microscope"></i></span>
   </a>
   <nav class="crumbs" aria-label="Breadcrumb">
     <span class="hide-s">Jacobs</span><span class="crumbs__sep hide-s">›</span>
@@ -138,7 +139,7 @@
       <span class="badge badge--neutral">Dark-first · ships light + dark</span>
       <span class="badge badge--neutral">IBM Plex Sans · IBM Plex Mono</span>
       <span class="badge badge--neutral">Flood Icons · 16px grid</span>
-      <span class="badge badge--agent"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> Flood IQ</span>
+      <span class="badge badge--agent">Flood IQ</span>
     </div>
   </div>
 
@@ -600,11 +601,11 @@
           </div>
           <div class="doc-top__spacer"></div>
           <div class="sh-presence" aria-label="Collaborators">
-            <span class="avatar" style="--ring:var(--collab-1)">AK</span>
-            <span class="avatar" style="--ring:var(--collab-3)">JM</span>
+            <span class="avatar" style="--ring:var(--collab-1)">LW</span>
+            <span class="avatar" style="--ring:var(--collab-3)">DO</span>
           </div>
           <div class="input-wrap" style="width:200px"><i class="ico" data-i="search"></i><input placeholder="Search tools or locations" aria-label="Search tools or locations"></div>
-          <span class="avatar">RD</span>
+          <span class="avatar" aria-label="Robert Donegan"><i class="ico" data-i="microscope"></i></span>
         </div>
         <!-- rail -->
         <nav class="sh-rail" aria-label="Modes">
@@ -707,7 +708,7 @@
           <div class="sh-tabs" role="tablist" id="rightTabs">
             <button role="tab" aria-selected="true" data-tab="network">Network</button>
             <button role="tab" aria-selected="false" data-tab="inventory">Inventory</button>
-            <button role="tab" aria-selected="false" data-tab="iq"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</button>
+            <button role="tab" aria-selected="false" data-tab="iq">Flood IQ</button>
           </div>
           <div class="tabpanel" data-panel="network">
             <div class="input-wrap" style="margin-bottom:8px"><i class="ico" data-i="search"></i><input placeholder="Search units" aria-label="Search units"></div>
@@ -839,7 +840,7 @@
       <h4>Panel tabs — segmented, 24px</h4>
       <p class="prose prose--s">Active <code>--surface-2</code> + Medium.</p>
       <div class="sh-tabs" role="tablist" style="width:260px" data-seg>
-        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">Flood IQ</button>
+        <button role="tab" aria-selected="true">Network</button><button role="tab" aria-selected="false">Inventory</button><button role="tab" aria-selected="false">Flood IQ</button>
       </div>
     </div>
     <div>
@@ -905,7 +906,7 @@
       <span class="badge badge--info"><span class="pip"></span>Running</span>
       <span class="badge badge--warning"><span class="pip"></span>Check</span>
       <span class="badge badge--error"><span class="pip"></span>Failed</span>
-      <span class="badge badge--agent"><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">By Flood IQ</span>
+      <span class="badge badge--agent">By Flood IQ</span>
     </div>
   </div>
   <div class="specimen">
@@ -1104,7 +1105,7 @@
 <section id="cursors">
   <div class="eyebrow">28 · Map · <span class="mono">Cursor 4471:10116</span></div>
   <h2>Cursors &amp; collaboration</h2>
-  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
+  <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
   <div class="specimen">
     <div class="specimen__body specimen__body--canvas row" style="gap:40px" id="cursorRow"></div>
   </div>
@@ -1168,7 +1169,7 @@
       <table class="tbl tbl--doc">
         <thead><tr><th>Rule</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>Identity</td><td><img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> agent mark (the Flood IQ product symbol, <code>assets/logos/flood-iq.svg</code>) + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
+          <tr><td>Identity</td><td>agent mark (the Flood IQ product symbol, <code>assets/logos/flood-iq.svg</code>) + <code>--agent-accent</code>. Nothing else uses them. No sparkles or stars for AI anywhere.</td></tr>
           <tr><td>Proposed change</td><td>Dashed <code>--agent-border</code> card; before → after in Mono; scope count; Preview / Reject / Accept.</td></tr>
           <tr><td>Preview</td><td>Draws dashed <code>--agent-border</code> geometry on the map.</td></tr>
           <tr><td>Follow</td><td>Canvas pans to the agent cursor; any manual pan turns it off.</td></tr>
@@ -1246,7 +1247,7 @@
   <h2>Products</h2>
   <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
   <h3>Product marks</h3>
-  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour or redraw. One exception: the Flood IQ symbol doubles as the in-app agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16">.</p>
+  <p class="prose prose--s">Jacobs product symbols from <code>assets/logos/</code>. Use as supplied: top-nav mark 24px, menus 32px, start pages 48px+. Never recolour or redraw. One exception: the Flood IQ symbol doubles as the in-app agent mark .</p>
   <div class="specimen">
     <div class="specimen__bar">Symbols at 48 · 32 · 24 · 16<span class="spacer"></span><span class="mono">assets/logos/*.svg</span></div>
     <div class="specimen__body pmarks">
@@ -1346,7 +1347,7 @@
     <li><span><strong>Flood IQ standalone.</strong> Both embedded and standalone. Still open: whether standalone goes ahead, and scope.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Production stacks</strong> per product. To be supplied.</span><span class="badge badge--draft">Deferred</span></li>
     <li><span><strong>Icon stroke and sizes.</strong> 16×16 default; mono 1.5px. Icon repo README still says 24×24.</span><span class="badge badge--approved">Decided</span></li>
-    <li><span><strong>Flood IQ mark.</strong> In-app agent mark <img class="agent-mark" src="flood-intelligence-design-skill/flood-intelligence-design/assets/logos/flood-iq.svg" alt="Flood IQ" width="16" height="16"> = the Flood IQ product symbol, also used for product identity. Forecaster uses the Flood Cloud symbol.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Flood IQ mark.</strong> In-app agent mark = the Flood IQ product symbol, also used for product identity. Forecaster uses the Flood Cloud symbol.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Repo and licence.</strong> Robert Donegan, MIT.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Light tertiary text.</strong> Now <span class="mono">#666666</span>; <span class="mono">#999999</span> for icons and dividers only.</span><span class="badge badge--approved">Done</span></li>
     <li><span><strong>Light primary button.</strong> Now <code>--blue-900</code> <span class="mono">#2D52D2</span> (6.5:1).</span><span class="badge badge--approved">Done</span></li>
