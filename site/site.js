@@ -312,10 +312,11 @@
   var STOPS = range(1, 12).map(function (i) { return i * 100; });
   (function renderRamps() {
     var m = $('#modedRamps');
-    ['neutral', 'blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
+    if (m) ['neutral', 'blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
       ramp(m, '--' + f + '-100…1200', STOPS.map(function (s) { return '--' + f + '-' + s; }), STOPS, f === 'neutral' ? 'follows light/dark neutral ramp' : 'mirrors: dark N = light 1300−N');
     });
     var p = $('#primitiveRamps');
+    if (p) {
     ramp(p, '--ui-light-neutral-100…1200', STOPS.map(function (s) { return '--ui-light-neutral-' + s; }), STOPS);
     ramp(p, '--ui-dark-neutral-100…1200', STOPS.map(function (s) { return '--ui-dark-neutral-' + s; }), STOPS);
     var al = range(2, 12).map(function (i) { return i * 100; });
@@ -324,14 +325,17 @@
     ['blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
       ramp(p, '--ui-' + f + '-100…1200', STOPS.map(function (s) { return '--ui-' + f + '-' + s; }), STOPS);
     });
+    }
     var b = $('#brandRamps');
+    if (b) {
     ramp(b, '--brand-core', ['--brand-core-black', '--brand-core-white'], ['black', 'white']);
     ramp(b, '--brand-neutral-n1…n6', range(1, 6).map(function (i) { return '--brand-neutral-n' + i; }), range(1, 6).map(function (i) { return 'n' + i; }));
     ['blue', 'green', 'orange', 'purple', 'red', 'yellow'].forEach(function (f) {
       ramp(b, '--brand-' + f + '-p1…p4', range(1, 4).map(function (i) { return '--brand-' + f + '-p' + i; }), ['p1', 'p2', 'p3', 'p4']);
     });
+    }
     var d = $('#datavizCatalogue');
-    [['rag3', 3], ['rag5', 5], ['rag7', 7], ['rag9', 9], ['seqBlue5', 5], ['seqBlue9', 9], ['seqGreen5', 5], ['seqGreen9', 9], ['seqOrange5', 5], ['seqPurple5', 5], ['seqPurple9', 9], ['seqRed5', 5],
+    if (d) [['rag3', 3], ['rag5', 5], ['rag7', 7], ['rag9', 9], ['seqBlue5', 5], ['seqBlue9', 9], ['seqGreen5', 5], ['seqGreen9', 9], ['seqOrange5', 5], ['seqPurple5', 5], ['seqPurple9', 9], ['seqRed5', 5],
       ['cat6', 6], ['cat6light', 6], ['cat6dark', 6], ['cat8', 8], ['pastel6', 6],
       ['divBlueRed', 9], ['divBlueOrange', 9], ['divOrangeBlue', 9], ['divGreenRed', 9], ['divPurpleGreen', 9],
       ['blueGreen', 9], ['blueGreen5', 5], ['blueOrange', 9], ['blueOrange5', 5], ['greenPurple', 9], ['purpleGold', 9], ['purpleGold5', 5], ['purpleOrange', 9], ['tealRed', 9], ['yellowBlue', 9], ['yellowBlue5', 5]]

@@ -109,7 +109,7 @@ Neutrals do not mirror; they follow the light or dark neutral ramp.
 
 ### 4.4 Semantic roles
 
-Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = most raised), matching the Figma `surface/*` variables in both themes.
+Every ramp, with contrast and colour-vision checks, is in the Flood colour generator (https://robertdonegan.github.io/chroma-colour-generator/#view=flood). Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = most raised), matching the Figma `surface/*` variables in both themes.
 
 | Group | Tokens | Dark | Light |
 | --- | --- | --- | --- |
