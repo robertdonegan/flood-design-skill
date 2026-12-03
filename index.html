@@ -411,7 +411,7 @@
   <p class="prose">Shared with the Jacobs Experience Library and identical to AquaDNA. <strong>Never referenced by a component</strong> — shown here for lineage only. Low stop = light. Change them in the Experience Library and re-export, never here.</p>
   <div class="callout callout--draft">
     <i class="ico" data-i="warning"></i>
-    <div><strong>Dark-neutral extension (placeholder).</strong> v9 uses <span class="mono">#222222</span> for the shell. The shared ramp stops at <span class="mono">#272727</span>, so <span class="mono">n200 #222222</span>, <span class="mono">n300 #1C1C1C</span> and <span class="mono">n400 #161616</span> are added here until the official stops land.</div>
+    <div><strong>Two neutral ramps of twelve.</strong> Dark runs from the well <span class="mono">#161616</span>, through N1 <span class="mono">#333333</span> at 500, to N2 <span class="mono">#999999</span>. Light runs from <span class="mono">#FDFDFD</span> to <span class="mono">#B1B1B1</span>. AquaDNA and the Experience Library still use other values under the same names.</div>
   </div>
   <div id="primitiveRamps"></div>
   <h3>Brand primitives</h3>
@@ -818,7 +818,7 @@
 <section id="inputs">
   <div class="eyebrow">16 · Components · <span class="mono">Input Field 2059:11</span></div>
   <h2>Inputs</h2>
-  <p class="prose">24px, <code>--surface-3</code>, no border at rest, 1px <code>--border-focus</code> on focus. Visible label — no placeholder-only fields (search is the exception). Units as a suffix inside the field. Measured values and IDs in Mono, right-aligned. Validate on blur; the error stays until fixed.</p>
+  <p class="prose">24px, <code>--surface-3</code>, 1px <code>--border-secondary</code> at rest, 1px <code>--border-focus</code> on focus. Visible label — no placeholder-only fields (search is the exception). Units as a suffix inside the field. Measured values and IDs in Mono, right-aligned. Validate on blur; the error stays until fixed.</p>
   <div class="specimen">
     <div class="specimen__body">
       <div class="grid-4">
@@ -1338,7 +1338,7 @@
   <h2>Open questions</h2>
   <p class="prose">Each item is marked Draft in the skill. Answer, then remove the Draft marker.</p>
   <ol class="oq">
-    <li><span><strong>Extended dark greys.</strong> Keep placeholders <span class="mono">n200 #222222 · n300 #1C1C1C · n400 #161616</span> until official stops exist.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Neutral ramps.</strong> Two of twelve: dark <span class="mono">#161616 to #999999</span>, light <span class="mono">#FDFDFD to #B1B1B1</span>.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Moded ramps in code.</strong> Semantic-only in components (like AquaDNA). Moded ramps for data viz, code highlighting and docs; the playground lint fails a component that uses one.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>IBM Plex Mono for data.</strong> Adopted across v9 and every Flood app.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Radius scale.</strong> 2, then 4–32 in 4px steps. Confirm names match Figma <code>radius/*</code>.</span><span class="badge badge--approved">Decided</span></li>

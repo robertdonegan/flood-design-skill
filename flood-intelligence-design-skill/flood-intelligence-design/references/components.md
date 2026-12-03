@@ -53,14 +53,14 @@ One primary per view. In a dialog footer: secondary left, primary right.
 
 ### 2.2 Inputs
 
-- 24px high, `--surface-3`, no border at rest, 1px `--border-focus` on focus, `--radius-xs`.
+- 24px high, `--surface-3`, 1px `--border-secondary` at rest, 1px `--border-focus` on focus, `--radius-xs`.
 - Visible label above or left. No placeholder-only fields (search is the exception, with a search icon).
 - Units in a suffix inside the field (`m³/s`), not in the placeholder. Measured values and IDs in Mono, right-aligned.
 - Validate on blur. Error message below in `--state-error` with an icon; stays until fixed.
 
 ### 2.3 Tabs
 
-**Panel tabs:** segmented, 24px, active `--surface-2` + Medium. **Document tabs** (top nav): label + `×`, active tab on `--surface-0` joined to the canvas, unsaved dot `--edit-unsaved`.
+**Panel tabs:** segmented, 24px, active `--surface-2` + 1px `--border-secondary` + Medium. **Document tabs** (top nav): label + `×`, active tab on `--surface-0` joined to the canvas, unsaved dot `--edit-unsaved`.
 
 ### 2.4 Switch, checkbox, radio
 

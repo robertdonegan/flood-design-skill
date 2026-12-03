@@ -3,7 +3,7 @@
    Layer 1: primitives  (raw values, no meaning)
             Shared with the Jacobs Experience Library — the same
             primitives that drive AquaDNA. Do not fork them here,
-            except the clearly marked dark-neutral extension.
+            except the two neutral ramps, which are Flood's own.
    Layer 2: semantic    (Flood Intelligence roles — end of file)
    Layer 3: component   (framework variables — platform-mapping.md)
 
@@ -75,19 +75,19 @@
      12-stop ramps. Low stop = light. High stop = dark.
      Use these to build the semantic layer, not components. */
 
-  /* ui/light-neutral */
+  /* ui/light-neutral — twelve pale steps for surfaces and lines. Brand N3 to N6 sit here. */
   --ui-light-neutral-100: #FDFDFD;
   --ui-light-neutral-200: #FAFAFA;
   --ui-light-neutral-300: #F7F7F7;
   --ui-light-neutral-400: #F3F3F3;
   --ui-light-neutral-500: #ECECEC;
   --ui-light-neutral-600: #E5E5E5;
-  --ui-light-neutral-700: #D7D7D7;
-  --ui-light-neutral-800: #C8C8C8;
-  --ui-light-neutral-900: #B1B1B1;
-  --ui-light-neutral-1000: #999999;
-  --ui-light-neutral-1100: #666666;
-  --ui-light-neutral-1200: #333333;
+  --ui-light-neutral-700: #DEDEDE;
+  --ui-light-neutral-800: #D7D7D7;
+  --ui-light-neutral-900: #CFCFCF;
+  --ui-light-neutral-1000: #C8C8C8;
+  --ui-light-neutral-1100: #BCBCBC;
+  --ui-light-neutral-1200: #B1B1B1;
 
   /* ui/light-neutral/alpha  —  WHITE alpha. Use on a DARK surface. */
   --ui-light-neutral-alpha-200: rgba(255, 255, 255, 0.04);
@@ -102,28 +102,22 @@
   --ui-light-neutral-alpha-1100: rgba(255, 255, 255, 0.64);
   --ui-light-neutral-alpha-1200: rgba(255, 255, 255, 0.72);
 
-  /* ui/dark-neutral  —  Figma stop -100 is renamed n100 here, because a double dash is hard to read. Stop n100 is the darkest page surface. */
-  /* Flood Intelligence extension — deeper dark stops (DRAFT).
-     v9 uses #222222 as the shell, panel and canvas base, which sits
-     below the shared ramp. Replace these with the official values when
-     the extended dark-grey range lands in the Jacobs Experience Library. */
-  --ui-dark-neutral-n400: #161616;   /* DRAFT — deepest, e.g. full-screen media */
-  --ui-dark-neutral-n300: #1C1C1C;   /* DRAFT — sunken well inside the shell */
-  --ui-dark-neutral-n200: #222222;   /* DRAFT — v9 shell / panel / canvas base (sampled from Figma) */
-  --ui-dark-neutral-n100: #272727;
-  --ui-dark-neutral-0: #2D2D2D;
-  --ui-dark-neutral-100: #333333;
-  --ui-dark-neutral-200: #3B3B3B;
-  --ui-dark-neutral-300: #434343;
-  --ui-dark-neutral-400: #4B4B4B;
-  --ui-dark-neutral-500: #545454;
-  --ui-dark-neutral-600: #646464;
-  --ui-dark-neutral-700: #747474;
-  --ui-dark-neutral-800: #858585;
-  --ui-dark-neutral-900: #959595;
-  --ui-dark-neutral-1000: #A5A5A5;
-  --ui-dark-neutral-1100: #B6B6B6;
-  --ui-dark-neutral-1200: #C6C6C6;
+  /* ui/dark-neutral — twelve steps from the well, through brand N1, to brand N2.
+     Low stop = dark. Flood's own since 2026-12-03 (Pluto concept), as is the light
+     ramp above: the same names mean different greys in AquaDNA and in the Jacobs
+     Experience Library until those are updated. */
+  --ui-dark-neutral-100: #161616;    /* the well: map canvas and sunken areas, darkest part of the UI */
+  --ui-dark-neutral-200: #1C1C1C;
+  --ui-dark-neutral-300: #222222;    /* the shell: panels, top nav, rail, floating tools */
+  --ui-dark-neutral-400: #2D2D2D;
+  --ui-dark-neutral-500: #333333;    /* brand N1 */
+  --ui-dark-neutral-600: #3B3B3B;
+  --ui-dark-neutral-700: #434343;
+  --ui-dark-neutral-800: #4B4B4B;
+  --ui-dark-neutral-900: #545454;
+  --ui-dark-neutral-1000: #666666;
+  --ui-dark-neutral-1100: #7F7F7F;
+  --ui-dark-neutral-1200: #999999;   /* brand N2 */
 
   /* ui/dark-neutral/alpha  —  BLACK alpha. Use on a LIGHT surface. */
   --ui-dark-neutral-alpha-200: rgba(0, 0, 0, 0.04);
@@ -786,7 +780,8 @@
    Flood Modeller Figma variables (surface/*, text/*, border/*).
 
    Surface numbering is by elevation, not lightness:
-     surface-0  the shell: panels, rails, canvas background
+     surface-0  the shell: panels, rails, tools floating on the canvas
+     surface-sunken / -canvas  the well, darker than the shell
      surface-1  the most raised thing: popover, menu, floating toolbar
      surface-2  active tab, hovered row, pressed state on the shell
      surface-3  inputs and search fields
@@ -798,50 +793,50 @@
   color-scheme: dark;
 
   /* surface */
-  --surface-0:          var(--ui-dark-neutral-n200);  /* #222222 */
-  --surface-sunken:     var(--ui-dark-neutral-n300);
-  --surface-1:          var(--ui-dark-neutral-200);   /* #3B3B3B */
-  --surface-2:          var(--ui-dark-neutral-100);   /* #333333 */
-  --surface-3:          var(--ui-dark-neutral-300);   /* #434343 */
-  --surface-4:          var(--ui-dark-neutral-400);   /* #4B4B4B */
+  --surface-0:          var(--ui-dark-neutral-300);  /* #222222 */
+  --surface-sunken:     var(--ui-dark-neutral-100);  /* #161616 the well */
+  --surface-1:          var(--ui-dark-neutral-400);   /* #2D2D2D, so #434343 control edges show on it */
+  --surface-2:          var(--ui-dark-neutral-500);   /* #333333 */
+  --surface-3:          var(--ui-dark-neutral-500);   /* #333333, with a --border-secondary edge */
+  --surface-4:          var(--ui-dark-neutral-800);   /* #4B4B4B */
   --surface-1-invert:   var(--ui-light-neutral-200);
   --surface-hover:      var(--ui-light-neutral-alpha-200);
   --surface-pressed:    var(--ui-light-neutral-alpha-300);
   --surface-scrim:      var(--ui-dark-neutral-alpha-700);
   --surface-brand:      var(--ui-blue-700);           /* #468AF3 active tool / rail mode / active label. White text 3.39:1 — below AA, accepted designer exception (Q18) */
   --surface-selected:   var(--ui-blue-900);           /* #2D52D2 selected row / active simulation */
-  --surface-canvas:     var(--ui-dark-neutral-n200);  /* map with basemap off */
+  --surface-canvas:     var(--ui-dark-neutral-100);  /* #161616 the well: map with basemap off */
 
   /* action — FloodPrimaryButton / FloodDangerButton */
   --action-primary:         var(--blue-800);          /* #55C7FF */
   --action-primary-hover:   var(--blue-900);
   --action-primary-pressed: var(--blue-1000);
-  --action-primary-text:    var(--ui-dark-neutral-100);
+  --action-primary-text:    var(--ui-dark-neutral-500);
   --action-danger:          var(--red-800);           /* #FD747B */
   --action-danger-hover:    var(--red-900);
   --action-danger-pressed:  var(--red-1000);
-  --action-danger-text:     var(--ui-dark-neutral-100);
-  --action-disabled:        var(--neutral-600);
+  --action-danger-text:     var(--ui-dark-neutral-500);
+  --action-disabled:        var(--ui-dark-neutral-1000);
 
   /* text */
   --text-primary:       var(--ui-light-neutral-200);  /* #FAFAFA */
-  --text-secondary:     var(--ui-dark-neutral-1100);  /* #B6B6B6 */
-  --text-tertiary:      var(--ui-dark-neutral-1000);  /* #A5A5A5 */
-  --text-disabled:      var(--ui-dark-neutral-700);
-  --text-invert:        var(--ui-dark-neutral-100);
+  --text-secondary:     var(--ui-light-neutral-600);  /* #E5E5E5 */
+  --text-tertiary:      var(--ui-light-neutral-800);  /* #D7D7D7 */
+  --text-disabled:      var(--ui-dark-neutral-1100);
+  --text-invert:        var(--ui-dark-neutral-500);
   --text-on-brand:      var(--brand-core-white);
   --text-on-selected:   var(--brand-core-white);
   --text-link:          var(--ui-blue-600);
 
   /* border */
-  --border-primary:     var(--ui-dark-neutral-300);   /* #434343 */
-  --border-secondary:   var(--ui-dark-neutral-500);
+  --border-primary:     var(--ui-dark-neutral-500);   /* #333333 dividers */
+  --border-secondary:   var(--ui-dark-neutral-700);   /* #434343 control edges */
   --border-focus:       var(--brand-core-white);      /* Flood Component Library dark focus ring */
   --border-selected:    var(--ui-blue-700);
 
   /* icon */
   --icon-primary:       var(--ui-light-neutral-200);
-  --icon-secondary:     var(--ui-dark-neutral-1000);
+  --icon-secondary:     var(--ui-light-neutral-1000);
   --icon-active:        var(--brand-core-white);      /* on --surface-brand */
 
   /* system state — run, validation, file, licence */
@@ -863,10 +858,10 @@
   /* review / governance */
   --status-review:      var(--ui-orange-600);         /* PEER REVIEW pill */
   --status-approved:    var(--ui-green-700);
-  --status-draft:       var(--ui-dark-neutral-1000);
+  --status-draft:       var(--ui-light-neutral-1200);
 
   /* flood severity — RESERVED for flood risk to people. UK three-tier (EA / SEPA / NRW): Flood Alert · Flood Warning · Severe Flood Warning */
-  --severity-none:        var(--ui-dark-neutral-900);   /* no alerts in force */
+  --severity-none:        var(--ui-dark-neutral-1200);   /* no alerts in force */
   --severity-alert:       var(--ui-yellow-600);         /* Flood Alert: flooding possible */
   --severity-warning:     var(--ui-orange-600);         /* Flood Warning: flooding expected */
   --severity-severe:      var(--ui-red-600);            /* Severe Flood Warning: danger to life */
@@ -889,7 +884,7 @@
   /* Flood IQ agent mark = the Flood IQ product symbol (assets/logos/flood-iq.svg), used as supplied */
 
   /* map — network */
-  --map-link:           var(--ui-dark-neutral-1100);
+  --map-link:           var(--ui-light-neutral-1200);
   /* map units — FloodCalculationPoint (Flood Component Library 4471:9154).
      Theme-independent: units sit on the basemap, not the chrome, so they look the same in both themes. */
   --map-unit-fill:            var(--brand-core-white);
@@ -910,19 +905,19 @@
   --map-node-fill:      var(--map-unit-fill);             /* legacy aliases */
   --map-node-stroke:    var(--map-unit-stroke);
   --map-label:          var(--ui-light-neutral-200);
-  --map-label-halo:     var(--ui-dark-neutral-n200);
+  --map-label-halo:     var(--ui-dark-neutral-100);   /* same as --surface-canvas */
   --map-vertex:         var(--ui-blue-600);
   --map-hover:          var(--ui-light-neutral-alpha-500);
 
   /* icons — colour style. Mirrors Flood-Icons icons/tokens.json (source of truth); keep in sync */
   --fi-ink: var(--ui-light-neutral-400);
-  --fi-ink-soft: var(--ui-light-neutral-900);
+  --fi-ink-soft: var(--ui-light-neutral-1200);
   --fi-water: var(--ui-blue-600);
   --fi-water-deep: var(--ui-blue-800);
   --fi-water-light: var(--ui-blue-1000);
   --fi-water-pale: var(--ui-blue-1100);
-  --fi-structure: var(--ui-light-neutral-700);
-  --fi-surface-fill: var(--ui-light-neutral-1100);
+  --fi-structure: var(--ui-light-neutral-800);
+  --fi-surface-fill: var(--ui-dark-neutral-1000);
   --fi-orange: var(--ui-yellow-700);
   --fi-orange-deep: var(--ui-orange-700);
   --fi-yellow: var(--ui-yellow-400);
@@ -935,7 +930,7 @@
   --collab-3: var(--ui-blue-500);
   --collab-4: var(--ui-green-500);
   --collab-5: var(--ui-yellow-500);
-  --collab-label-text: var(--ui-dark-neutral-100);
+  --collab-label-text: var(--ui-dark-neutral-500);
 
   /* map — reach identity (categorical, max 6, then repeat with dash) */
   --reach-1: var(--dataviz-cat6light-4);
@@ -981,7 +976,7 @@
   /* typed absence in results */
   --absence-dry:          transparent;
   --absence-inactive:     var(--ui-light-neutral-alpha-300);
-  --absence-missing:      var(--ui-dark-neutral-700);
+  --absence-missing:      var(--ui-dark-neutral-1100);
   --absence-unstable:     var(--ui-red-600);
 
   /* elevation — floating over the map, and true overlays */
@@ -995,15 +990,15 @@
   --surface-0:          var(--ui-light-neutral-200);  /* #FAFAFA */
   --surface-sunken:     var(--ui-light-neutral-400);
   --surface-1:          var(--brand-core-white);      /* #FFFFFF */
-  --surface-2:          var(--ui-light-neutral-200);  /* #FAFAFA */
+  --surface-2:          var(--ui-light-neutral-400);  /* #F3F3F3, with a --border-secondary edge */
   --surface-3:          var(--ui-light-neutral-400);  /* #F3F3F3 */
   --surface-4:          var(--ui-light-neutral-600);  /* #E5E5E5 */
-  --surface-1-invert:   var(--ui-light-neutral-1200);
+  --surface-1-invert:   var(--ui-dark-neutral-500);
   --surface-hover:      var(--ui-dark-neutral-alpha-200);
   --surface-pressed:    var(--ui-dark-neutral-alpha-300);
   --surface-scrim:      var(--ui-dark-neutral-alpha-600);
   --surface-brand:      var(--brand-blue-p2);         /* #0A7DFF (v8) */
-  --surface-selected:   var(--ui-blue-100);
+  --surface-selected:   var(--ui-blue-800);           /* #3B6DE6, white text 4.65:1 */
   --surface-canvas:     var(--ui-light-neutral-300);
 
   --action-primary:         var(--blue-900);          /* #2D52D2 — 6.5:1 with light text (blue-800 was 4.46:1) */
@@ -1016,22 +1011,22 @@
   --action-danger-text:     var(--ui-light-neutral-200);
   --action-disabled:        var(--neutral-600);
 
-  --text-primary:       var(--ui-light-neutral-1200); /* #333333 */
-  --text-secondary:     var(--ui-light-neutral-1100); /* #666666 */
-  --text-tertiary:      var(--ui-light-neutral-1100); /* #666666 — #999 failed AA (2.7:1); #999 now icons/dividers only */
-  --text-disabled:      var(--ui-light-neutral-900);
+  --text-primary:       var(--ui-dark-neutral-500); /* #333333 */
+  --text-secondary:     var(--ui-dark-neutral-800);   /* #4B4B4B, borrowed from the dark ramp */
+  --text-tertiary:      var(--ui-dark-neutral-1000); /* #666666 — #999 failed AA (2.7:1); #999 is for dividers only */
+  --text-disabled:      var(--ui-light-neutral-1200);
   --text-invert:        var(--ui-light-neutral-200);
   --text-on-brand:      var(--brand-core-white);
-  --text-on-selected:   var(--ui-light-neutral-1200);
+  --text-on-selected:   var(--brand-core-white);
   --text-link:          var(--ui-blue-900);
 
   --border-primary:     var(--ui-light-neutral-600);  /* #E5E5E5 */
-  --border-secondary:   var(--ui-light-neutral-800);  /* #C8C8C8 */
+  --border-secondary:   var(--ui-light-neutral-1000);  /* #C8C8C8 */
   --border-focus:       var(--brand-blue-p2);
   --border-selected:    var(--brand-blue-p2);
 
-  --icon-primary:       var(--ui-light-neutral-1200);
-  --icon-secondary:     var(--ui-light-neutral-1000);
+  --icon-primary:       var(--ui-dark-neutral-500);
+  --icon-secondary:     var(--ui-dark-neutral-1100);   /* #7F7F7F, borrowed from the dark ramp */
   --icon-active:        var(--brand-core-white);
 
   --state-success:      var(--ui-green-900);
@@ -1050,9 +1045,9 @@
 
   --status-review:      var(--ui-orange-900);
   --status-approved:    var(--ui-green-900);
-  --status-draft:       var(--ui-light-neutral-1000);
+  --status-draft:       var(--ui-dark-neutral-1200);
 
-  --severity-none:        var(--ui-light-neutral-1000);
+  --severity-none:        var(--ui-dark-neutral-1200);
   --severity-alert:       var(--ui-yellow-900);
   --severity-warning:     var(--ui-orange-900);
   --severity-severe:      var(--ui-red-800);
@@ -1060,7 +1055,7 @@
   --severity-warning-bg:  var(--ui-orange-100);
   --severity-severe-bg:   var(--ui-red-100);
 
-  --series-observed:      var(--ui-light-neutral-1200);
+  --series-observed:      var(--ui-dark-neutral-500);
   --series-modelled:      var(--ui-blue-900);
   --series-forecast:      var(--ui-blue-900);
   --series-forecast-band: var(--ui-dark-neutral-alpha-300);
@@ -1071,20 +1066,20 @@
   --agent-border:       var(--ui-purple-400);
   --agent-cursor:       var(--ui-purple-900);
 
-  --map-link:           var(--ui-light-neutral-1100);
-  --map-label:          var(--ui-light-neutral-1200);
+  --map-link:           var(--ui-dark-neutral-1000);
+  --map-label:          var(--ui-dark-neutral-500);
   --map-label-halo:     var(--brand-core-white);
   --map-vertex:         var(--ui-blue-900);
   --map-hover:          var(--ui-dark-neutral-alpha-400);
 
   /* icons — colour style. Mirrors Flood-Icons icons/tokens.json (source of truth); keep in sync */
-  --fi-ink: var(--ui-light-neutral-1200);
-  --fi-ink-soft: var(--ui-light-neutral-1000);
+  --fi-ink: var(--ui-dark-neutral-500);
+  --fi-ink-soft: var(--ui-dark-neutral-1200);
   --fi-water: var(--brand-blue-p2);
   --fi-water-deep: var(--ui-blue-900);
   --fi-water-light: var(--ui-blue-300);
   --fi-water-pale: var(--ui-blue-100);
-  --fi-structure: var(--ui-light-neutral-1100);
+  --fi-structure: var(--ui-dark-neutral-1000);
   --fi-surface-fill: #E6E6E6;  /* off-ramp in tokens.json; nearest stop is light-neutral-600 #E5E5E5 */
   --fi-orange: var(--brand-orange-p1);
   --fi-orange-deep: var(--ui-orange-900);
@@ -1107,7 +1102,7 @@
   --reach-6: var(--dataviz-cat6-6);
 
   --absence-inactive:   var(--ui-dark-neutral-alpha-300);
-  --absence-missing:    var(--ui-light-neutral-900);
+  --absence-missing:    var(--ui-light-neutral-1200);
   --absence-unstable:   var(--ui-red-800);
 
   --shadow-float:   0 2px 8px var(--ui-dark-neutral-alpha-500);
@@ -1223,15 +1218,15 @@
     --surface-0:          var(--ui-light-neutral-200);  /* #FAFAFA */
     --surface-sunken:     var(--ui-light-neutral-400);
     --surface-1:          var(--brand-core-white);      /* #FFFFFF */
-    --surface-2:          var(--ui-light-neutral-200);  /* #FAFAFA */
+    --surface-2:          var(--ui-light-neutral-400);  /* #F3F3F3, with a --border-secondary edge */
     --surface-3:          var(--ui-light-neutral-400);  /* #F3F3F3 */
     --surface-4:          var(--ui-light-neutral-600);  /* #E5E5E5 */
-    --surface-1-invert:   var(--ui-light-neutral-1200);
+    --surface-1-invert:   var(--ui-dark-neutral-500);
     --surface-hover:      var(--ui-dark-neutral-alpha-200);
     --surface-pressed:    var(--ui-dark-neutral-alpha-300);
     --surface-scrim:      var(--ui-dark-neutral-alpha-600);
     --surface-brand:      var(--brand-blue-p2);         /* #0A7DFF (v8) */
-    --surface-selected:   var(--ui-blue-100);
+    --surface-selected:   var(--ui-blue-800);           /* #3B6DE6, white text 4.65:1 */
     --surface-canvas:     var(--ui-light-neutral-300);
 
     --action-primary:         var(--blue-900);          /* #2D52D2 — 6.5:1 with light text (blue-800 was 4.46:1) */
@@ -1244,22 +1239,22 @@
     --action-danger-text:     var(--ui-light-neutral-200);
     --action-disabled:        var(--neutral-600);
 
-    --text-primary:       var(--ui-light-neutral-1200); /* #333333 */
-    --text-secondary:     var(--ui-light-neutral-1100); /* #666666 */
-    --text-tertiary:      var(--ui-light-neutral-1100); /* #666666 — #999 failed AA (2.7:1); #999 now icons/dividers only */
-    --text-disabled:      var(--ui-light-neutral-900);
+    --text-primary:       var(--ui-dark-neutral-500); /* #333333 */
+    --text-secondary:     var(--ui-dark-neutral-800);   /* #4B4B4B, borrowed from the dark ramp */
+    --text-tertiary:      var(--ui-dark-neutral-1000); /* #666666 — #999 failed AA (2.7:1); #999 is for dividers only */
+    --text-disabled:      var(--ui-light-neutral-1200);
     --text-invert:        var(--ui-light-neutral-200);
     --text-on-brand:      var(--brand-core-white);
-    --text-on-selected:   var(--ui-light-neutral-1200);
+    --text-on-selected:   var(--brand-core-white);
     --text-link:          var(--ui-blue-900);
 
     --border-primary:     var(--ui-light-neutral-600);  /* #E5E5E5 */
-    --border-secondary:   var(--ui-light-neutral-800);  /* #C8C8C8 */
+    --border-secondary:   var(--ui-light-neutral-1000);  /* #C8C8C8 */
     --border-focus:       var(--brand-blue-p2);
     --border-selected:    var(--brand-blue-p2);
 
-    --icon-primary:       var(--ui-light-neutral-1200);
-    --icon-secondary:     var(--ui-light-neutral-1000);
+    --icon-primary:       var(--ui-dark-neutral-500);
+    --icon-secondary:     var(--ui-dark-neutral-1100);   /* #7F7F7F, borrowed from the dark ramp */
     --icon-active:        var(--brand-core-white);
 
     --state-success:      var(--ui-green-900);
@@ -1278,9 +1273,9 @@
 
     --status-review:      var(--ui-orange-900);
     --status-approved:    var(--ui-green-900);
-    --status-draft:       var(--ui-light-neutral-1000);
+    --status-draft:       var(--ui-dark-neutral-1200);
 
-    --severity-none:        var(--ui-light-neutral-1000);
+    --severity-none:        var(--ui-dark-neutral-1200);
     --severity-alert:       var(--ui-yellow-900);
     --severity-warning:     var(--ui-orange-900);
     --severity-severe:      var(--ui-red-800);
@@ -1288,7 +1283,7 @@
     --severity-warning-bg:  var(--ui-orange-100);
     --severity-severe-bg:   var(--ui-red-100);
 
-    --series-observed:      var(--ui-light-neutral-1200);
+    --series-observed:      var(--ui-dark-neutral-500);
     --series-modelled:      var(--ui-blue-900);
     --series-forecast:      var(--ui-blue-900);
     --series-forecast-band: var(--ui-dark-neutral-alpha-300);
@@ -1299,20 +1294,20 @@
     --agent-border:       var(--ui-purple-400);
     --agent-cursor:       var(--ui-purple-900);
 
-    --map-link:           var(--ui-light-neutral-1100);
-    --map-label:          var(--ui-light-neutral-1200);
+    --map-link:           var(--ui-dark-neutral-1000);
+    --map-label:          var(--ui-dark-neutral-500);
     --map-label-halo:     var(--brand-core-white);
     --map-vertex:         var(--ui-blue-900);
     --map-hover:          var(--ui-dark-neutral-alpha-400);
 
     /* icons — colour style. Mirrors Flood-Icons icons/tokens.json (source of truth); keep in sync */
-    --fi-ink: var(--ui-light-neutral-1200);
-    --fi-ink-soft: var(--ui-light-neutral-1000);
+    --fi-ink: var(--ui-dark-neutral-500);
+    --fi-ink-soft: var(--ui-dark-neutral-1200);
     --fi-water: var(--brand-blue-p2);
     --fi-water-deep: var(--ui-blue-900);
     --fi-water-light: var(--ui-blue-300);
     --fi-water-pale: var(--ui-blue-100);
-    --fi-structure: var(--ui-light-neutral-1100);
+    --fi-structure: var(--ui-dark-neutral-1000);
     --fi-surface-fill: #E6E6E6;  /* off-ramp in tokens.json; nearest stop is light-neutral-600 #E5E5E5 */
     --fi-orange: var(--brand-orange-p1);
     --fi-orange-deep: var(--ui-orange-900);
@@ -1335,7 +1330,7 @@
     --reach-6: var(--dataviz-cat6-6);
 
     --absence-inactive:   var(--ui-dark-neutral-alpha-300);
-    --absence-missing:    var(--ui-light-neutral-900);
+    --absence-missing:    var(--ui-light-neutral-1200);
     --absence-unstable:   var(--ui-red-800);
 
     --shadow-float:   0 2px 8px var(--ui-dark-neutral-alpha-500);

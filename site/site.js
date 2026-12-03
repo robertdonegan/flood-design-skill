@@ -219,14 +219,14 @@
 
   var SEMANTIC = [
     ['Surface', 'Elevation order: 0 = shell · 1 = most raised', [
-      ['--surface-0', 'Shell, panels, rails, canvas'], ['--surface-sunken', 'Sunken well inside the shell'], ['--surface-1', 'Popover, menu, floating toolbar'],
+      ['--surface-0', 'Shell, panels, rails, floating tools'], ['--surface-sunken', 'The well: sunken areas'], ['--surface-1', 'Popover, menu, floating toolbar'],
       ['--surface-2', 'Active tab, hovered row'], ['--surface-3', 'Inputs, search'], ['--surface-4', 'Pressed, dragging'],
       ['--surface-1-invert', 'Tooltip'], ['--surface-hover', 'Hover wash'], ['--surface-pressed', 'Pressed wash'], ['--surface-scrim', 'Modal scrim'],
-      ['--surface-brand', 'Active tool / rail mode — icon only (3:1)'], ['--surface-selected', 'Selected row, active simulation'], ['--surface-canvas', 'Map with basemap off']]],
+      ['--surface-brand', 'Active tool / rail mode — icon only (3:1)'], ['--surface-selected', 'Selected row, active simulation'], ['--surface-canvas', 'The well: map with basemap off']]],
     ['Text', null, [
       ['--text-primary', 'Body, values'], ['--text-secondary', 'Labels, section titles'], ['--text-tertiary', 'Provenance, IDs at edges'], ['--text-disabled', 'Disabled'],
       ['--text-invert', 'On tooltip / invert surface'], ['--text-on-brand', 'On --surface-brand'], ['--text-on-selected', 'On --surface-selected'], ['--text-link', 'Inline links']]],
-    ['Border', null, [['--border-primary', 'Dividers, docked edges'], ['--border-secondary', 'Secondary button, checkbox'], ['--border-focus', 'Focus ring'], ['--border-selected', 'Selected on map + table']]],
+    ['Border', null, [['--border-primary', 'Dividers, docked edges'], ['--border-secondary', 'Control edges: input, active tab, button, checkbox'], ['--border-focus', 'Focus ring'], ['--border-selected', 'Selected on map + table']]],
     ['Icon', null, [['--icon-primary', 'Default icon'], ['--icon-secondary', 'Quiet icon, chevrons'], ['--icon-active', 'On --surface-brand']]],
     ['Action', 'FloodPrimaryButton · FloodDangerButton', [
       ['--action-primary', 'One main action per view'], ['--action-primary-hover', ''], ['--action-primary-pressed', ''], ['--action-primary-text', ''],
@@ -317,8 +317,7 @@
     });
     var p = $('#primitiveRamps');
     ramp(p, '--ui-light-neutral-100…1200', STOPS.map(function (s) { return '--ui-light-neutral-' + s; }), STOPS);
-    var dn = ['n400', 'n300', 'n200', 'n100', '0'].concat(STOPS);
-    ramp(p, '--ui-dark-neutral-n400…1200', dn.map(function (s) { return '--ui-dark-neutral-' + s; }), dn, 'n200–n400 = draft extension');
+    ramp(p, '--ui-dark-neutral-100…1200', STOPS.map(function (s) { return '--ui-dark-neutral-' + s; }), STOPS);
     var al = range(2, 12).map(function (i) { return i * 100; });
     ramp(p, '--ui-light-neutral-alpha-200…1200 (white α, for dark)', al.map(function (s) { return '--ui-light-neutral-alpha-' + s; }), al);
     ramp(p, '--ui-dark-neutral-alpha-200…1200 (black α, for light)', al.map(function (s) { return '--ui-dark-neutral-alpha-' + s; }), al);
