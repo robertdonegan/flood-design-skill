@@ -19,7 +19,7 @@ Every Flood Intelligence product is built on this frame. Products switch zones o
 └────┴───────────┴───────────────────────────────────────────────┴────────────┘
 ```
 
-All zones sit on `--surface-0`. Docked zones are separated by a 1px `--border-primary` line, never by a shadow or a different background.
+All docked zones sit on `--surface-0`; the canvas is the well, `--surface-canvas`, the darkest part of the UI. Docked zones are separated by a 1px `--border-primary` line, never by a shadow or a different background.
 
 ---
 

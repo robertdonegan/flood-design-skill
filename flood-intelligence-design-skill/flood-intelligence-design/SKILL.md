@@ -91,7 +91,7 @@ Rows are 28px. Inputs, small buttons and section headers are 24px. Regular butto
 
 1. Space alone.
 2. A 1px `--border-primary` divider — between docked panels and the canvas, between panel sections.
-3. A surface step — `--surface-2` active tab, `--surface-3` input.
+3. A surface step — `--surface-2` active tab, `--surface-3` input, each with a 1px `--border-secondary` edge. The canvas is the well (`--surface-canvas`), darker than the shell.
 4. A floating surface over the map — `--surface-0` or `--surface-1`, `--shadow-float`, and a corner radius that grows with its size: `--radius-float-s` 2px (tooltips, tool rails, context toolbars, legends, menus, popovers), `--radius-float-m` 4px (dialogs, modals), `--radius-float-l` 8px (large floating objects). Inner corners never exceed the container's (`references/tokens.md` §5).
 5. A scrim and an overlay — modal dialogs only.
 
@@ -213,7 +213,7 @@ One icon family across the suite: **Flood Icons** (`robertdonegan.github.io/Floo
 
 - **`references/products.md`** — each product: users, primary job, zone contents, product-only exceptions.
 - **`references/layout.md`** — the suite shell: zones, sizes, floating tools, footer, layout modes, Figma node IDs.
-- **`references/tokens.md`** — lineage of tokens, fonts, type scale, primitives, moded ramps, the dark-neutral extension, semantic roles, space, radius, elevation, motion, data ramps.
+- **`references/tokens.md`** — lineage of tokens, fonts, type scale, primitives, moded ramps, the neutral ramps, semantic roles, space, radius, elevation, motion, data ramps.
 - **`references/components.md`** — Flood Component Library parts, map units and reaches, panels, tables, dialogs, results, time series, Flood IQ panel, absence states, checklist.
 - **`references/iconography.md`** — the Flood Products icon set: grid, stroke, states, categories, naming.
 - **`references/platform-mapping.md`** — React prototype, plain HTML/CSS, Figma, production handoff.

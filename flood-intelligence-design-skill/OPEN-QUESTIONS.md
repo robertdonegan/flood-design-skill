@@ -3,7 +3,7 @@
 Each item is marked DRAFT in the skill. Answer, then remove the DRAFT marker.
 
 ## Foundations
-1. ~~**Extended dark greys.**~~ **Decided: keep the placeholders** until the official stops exist in the Jacobs Experience Library. v9 base `n200 #222222` (from Figma), with `n300 #1C1C1C` and `n400 #161616` as placeholders. When the stops are published, update the three values in `assets/tokens.css` and `references/tokens.md` §4.2. Everything that uses them follows automatically.
+1. ~~**Extended dark greys.**~~ **Decided (3 December 2026): two neutral ramps of twelve**, dark #161616 to #999999 and light #FDFDFD to #B1B1B1. The `n` stops are gone. Follow-up: bring the Jacobs Experience Library, the Figma variables and AquaDNA into line, because the same stop names now mean different greys there. Detail in `references/tokens.md` §4.2.
 2. ~~**Moded ramps in code.**~~ **Decided: semantic-only in components** (like AquaDNA). Moded ramps are for data visualisation, code highlighting and documentation; a missing role becomes a new semantic token. Original question: The Component Library mirrors chromatic stops in dark (dark N = light 1300−N). OK to expose `--blue-800` etc. to components as a fallback layer, or semantic-only (like AquaDNA)?
 3. ~~**IBM Plex Mono for data.**~~ **Decided: adopt.** v9 and every Flood app set IDs, values, coordinates, timestamps and units' numbers in IBM Plex Mono (the Mono rule in `SKILL.md` §2.3). v8 screens move over as they are touched.
 4. ~~**Radius scale.**~~ **Decided: 2, then 4–32 in 4px steps** (`xxs 2 · xs 4 · s 8 · m 12 · l 16 · xl 20 · xxl 24 · xxxl 28 · 4xl 32 · round`). Working chrome stays at 2–8; 12–20 for large surfaces; 24–32 outside the working app. Confirm the token names match the Figma `radius/*` variables when they are added.
@@ -28,7 +28,7 @@ Each item is marked DRAFT in the skill. Answer, then remove the DRAFT marker.
 15. ~~Repo and licence.~~ **Decided: owner Robert Donegan, MIT licence** (same as AquaDNA). `LICENSE` added.
 
 ## Contrast findings (WCAG 2 ratio, checked against the token values)
-16. ~~**Light `--text-tertiary` #999999 = 2.73:1.**~~ **Done:** light tertiary text is now #666666 (light-neutral-1100). #999999 kept for icons and dividers only.
+16. ~~**Light `--text-tertiary` #999999 = 2.73:1.**~~ **Done:** light tertiary text is now #666666 (dark-neutral-1000). #999999 kept for dividers only (icons moved to #7F7F7F on 3 December 2026).
 17. ~~**Light primary button 4.46:1.**~~ **Done:** light `--action-primary` is now `--blue-900` #2D52D2 (6.5:1), hover blue-1000, pressed blue-1100. Dark unchanged.
 18. ~~**White on `--surface-brand`**~~ **Decided (designer decision): option B** — 12px white text is allowed on `--surface-brand` for short active-state labels, as an accepted exception below WCAG AA (3.39:1 dark / 3.90:1 light; APCA Lc 66 / 71). Scope and conformance note in `references/tokens.md` §4.5. The contrast audit keeps flagging it on purpose.
-Passing: dark text primary/secondary/tertiary on #222 (15.2 / 7.9 / 6.5), dark primary button (6.6), dark danger button (4.8), white on selected #2D52D2 (6.5).
+Passing: dark text primary/secondary/tertiary on #222 (15.2 / 12.6 / 11.1), dark primary button (6.6), dark danger button (4.8), white on selected (dark #2D52D2 6.5, light #3B6DE6 4.65).

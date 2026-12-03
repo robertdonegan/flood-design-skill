@@ -9,9 +9,9 @@ Exact values for Flood Intelligence. Read this before you write any CSS. Copy `a
 | Jacobs brand guidelines | `--brand-*` colours, Chronos, logo | — |
 | Jacobs Experience Library | `--ui-*` 12-stop ramps, alpha ramps, type scale, spacing, radius, elevation | `a3NzpsehBOsz1AK3m28Emp` (Foundation `18:197`) |
 | Flood Component Library | Moded ramps (`--blue-800`), component tokens | `YsHyI56NPyZt6pEo3YR0Y1` |
-| This skill | Semantic roles, the dark-neutral extension (draft), domain tokens | — |
+| This skill | Semantic roles, the two neutral ramps, domain tokens | — |
 
-The `--ui-*` and `--brand-*` primitives are **identical** to AquaDNA's. Never edit them here — change them in the Experience Library and re-export.
+Except for the two neutral ramps (§4.2), the `--ui-*` and `--brand-*` primitives are **identical** to AquaDNA's. Never edit them here — change them in the Experience Library and re-export.
 
 ## 1. Architecture — four layers
 
@@ -72,21 +72,23 @@ Single-line controls use line-height 1 (Figma 100%) and get their height from pa
 
 ### 4.1 Primitive ramps (shared)
 
-`--ui-light-neutral-100…1200`, `--ui-dark-neutral-n100, 0, 100…1200`, `--ui-{blue,green,yellow,orange,red,purple}-100…1200`, white and black alpha ramps. Low stop = light. See `assets/tokens.css`.
+`--ui-light-neutral-100…1200`, `--ui-dark-neutral-100…1200`, `--ui-{blue,green,yellow,orange,red,purple}-100…1200`, white and black alpha ramps. Low stop = light, except dark neutral, where low stop = dark. See `assets/tokens.css`.
 
 **Alpha naming:** `--ui-light-neutral-alpha-*` is *white* alpha for a *dark* surface; `--ui-dark-neutral-alpha-*` is *black* alpha for a *light* surface.
 
-### 4.2 Dark-neutral extension — placeholder (official stops not yet created)
+### 4.2 Neutral ramps and the well
 
-v9 uses **#222222** for the shell, panels and canvas. The shared ramp stops at #272727 (`n100`). Until the extended dark greys land in the Experience Library, this file adds:
+Two ramps of twelve, official for Flood since 3 December 2026 (Pluto concept, Figma `1:3`). They do not overlap, and each brand neutral sits in exactly one: N1 and N2 in dark, N3 to N6 in light.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--ui-dark-neutral-n200` | `#222222` | v9 base (sampled from Figma) |
-| `--ui-dark-neutral-n300` | `#1C1C1C` | sunken well (placeholder) |
-| `--ui-dark-neutral-n400` | `#161616` | deepest (placeholder) |
+| | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 | 1100 | 1200 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dark | `161616` | `1C1C1C` | `222222` | `2D2D2D` | `333333` | `3B3B3B` | `434343` | `4B4B4B` | `545454` | `666666` | `7F7F7F` | `999999` |
+| Light | `FDFDFD` | `FAFAFA` | `F7F7F7` | `F3F3F3` | `ECECEC` | `E5E5E5` | `DEDEDE` | `D7D7D7` | `CFCFCF` | `C8C8C8` | `BCBCBC` | `B1B1B1` |
 
-Replace these values when the library is updated; the semantic layer will follow automatically.
+- **Dark** starts at the well, `dark-neutral-100` #161616 (canvas and sunken areas, the darkest part of the UI). The shell is `dark-neutral-300` #222222. N1 #333333 is 500.
+- **Light** is for surfaces, lines and disabled text. Light-theme text borrows from the dark ramp: `--text-primary` is `dark-neutral-500`.
+- Stops go in 100s, twelve at most. No half stops and no `n` stops.
+- **These names differ from AquaDNA and the Jacobs Experience Library**, where `dark-neutral-100` is still #333333 and the ramps have other values. Do not copy a neutral primitive between the systems by name. The Experience Library and the Figma variables still need this change.
 
 ### 4.3 Moded ramps
 
@@ -100,26 +102,28 @@ The Flood Component Library's interface collection has Light and Dark modes. **I
 | `--red-800` | `#CC334F` | `#FD747B` |
 | `--green-400` | `#87ECC0` | `#0A8058` |
 | `--orange-100` | `#FFECD8` | `#922700` |
-| `--neutral-100` | `#FDFDFD` | `#333333` |
-| `--neutral-600` | `#E5E5E5` | `#646464` |
+| `--neutral-100` | `#FDFDFD` | `#161616` |
+| `--neutral-600` | `#E5E5E5` | `#3B3B3B` |
 
 Neutrals do not mirror; they follow the light or dark neutral ramp.
 
 ### 4.4 Semantic roles
 
-Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = most raised), matching the Figma `surface/*` variables in both themes.
+Every ramp, with contrast and colour-vision checks, is in the Flood colour generator (https://robertdonegan.github.io/chroma-colour-generator/#view=flood). Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = most raised), matching the Figma `surface/*` variables in both themes.
 
 | Group | Tokens | Dark | Light |
 | --- | --- | --- | --- |
-| Surface | `--surface-0` shell/panels/canvas | `#222222` | `#FAFAFA` |
-| | `--surface-1` popover, menu, floating | `#3B3B3B` | `#FFFFFF` |
-| | `--surface-2` active tab, hover row | `#333333` | `#FAFAFA` |
-| | `--surface-3` input, search | `#434343` | `#F3F3F3` |
+| Surface | `--surface-0` shell, panels, floating tools | `#222222` | `#FAFAFA` |
+| | `--surface-canvas` the well: map with basemap off | `#161616` | `#F7F7F7` |
+| | `--surface-sunken` the well: sunken areas | `#161616` | `#F3F3F3` |
+| | `--surface-1` popover, menu, floating | `#2D2D2D` | `#FFFFFF` |
+| | `--surface-2` active tab, hover row | `#333333` | `#F3F3F3` |
+| | `--surface-3` input, search | `#333333` | `#F3F3F3` |
 | | `--surface-4` pressed | `#4B4B4B` | `#E5E5E5` |
 | | `--surface-brand` active tool / rail mode / active label (white text: accepted exception, §4.5) | `#468AF3` | `#0A7DFF` |
-| | `--surface-selected` selected row, active simulation | `#2D52D2` | `#DEF8FF` |
-| Text | `--text-primary / -secondary / -tertiary / -disabled / -invert` | `#FAFAFA / #B6B6B6 / #A5A5A5 / #747474 / #333333` | `#333333 / #666666 / #666666* / #B1B1B1 / #FAFAFA` |
-| Border | `--border-primary / -secondary / -focus / -selected` | `#434343 / #545454 / #FFFFFF / #468AF3` | `#E5E5E5 / #C8C8C8 / #0A7DFF / #0A7DFF` |
+| | `--surface-selected` selected row, active simulation | `#2D52D2` | `#3B6DE6` |
+| Text | `--text-primary / -secondary / -tertiary / -disabled / -invert` | `#FAFAFA / #E5E5E5 / #D7D7D7 / #7F7F7F / #333333` | `#333333 / #4B4B4B / #666666* / #B1B1B1 / #FAFAFA` |
+| Border | `--border-primary / -secondary / -focus / -selected` | `#333333 / #434343 / #FFFFFF / #468AF3` | `#E5E5E5 / #C8C8C8 / #0A7DFF / #0A7DFF` |
 | Action | `--action-primary(-hover/-pressed/-text)`, `--action-danger(...)`, `--action-disabled` | `#55C7FF` + dark text (`--blue-800`) | `#2D52D2` + light text (`--blue-900`) |
 | State | `--state-success / -warning / -error / -info` + `-bg` | software states | |
 | Editing | `--edit-active / -fill / -pending / -unsaved` | orange family | |
@@ -132,7 +136,13 @@ Full list in `assets/tokens.css`. Surface numbering is by **elevation** (1 = mos
 | Results | `--results-depth-1…5`, `-velocity-1…5`, `-hazard-*`, `-diff-1…9` | | |
 | Absence | `--absence-dry / -inactive / -missing / -unstable` | | |
 
-\* In light, tertiary text shares #666666 with secondary so it passes AA; tell them apart by size and placement (tertiary is smaller and sits at the edges). #999999 stays available for icons (`--icon-secondary`) and dividers, never for text.
+\* Light tertiary #666666 passes AA everywhere but drops under APCA Lc 75 on the well and on inputs; use secondary text there. #999999 is for dividers only: as an icon it was 2.73:1, so `--icon-secondary` is now #7F7F7F.
+
+`--border-primary` is for dividers; `--border-secondary` is the edge of controls (inputs, active tab, buttons). Figma's `border/border-primary` is still #434343, so inputs and tabs bound to it must move to `border/border-secondary`.
+
+Dark secondary and tertiary text reach APCA Lc 75 on the well, shell, inputs and `--surface-1`. They sit close to primary, so keep the hierarchy with size and placement.
+
+Light `--surface-selected` is #3B6DE6 (blue-800), the brightest Flood blue on which white text passes WCAG AA (4.65:1) and APCA Lc 75.
 
 The light primary button uses `--blue-900`, one stop darker than dark mode's `--blue-800`, because #3B6DE6 with light text was 4.46:1.
 
@@ -145,7 +155,7 @@ Theme switch: every product ships light and dark. The user chooses **System · L
 - Scope: short active-state labels only (one to three words). Never body text, values, data, links or form text.
 - Keep the second signal: the active item must also differ by weight (Medium) or an icon, so the state reads even if the text is hard to read.
 - The contrast audit keeps reporting this pair as a fail; that is intentional, so the exception stays visible.
-- Conformance note: a product that must claim WCAG 2.x AA cannot use this exception; use `--surface-selected` + `--text-on-selected` there (6.46:1 dark, 11.4:1 light).
+- Conformance note: a product that must claim WCAG 2.x AA cannot use this exception; use `--surface-selected` + `--text-on-selected` there (6.46:1 dark, 4.65:1 light).
 
 ### 4.6 Colour space — OKLCH first
 

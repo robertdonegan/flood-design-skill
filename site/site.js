@@ -219,14 +219,14 @@
 
   var SEMANTIC = [
     ['Surface', 'Elevation order: 0 = shell · 1 = most raised', [
-      ['--surface-0', 'Shell, panels, rails, canvas'], ['--surface-sunken', 'Sunken well inside the shell'], ['--surface-1', 'Popover, menu, floating toolbar'],
+      ['--surface-0', 'Shell, panels, rails, floating tools'], ['--surface-sunken', 'The well: sunken areas'], ['--surface-1', 'Popover, menu, floating toolbar'],
       ['--surface-2', 'Active tab, hovered row'], ['--surface-3', 'Inputs, search'], ['--surface-4', 'Pressed, dragging'],
       ['--surface-1-invert', 'Tooltip'], ['--surface-hover', 'Hover wash'], ['--surface-pressed', 'Pressed wash'], ['--surface-scrim', 'Modal scrim'],
-      ['--surface-brand', 'Active tool / rail mode — icon only (3:1)'], ['--surface-selected', 'Selected row, active simulation'], ['--surface-canvas', 'Map with basemap off']]],
+      ['--surface-brand', 'Active tool / rail mode — icon only (3:1)'], ['--surface-selected', 'Selected row, active simulation'], ['--surface-canvas', 'The well: map with basemap off']]],
     ['Text', null, [
       ['--text-primary', 'Body, values'], ['--text-secondary', 'Labels, section titles'], ['--text-tertiary', 'Provenance, IDs at edges'], ['--text-disabled', 'Disabled'],
       ['--text-invert', 'On tooltip / invert surface'], ['--text-on-brand', 'On --surface-brand'], ['--text-on-selected', 'On --surface-selected'], ['--text-link', 'Inline links']]],
-    ['Border', null, [['--border-primary', 'Dividers, docked edges'], ['--border-secondary', 'Secondary button, checkbox'], ['--border-focus', 'Focus ring'], ['--border-selected', 'Selected on map + table']]],
+    ['Border', null, [['--border-primary', 'Dividers, docked edges'], ['--border-secondary', 'Control edges: input, active tab, button, checkbox'], ['--border-focus', 'Focus ring'], ['--border-selected', 'Selected on map + table']]],
     ['Icon', null, [['--icon-primary', 'Default icon'], ['--icon-secondary', 'Quiet icon, chevrons'], ['--icon-active', 'On --surface-brand']]],
     ['Action', 'FloodPrimaryButton · FloodDangerButton', [
       ['--action-primary', 'One main action per view'], ['--action-primary-hover', ''], ['--action-primary-pressed', ''], ['--action-primary-text', ''],
@@ -312,27 +312,30 @@
   var STOPS = range(1, 12).map(function (i) { return i * 100; });
   (function renderRamps() {
     var m = $('#modedRamps');
-    ['neutral', 'blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
+    if (m) ['neutral', 'blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
       ramp(m, '--' + f + '-100…1200', STOPS.map(function (s) { return '--' + f + '-' + s; }), STOPS, f === 'neutral' ? 'follows light/dark neutral ramp' : 'mirrors: dark N = light 1300−N');
     });
     var p = $('#primitiveRamps');
+    if (p) {
     ramp(p, '--ui-light-neutral-100…1200', STOPS.map(function (s) { return '--ui-light-neutral-' + s; }), STOPS);
-    var dn = ['n400', 'n300', 'n200', 'n100', '0'].concat(STOPS);
-    ramp(p, '--ui-dark-neutral-n400…1200', dn.map(function (s) { return '--ui-dark-neutral-' + s; }), dn, 'n200–n400 = draft extension');
+    ramp(p, '--ui-dark-neutral-100…1200', STOPS.map(function (s) { return '--ui-dark-neutral-' + s; }), STOPS);
     var al = range(2, 12).map(function (i) { return i * 100; });
     ramp(p, '--ui-light-neutral-alpha-200…1200 (white α, for dark)', al.map(function (s) { return '--ui-light-neutral-alpha-' + s; }), al);
     ramp(p, '--ui-dark-neutral-alpha-200…1200 (black α, for light)', al.map(function (s) { return '--ui-dark-neutral-alpha-' + s; }), al);
     ['blue', 'green', 'yellow', 'orange', 'red', 'purple'].forEach(function (f) {
       ramp(p, '--ui-' + f + '-100…1200', STOPS.map(function (s) { return '--ui-' + f + '-' + s; }), STOPS);
     });
+    }
     var b = $('#brandRamps');
+    if (b) {
     ramp(b, '--brand-core', ['--brand-core-black', '--brand-core-white'], ['black', 'white']);
     ramp(b, '--brand-neutral-n1…n6', range(1, 6).map(function (i) { return '--brand-neutral-n' + i; }), range(1, 6).map(function (i) { return 'n' + i; }));
     ['blue', 'green', 'orange', 'purple', 'red', 'yellow'].forEach(function (f) {
       ramp(b, '--brand-' + f + '-p1…p4', range(1, 4).map(function (i) { return '--brand-' + f + '-p' + i; }), ['p1', 'p2', 'p3', 'p4']);
     });
+    }
     var d = $('#datavizCatalogue');
-    [['rag3', 3], ['rag5', 5], ['rag7', 7], ['rag9', 9], ['seqBlue5', 5], ['seqBlue9', 9], ['seqGreen5', 5], ['seqGreen9', 9], ['seqOrange5', 5], ['seqPurple5', 5], ['seqPurple9', 9], ['seqRed5', 5],
+    if (d) [['rag3', 3], ['rag5', 5], ['rag7', 7], ['rag9', 9], ['seqBlue5', 5], ['seqBlue9', 9], ['seqGreen5', 5], ['seqGreen9', 9], ['seqOrange5', 5], ['seqPurple5', 5], ['seqPurple9', 9], ['seqRed5', 5],
       ['cat6', 6], ['cat6light', 6], ['cat6dark', 6], ['cat8', 8], ['pastel6', 6],
       ['divBlueRed', 9], ['divBlueOrange', 9], ['divOrangeBlue', 9], ['divGreenRed', 9], ['divPurpleGreen', 9],
       ['blueGreen', 9], ['blueGreen5', 5], ['blueOrange', 9], ['blueOrange5', 5], ['greenPurple', 9], ['purpleGold', 9], ['purpleGold5', 5], ['purpleOrange', 9], ['tealRed', 9], ['yellowBlue', 9], ['yellowBlue5', 5]]

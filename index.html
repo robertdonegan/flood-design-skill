@@ -68,8 +68,7 @@
     <a href="#typography">Typography</a>
     <a href="#colour-semantic">Colour · semantic roles</a>
     <a href="#colour-meaning">Colour · meaning</a>
-    <a href="#colour-moded">Colour · moded ramps</a>
-    <a href="#colour-primitive">Colour · primitives</a>
+    <a href="#colour-ramps">Colour · ramps and palettes</a>
     <a href="#dataviz">Data visualisation</a>
     <a href="#spacing">Spacing &amp; sizes</a>
     <a href="#radius">Radius</a>
@@ -396,32 +395,22 @@
   </div>
 </section>
 
-<!-- ============================ COLOUR — MODED ============================ -->
-<section id="colour-moded">
-  <div class="eyebrow">06 · Foundations · Layer 1c</div>
-  <h2>Colour · moded ramps</h2>
-  <p class="prose">The Flood Component Library's interface collection has Light and Dark modes. <strong>Chromatic stops mirror in dark: dark stop N = light stop (1300 − N)</strong>, so <code>--blue-800</code> keeps the role "strong fill that carries text" in both themes. Neutrals don't mirror; they follow the light or dark neutral ramp. <strong>Components never use these</strong>: they are for data visualisation, code highlighting and documentation. If a component needs a colour with no semantic role, add a semantic token.</p>
-  <div id="modedRamps"></div>
-</section>
-
-<!-- ============================ COLOUR — PRIMITIVES ============================ -->
-<section id="colour-primitive">
-  <div class="eyebrow">07 · Foundations · Layer 1a</div>
-  <h2>Colour · primitives</h2>
-  <p class="prose">Shared with the Jacobs Experience Library and identical to AquaDNA. <strong>Never referenced by a component</strong> — shown here for lineage only. Low stop = light. Change them in the Experience Library and re-export, never here.</p>
-  <div class="callout callout--draft">
-    <i class="ico" data-i="warning"></i>
-    <div><strong>Dark-neutral extension (placeholder).</strong> v9 uses <span class="mono">#222222</span> for the shell. The shared ramp stops at <span class="mono">#272727</span>, so <span class="mono">n200 #222222</span>, <span class="mono">n300 #1C1C1C</span> and <span class="mono">n400 #161616</span> are added here until the official stops land.</div>
+<!-- ============================ COLOUR — RAMPS ============================ -->
+<section id="colour-ramps">
+  <div class="eyebrow">06 · Foundations · Layers 1a and 1c</div>
+  <h2>Colour · ramps and palettes</h2>
+  <p class="prose">The primitive, brand and moded ramps live in the <strong>Flood colour generator</strong>, which reads this skill's <code>tokens.css</code>. It shows every step with its OKLCH and hex values, WCAG 2 and APCA contrast, colour-vision checks and the dark-mode mirror, and builds new palettes from them. Components never use these ramps directly: use a semantic role above.</p>
+  <div class="tool-links">
+    <a class="tool-link" href="https://robertdonegan.github.io/chroma-colour-generator/#view=flood" target="_blank" rel="noopener"><strong>Finalised Flood steps</strong><span>Interface ramps, data-vis families, brand and neutral colours</span></a>
+    <a class="tool-link" href="https://robertdonegan.github.io/chroma-colour-generator/#view=neutrals" target="_blank" rel="noopener"><strong>Neutrals</strong><span>The well, shell, dividers and text, by role, in both themes</span></a>
+    <a class="tool-link" href="https://robertdonegan.github.io/chroma-colour-generator/#view=contrast" target="_blank" rel="noopener"><strong>Contrast and new palettes</strong><span>Generate in OKLCH, then check WCAG 2, APCA and colour vision</span></a>
   </div>
-  <div id="primitiveRamps"></div>
-  <h3>Brand primitives</h3>
-  <p class="prose prose--s">Logo, marketing and the brand action colours only. The brand blues are <strong>not</strong> on the <code>--ui-blue</code> ramp.</p>
-  <div id="brandRamps"></div>
+  <p class="prose prose--s">Low stop = light, except the dark neutral ramp, where low stop = dark. Chromatic moded ramps mirror in dark (dark N = light 1300 − N). The two neutral ramps are Flood's own: the same stop names hold other greys in AquaDNA and the Jacobs Experience Library.</p>
 </section>
 
 <!-- ============================ DATA VIZ ============================ -->
 <section id="dataviz">
-  <div class="eyebrow">08 · Foundations</div>
+  <div class="eyebrow">07 · Foundations</div>
   <h2>Data visualisation</h2>
   <p class="prose">Select a ramp by <strong>data type</strong>, never by preference. Never mix families in one chart; the midpoint of a diverging ramp stays on the baseline; colour is never the only signal. Axis values, tooltips and legends in Mono, always with the unit.</p>
 
@@ -468,14 +457,13 @@
   </table>
   </div>
 
-  <h3>Experience Library dataviz ramps</h3>
-  <p class="prose prose--s">The full catalogue every Flood token chains to. Pass/fail bands: ramp size = number of bands.</p>
-  <div id="datavizCatalogue"></div>
+  <h3>All data-vis ramps</h3>
+  <p class="prose prose--s">Every Experience Library ramp these tokens chain to, with contrast and colour-vision checks, is in the <a href="https://robertdonegan.github.io/chroma-colour-generator/#view=flood" target="_blank" rel="noopener">Flood colour generator</a> under Flood steps → Data visualisation.</p>
 </section>
 
 <!-- ============================ SPACING ============================ -->
 <section id="spacing">
-  <div class="eyebrow">09 · Foundations</div>
+  <div class="eyebrow">08 · Foundations</div>
   <h2>Spacing &amp; sizes</h2>
   <p class="prose">Spacing carries meaning. Tight is one fact; medium is the same group; wide is a new group; vast is a new context.</p>
   <div class="grid-2">
@@ -503,7 +491,7 @@
 
 <!-- ============================ RADIUS ============================ -->
 <section id="radius">
-  <div class="eyebrow">10 · Foundations</div>
+  <div class="eyebrow">09 · Foundations</div>
   <h2>Radius</h2>
   <p class="prose"><strong>Radius grows with the size of the surface.</strong> 2, then 4–32 in 4px steps. Working chrome stays at 2–8; floating containers follow the float scale below. Large surfaces (sheets, start-page cards, media tiles) use 12–20. 24–32 is for splash, sign-in and marketing — <strong>never inside the working app</strong> (dashed below).</p>
   <div class="radius-grid" id="radiusScale"></div>
@@ -523,7 +511,7 @@
 
 <!-- ============================ ELEVATION ============================ -->
 <section id="elevation">
-  <div class="eyebrow">11 · Foundations</div>
+  <div class="eyebrow">10 · Foundations</div>
   <h2>Elevation &amp; containers</h2>
   <p class="prose">Prefer the top of the list. <strong>Docked panels never get a shadow.</strong> Anything that floats over the map always does, because the map is a busy, unknown background.</p>
   <div class="tbl-wrap">
@@ -565,7 +553,7 @@
 
 <!-- ============================ MOTION ============================ -->
 <section id="motion">
-  <div class="eyebrow">12 · Foundations</div>
+  <div class="eyebrow">11 · Foundations</div>
   <h2>Motion</h2>
   <p class="prose">Ease-out, short and quiet. No spring, bounce or parallax. Respect <code>prefers-reduced-motion</code>: drop to opacity only. The results animator is data, not UI motion — it ignores this rule but must always have a pause control.</p>
   <div class="specimen">
@@ -581,7 +569,7 @@
 
 <!-- ============================ SHELL ============================ -->
 <section id="shell">
-  <div class="eyebrow">13 · Layout</div>
+  <div class="eyebrow">12 · Layout</div>
   <h2>Suite shell</h2>
   <p class="prose">Every Flood app uses the same zones: <strong>top navigation, side rail, left panel, canvas with floating tools, right panel, footer</strong>. Products switch zones on or off and fill them differently; they never invent a new frame. All zones sit on <code>--surface-0</code>, separated by a 1px <code>--border-primary</code> line. This is a live Flood Modeller v9 example: units use the library tiles and Flood Icons glyphs — click selects, Shift/Ctrl-click adds, Alt-click removes, Esc or an empty spot on the map clears; the network table stays in sync.</p>
 
@@ -745,7 +733,7 @@
 </section>
 
 <section id="responsive">
-  <div class="eyebrow">14 · Layout</div>
+  <div class="eyebrow">13 · Layout</div>
   <h2>Sizes &amp; layout modes</h2>
   <div class="grid-2">
     <div>
@@ -774,7 +762,7 @@
 
 <!-- ============================ BUTTONS ============================ -->
 <section id="buttons">
-  <div class="eyebrow">15 · Components · <span class="mono">Button 340:66412</span></div>
+  <div class="eyebrow">14 · Components · <span class="mono">Button 340:66412</span></div>
   <h2>Buttons</h2>
   <p class="prose"><code>Flood{Primary,Secondary,Ghost,Danger}Button</code> + <code>12px</code> variants and <code>FloodUnstyledLink</code>. <strong>One primary per view.</strong> In a dialog footer: secondary left, primary right. Radius <code>--radius-xs</code>.</p>
   <div class="specimen">
@@ -816,9 +804,9 @@
 
 <!-- ============================ INPUTS ============================ -->
 <section id="inputs">
-  <div class="eyebrow">16 · Components · <span class="mono">Input Field 2059:11</span></div>
+  <div class="eyebrow">15 · Components · <span class="mono">Input Field 2059:11</span></div>
   <h2>Inputs</h2>
-  <p class="prose">24px, <code>--surface-3</code>, no border at rest, 1px <code>--border-focus</code> on focus. Visible label — no placeholder-only fields (search is the exception). Units as a suffix inside the field. Measured values and IDs in Mono, right-aligned. Validate on blur; the error stays until fixed.</p>
+  <p class="prose">24px, <code>--surface-3</code>, 1px <code>--border-secondary</code> at rest, 1px <code>--border-focus</code> on focus. Visible label — no placeholder-only fields (search is the exception). Units as a suffix inside the field. Measured values and IDs in Mono, right-aligned. Validate on blur; the error stays until fixed.</p>
   <div class="specimen">
     <div class="specimen__body">
       <div class="grid-4">
@@ -837,7 +825,7 @@
 
 <!-- ============================ TABS ============================ -->
 <section id="tabs">
-  <div class="eyebrow">17 · Components · <span class="mono">Tabs 429:62605</span></div>
+  <div class="eyebrow">16 · Components · <span class="mono">Tabs 429:62605</span></div>
   <h2>Tabs</h2>
   <div class="grid-2">
     <div>
@@ -862,7 +850,7 @@
 
 <!-- ============================ TOGGLES ============================ -->
 <section id="toggles">
-  <div class="eyebrow">18 · Components · <span class="mono">Switch 4418:119907 · Checkbox 4418:128159 · Radio 4420:477</span></div>
+  <div class="eyebrow">17 · Components · <span class="mono">Switch 4418:119907 · Checkbox 4418:128159 · Radio 4420:477</span></div>
   <h2>Switch · checkbox · radio</h2>
   <p class="prose">Switch (24×12) for on/off state that takes effect immediately — Active simulation, layer visibility in compact lists. Checkbox (12px, <code>--radius-xxs</code>) for selection and visibility in trees. <strong>Never a switch inside a form that has a Save button.</strong></p>
   <div class="specimen">
@@ -894,7 +882,7 @@
 
 <!-- ============================ BADGES ============================ -->
 <section id="badges">
-  <div class="eyebrow">19 · Components · <span class="mono">Badge 2076:8078</span></div>
+  <div class="eyebrow">18 · Components · <span class="mono">Badge 2076:8078</span></div>
   <h2>Badges, status &amp; severity</h2>
   <p class="prose">Pill, <code>--fs-xxs</code> Medium uppercase. Colour the value, icon or ring — not the whole row.</p>
   <div class="specimen">
@@ -929,7 +917,7 @@
 
 <!-- ============================ MENUS ============================ -->
 <section id="menus">
-  <div class="eyebrow">20 · Components · <span class="mono">Tooltip 4418:123757</span></div>
+  <div class="eyebrow">19 · Components · <span class="mono">Tooltip 4418:123757</span></div>
   <h2>Menus, pickers &amp; tooltips</h2>
   <p class="prose"><code>--surface-1</code>, <code>--radius-s</code>, <code>--shadow-float</code>, 4px padding, 28px rows, 16px icon + label + optional shortcut (Mono, tertiary). A picker adds search on top and a type caption under each name. Escape closes and returns focus.</p>
   <div class="specimen">
@@ -960,7 +948,7 @@
 
 <!-- ============================ DIALOGS ============================ -->
 <section id="dialogs">
-  <div class="eyebrow">21 · Components</div>
+  <div class="eyebrow">20 · Components</div>
   <h2>Dialogs</h2>
   <p class="prose">One bounded task. 24px padding, 16px SemiBold title, footer right-aligned. A destructive confirm states the action in the title, the consequence in the body, and labels the danger button with the verb — never "OK". <strong>Never a modal inside a modal.</strong></p>
   <div class="specimen">
@@ -985,7 +973,7 @@
 
 <!-- ============================ FEEDBACK ============================ -->
 <section id="feedback">
-  <div class="eyebrow">22 · Components · <span class="mono">Notification 3821:1448 · Progress 2209:7310</span></div>
+  <div class="eyebrow">21 · Components · <span class="mono">Notification 3821:1448 · Progress 2209:7310</span></div>
   <h2>Feedback</h2>
   <p class="prose">Errors are inline, stay on screen, name the cause and the affected item, and offer one recovery action. <strong>Toasts only for "Saved" or "Copied"</strong> — never for an error, failed run, alert or model change. Loading: thin bar + <span class="mono">LOADING…</span>, no illustrated skeletons. Empty: one line and one action, no illustration.</p>
   <div class="specimen">
@@ -1010,7 +998,7 @@
 
 <!-- ============================ TREE ============================ -->
 <section id="tree">
-  <div class="eyebrow">23 · Components</div>
+  <div class="eyebrow">22 · Components</div>
   <h2>Tree</h2>
   <p class="prose">28px rows, 16px indent. Row = chevron · type icon · label · right control. Hover <code>--surface-hover</code>; selected <code>--surface-selected</code>. The active simulation adds an <span class="badge badge--active">Active</span> badge and a switch. Click rows to select; click chevrons to expand.</p>
   <div class="specimen">
@@ -1020,7 +1008,7 @@
 
 <!-- ============================ TABLE ============================ -->
 <section id="table">
-  <div class="eyebrow">24 · Components</div>
+  <div class="eyebrow">23 · Components</div>
   <h2>Table</h2>
   <p class="prose">Header 28px, sticky. Rows 28px, a line between <strong>groups only</strong> — no zebra, no vertical rules. Numbers Mono, right-aligned, same decimals per column, unit in the header. Selected row adds a 1px <code>--border-selected</code> outline when also selected on the map. Absent values are typed.</p>
   <div class="specimen">
@@ -1033,7 +1021,7 @@
 
 <!-- ============================ PROPERTIES ============================ -->
 <section id="properties">
-  <div class="eyebrow">25 · Components</div>
+  <div class="eyebrow">24 · Components</div>
   <h2>Properties</h2>
   <p class="prose">Label–value pairs in a <code>&lt;dl&gt;</code>: label <code>--text-secondary</code> left, value Mono right, 24px rows. Editable values become inputs on click. Group with section headers.</p>
   <div class="specimen">
@@ -1061,7 +1049,7 @@
 
 <!-- ============================ RUN STATUS ============================ -->
 <section id="run-status">
-  <div class="eyebrow">26 · Components</div>
+  <div class="eyebrow">25 · Components</div>
   <h2>Run status</h2>
   <p class="prose">Queued · Running n% · Complete · Failed · Cancelled. Elapsed in Mono; warnings and errors counted at the top of the log. Failed runs stay visible with the first error and one recovery action.</p>
   <div class="specimen">
@@ -1077,7 +1065,7 @@
 
 <!-- ============================ MAP UNITS ============================ -->
 <section id="map-units">
-  <div class="eyebrow">27 · Map · <span class="mono">FloodCalculationPoint 4471:9154</span></div>
+  <div class="eyebrow">26 · Map · <span class="mono">FloodCalculationPoint 4471:9154</span></div>
   <h2>Calculation points</h2>
   <p class="prose">A unit is a small <strong>tile that carries the Flood Icons colour glyph for its type</strong>: the glyph says <em>what</em> the unit is, the tile says <em>what state</em> it is in. Units sit on the basemap, so they look the same in dark and light (<code>--map-unit-*</code> tokens never change with the theme).</p>
   <div class="grid-3">
@@ -1107,7 +1095,7 @@
 
 <!-- ============================ CURSORS ============================ -->
 <section id="cursors">
-  <div class="eyebrow">28 · Map · <span class="mono">Cursor 4471:10116</span></div>
+  <div class="eyebrow">27 · Map · <span class="mono">Cursor 4471:10116</span></div>
   <h2>Cursors &amp; collaboration</h2>
   <p class="prose">Three kinds, never confused. <strong>Local</strong> is never coloured. <strong>Collaborator</strong> uses that user's <code>--collab-n</code> hue for the whole session, with a name tag. <strong>Flood IQ</strong> uses <code>--agent-cursor</code> plus the agent mark — never a collaborator hue. Their selection is a 1px outline in their hue, never the orange edit ring.</p>
   <div class="specimen">
@@ -1118,7 +1106,7 @@
 
 <!-- ============================ TIME SERIES ============================ -->
 <section id="timeseries">
-  <div class="eyebrow">29 · Data</div>
+  <div class="eyebrow">28 · Data</div>
   <h2>Time series &amp; hydrograph</h2>
   <p class="prose">Observed solid with filled points; modelled solid; forecast <strong>dashed after now</strong> with an uncertainty band; AI-derived dotted with hollow points. A vertical <strong>NOW</strong> line separates past from future. Thresholds are labelled dashed lines. A gap is never interpolated. Hover the chart.</p>
   <div class="specimen">
@@ -1140,7 +1128,7 @@
 
 <!-- ============================ LONG SECTION ============================ -->
 <section id="long-section">
-  <div class="eyebrow">30 · Data</div>
+  <div class="eyebrow">29 · Data</div>
   <h2>Long section</h2>
   <p class="prose">Chainage on x (Mono, m), level on y (mAOD). Bed solid, banks dashed, water surface filled to bed in <code>--results-depth-3</code>. Units as ticks with IDs. Linked to the map: hovering a chainage highlights the unit.</p>
   <div class="specimen">
@@ -1150,7 +1138,7 @@
 
 <!-- ============================ ABSENCE ============================ -->
 <section id="absence">
-  <div class="eyebrow">31 · Data</div>
+  <div class="eyebrow">30 · Data</div>
   <h2>Typed absence</h2>
   <p class="prose">An empty value has a type. Never a blank. "Why is this empty?" must be answerable in one hover. Never interpolate across a gap.</p>
   <div class="grid-4">
@@ -1163,7 +1151,7 @@
 
 <!-- ============================ FLOOD IQ ============================ -->
 <section id="flood-iq">
-  <div class="eyebrow">32 · Flood IQ · <span class="badge badge--draft">Draft hue</span></div>
+  <div class="eyebrow">31 · Flood IQ · <span class="badge badge--draft">Draft hue</span></div>
   <h2>Flood IQ — agent panel</h2>
   <p class="prose">Lives in the right panel as the <strong>last tab in every product</strong>, expandable to full screen; the standalone chatbot reuses every part in the canvas column. <strong>Flood IQ proposes, the person disposes:</strong> one colour, one mark, one cursor; every change previewed (dashed <code>--agent-border</code>), attributed and undoable; reasoning collapsed by default; credit cost shown before an expensive action; permissions always visible.</p>
   <div class="row row--top" style="gap:32px">
@@ -1200,7 +1188,7 @@
 
 <!-- ============================ ICONS ============================ -->
 <section id="icons">
-  <div class="eyebrow">33 · Assets · <a href="https://robertdonegan.github.io/Flood-Icons/" class="mono">robertdonegan.github.io/Flood-Icons</a></div>
+  <div class="eyebrow">32 · Assets · <a href="https://robertdonegan.github.io/Flood-Icons/" class="mono">robertdonegan.github.io/Flood-Icons</a></div>
   <h2>Iconography</h2>
   <p class="prose">One family across the suite: <strong>Flood Icons</strong> (npm <code>flood-icons-fi</code>). <strong>16×16 grid</strong>; mono-line 1.5px with round caps and joins, <code>currentColor</code>; full colour uses <code>--fi-*</code> token fills only. Export 12/20/24/32 from the tool, never by hand. Never mix in another library. Icon-only only in rails and toolbars, always with a tooltip.</p>
 
@@ -1247,7 +1235,7 @@
 
 <!-- ============================ PRODUCTS ============================ -->
 <section id="products">
-  <div class="eyebrow">34 · Products</div>
+  <div class="eyebrow">33 · Products</div>
   <h2>Products</h2>
   <p class="prose">Same shell, tokens, components, icons and Flood IQ panel. Products differ in content, not grammar. Entries marked Draft are assumptions until product references are shared.</p>
   <h3>Product marks</h3>
@@ -1284,7 +1272,7 @@
 
 <!-- ============================ ANTI-PATTERNS ============================ -->
 <section id="anti-patterns">
-  <div class="eyebrow">35 · Review</div>
+  <div class="eyebrow">34 · Review</div>
   <h2>Anti-patterns — never do</h2>
   <ul class="anti">
     <li><i class="ico" data-i="cancel"></i>No hex, rgb or named colour in a component. No <code>--ui-*</code> or <code>--brand-*</code> in a component.</li>
@@ -1306,7 +1294,7 @@
 
 <!-- ============================ CONTRAST ============================ -->
 <section id="contrast">
-  <div class="eyebrow">36 · Review</div>
+  <div class="eyebrow">35 · Review</div>
   <h2>Contrast audit — APCA first</h2>
   <p class="prose"><strong>APCA leads.</strong> Every pair is scored in APCA lightness contrast (<span class="mono">Lc</span>, the WCAG 3 candidate method), which accounts for polarity, font size and weight, and dark mode better than a ratio. <strong>WCAG 2 is a subset check</strong>: a pair must also meet the WCAG 2.x AA ratio, which stays the conformance baseline. Values are computed live from the tokens for the <strong>current theme</strong>; switch the theme to audit the other.</p>
   <div class="apca-tiers">
@@ -1325,7 +1313,7 @@
 
 <!-- ============================ CHECKLIST ============================ -->
 <section id="checklist" hidden>
-  <div class="eyebrow">37 · Review</div>
+  <div class="eyebrow">36 · Review</div>
   <h2>Checklist</h2>
   <p class="prose">Before you deliver. Ticks are saved in this browser so you can work through a review.</p>
   <div class="progress-line"><div class="progress progress--success"><span id="checkBar"></span></div><span class="mono" id="checkCount">0 / 0</span><button class="btn btn--ghost btn--sm" id="checkReset">Reset</button></div>
@@ -1334,11 +1322,11 @@
 
 <!-- ============================ OPEN QUESTIONS ============================ -->
 <section id="open-questions" hidden>
-  <div class="eyebrow">38 · Review · OPEN-QUESTIONS.md</div>
+  <div class="eyebrow">37 · Review · OPEN-QUESTIONS.md</div>
   <h2>Open questions</h2>
   <p class="prose">Each item is marked Draft in the skill. Answer, then remove the Draft marker.</p>
   <ol class="oq">
-    <li><span><strong>Extended dark greys.</strong> Keep placeholders <span class="mono">n200 #222222 · n300 #1C1C1C · n400 #161616</span> until official stops exist.</span><span class="badge badge--approved">Decided</span></li>
+    <li><span><strong>Neutral ramps.</strong> Two of twelve: dark <span class="mono">#161616 to #999999</span>, light <span class="mono">#FDFDFD to #B1B1B1</span>.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Moded ramps in code.</strong> Semantic-only in components (like AquaDNA). Moded ramps for data viz, code highlighting and docs; the playground lint fails a component that uses one.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>IBM Plex Mono for data.</strong> Adopted across v9 and every Flood app.</span><span class="badge badge--approved">Decided</span></li>
     <li><span><strong>Radius scale.</strong> 2, then 4–32 in 4px steps. Confirm names match Figma <code>radius/*</code>.</span><span class="badge badge--approved">Decided</span></li>

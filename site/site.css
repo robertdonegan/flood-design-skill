@@ -124,6 +124,11 @@ ul.prose li { margin-bottom: var(--spacing-xs); }
 .callout .ico { color: var(--state-info); margin-top: 1px; }
 .callout--draft { background: var(--state-warning-bg); }
 .callout--draft .ico { color: var(--state-warning); }
+.tool-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--spacing-m); margin: var(--spacing-l) 0; }
+.tool-link { display: flex; flex-direction: column; gap: var(--spacing-xs); padding: var(--spacing-m) var(--spacing-l); border: 1px solid var(--border-secondary); border-radius: var(--radius-xs); color: var(--text-primary); text-decoration: none; }
+.tool-link span { color: var(--text-secondary); font-size: var(--fs-xs); }
+.tool-link strong::after { content: " ↗"; color: var(--text-link); }
+.tool-link:hover { background: var(--surface-hover); border-color: var(--border-selected); }
 
 /* specimen: a bordered box that holds a live example */
 .specimen { border: 1px solid var(--border-primary); border-radius: var(--radius-s); overflow: hidden; margin: var(--spacing-m) 0 var(--spacing-l); }
@@ -272,7 +277,7 @@ ul.prose li { margin-bottom: var(--spacing-xs); }
 /* Input */
 .field { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
 .field > label, .field__label { color: var(--text-secondary); font-weight: var(--fw-medium); }
-.input-wrap { position: relative; display: flex; align-items: center; height: 24px; background: var(--surface-3); border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow var(--motion-fast) var(--motion-ease); }
+.input-wrap { position: relative; display: flex; align-items: center; height: 24px; background: var(--surface-3); border-radius: var(--radius-xs); box-shadow: inset 0 0 0 1px var(--border-secondary); transition: box-shadow var(--motion-fast) var(--motion-ease); }
 .input-wrap:focus-within { box-shadow: inset 0 0 0 1px var(--border-focus); }
 .input-wrap.is-error { box-shadow: inset 0 0 0 1px var(--state-error); }
 .input-wrap > .ico { margin-left: var(--spacing-s); color: var(--icon-secondary); }
